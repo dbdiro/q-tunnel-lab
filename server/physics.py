@@ -119,7 +119,7 @@ def verify(V0=5.0, a=0.4, m=1.0):
         ("Massa besar → mendekati klasik", Tp < Te and Tp < 1e-10, f"elektron T={Te:.2e} · proton T={Tp:.2e}"),
         ("Contoh acuan (e⁻, V₀=5, a=0,4, E=3) ≈ 1,16 %", abs(ref * 100 - 1.16) < 0.01, f"T = {ref*100:.4f} %"),
         ("T sangat kecil tidak dibulatkan ke nol", np.isfinite(lgx) and lgx < -300,
-         f"m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → T ≈ 10^{lgx:.1f} (bukan 0)"),
+         f"m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → log₁₀ T ≈ {lgx:.2f} (bukan 0)"),
     ]
     return dict(checks=[dict(name=n, pass_=bool(p), detail=d) for n, p, d in checks], table=table)
 

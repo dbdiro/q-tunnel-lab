@@ -36,7 +36,7 @@
 [data-theme="classic"]{
   --bg:#efe4c8; --bg2:#f7efd9; --card:#faf3df; --card2:#efe2bf; --line:#c9b48a; --line2:#a88d5d;
   --text:#2b1d0e; --text2:#45331c; --muted:#6e5838; --dim:#9a8460;
-  --q:#1f4e79; --q2:#7a2e2e; --c:#9a5b00; --r:#a3242f; --ok:#2f6b2f; --bad:#a3242f;
+  --q:#1f4e79; --q2:#7a2e2e; --c:#844c00; --r:#a3242f; --ok:#2f6b2f; --bad:#a3242f;
   --barrier:rgba(122,46,46,.15); --radius:3px; --shadow:2px 3px 0 rgba(90,65,30,.25);
   --font:"EB Garamond",Georgia,"Times New Roman",serif; --on-accent:#faf3df; --topbar:#e6d8b5;
   --bg-img:repeating-linear-gradient(0deg,rgba(120,90,40,.035) 0 1px,transparent 1px 28px);
@@ -373,3 +373,26 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 .ro b.long{font-size:14px}
 .task-body[hidden],.btn[hidden]{display:none}
 #engineBadge{cursor:pointer}
+
+/* ===================== v1.1.1 ===================== */
+#verifyTable th{text-transform:none;letter-spacing:0}
+.privacy{font-size:13px;color:var(--text2);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+/* target sentuh minimal 44 × 44 px */
+.theme-switch button{min-width:44px;min-height:44px}
+.theme-switch{padding:2px}
+#engineBadge{min-height:44px}
+.ver{min-height:44px;padding:8px 16px}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.toggles input[type=checkbox]{width:22px;height:22px}
+input[type=range]{height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--q);margin-top:-9px;border:2px solid var(--bg2)}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--q);border:2px solid var(--bg2)}
+input[type=range]{-webkit-appearance:none;appearance:none}
+.tip{min-width:24px;min-height:24px}
+@media (pointer:coarse){ .tip{min-width:32px;min-height:32px} }
+a{color:var(--q)} a:hover{text-decoration-thickness:2px}
+.theme-switch button{color:var(--text2)}
+.theme-switch button.on{color:var(--on-accent)}
+.scenarios button,.btn.sm,.mode-row .btn{min-height:44px}

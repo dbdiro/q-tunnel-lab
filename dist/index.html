@@ -49,7 +49,7 @@
 [data-theme="classic"]{
   --bg:#efe4c8; --bg2:#f7efd9; --card:#faf3df; --card2:#efe2bf; --line:#c9b48a; --line2:#a88d5d;
   --text:#2b1d0e; --text2:#45331c; --muted:#6e5838; --dim:#9a8460;
-  --q:#1f4e79; --q2:#7a2e2e; --c:#9a5b00; --r:#a3242f; --ok:#2f6b2f; --bad:#a3242f;
+  --q:#1f4e79; --q2:#7a2e2e; --c:#844c00; --r:#a3242f; --ok:#2f6b2f; --bad:#a3242f;
   --barrier:rgba(122,46,46,.15); --radius:3px; --shadow:2px 3px 0 rgba(90,65,30,.25);
   --font:"EB Garamond",Georgia,"Times New Roman",serif; --on-accent:#faf3df; --topbar:#e6d8b5;
   --bg-img:repeating-linear-gradient(0deg,rgba(120,90,40,.035) 0 1px,transparent 1px 28px);
@@ -387,6 +387,29 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 .task-body[hidden],.btn[hidden]{display:none}
 #engineBadge{cursor:pointer}
 
+/* ===================== v1.1.1 ===================== */
+#verifyTable th{text-transform:none;letter-spacing:0}
+.privacy{font-size:13px;color:var(--text2);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+/* target sentuh minimal 44 × 44 px */
+.theme-switch button{min-width:44px;min-height:44px}
+.theme-switch{padding:2px}
+#engineBadge{min-height:44px}
+.ver{min-height:44px;padding:8px 16px}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.toggles input[type=checkbox]{width:22px;height:22px}
+input[type=range]{height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--q);margin-top:-9px;border:2px solid var(--bg2)}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--q);border:2px solid var(--bg2)}
+input[type=range]{-webkit-appearance:none;appearance:none}
+.tip{min-width:24px;min-height:24px}
+@media (pointer:coarse){ .tip{min-width:32px;min-height:32px} }
+a{color:var(--q)} a:hover{text-decoration-thickness:2px}
+.theme-switch button{color:var(--text2)}
+.theme-switch button.on{color:var(--on-accent)}
+.scenarios button,.btn.sm,.mode-row .btn{min-height:44px}
+
 </style>
 </head>
 <body>
@@ -414,10 +437,10 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
     <button data-tab="team">Tim</button>
   </nav>
   <div class="theme-switch" id="themeSwitch" role="group" aria-label="Mode tampilan">
-    <button data-theme="light" title="Mode Terang" aria-label="Mode terang">☀</button>
-    <button data-theme="dark" title="Mode Gelap" aria-label="Mode gelap">☾</button>
-    <button data-theme="blue" title="Mode Biru" aria-label="Mode biru">◆</button>
-    <button data-theme="classic" title="Mode Klasik (gaya lama)" aria-label="Mode klasik">❦</button>
+    <button data-set-theme="light" title="Mode Terang" aria-label="Mode terang">☀</button>
+    <button data-set-theme="dark" title="Mode Gelap" aria-label="Mode gelap">☾</button>
+    <button data-set-theme="blue" title="Mode Biru" aria-label="Mode biru">◆</button>
+    <button data-set-theme="classic" title="Mode Klasik (gaya lama)" aria-label="Mode klasik">❦</button>
   </div>
   <div class="engine idle" id="engineBadge" title="Mesin Python (NumPy) berjalan langsung di browser lewat Pyodide. Klik untuk memuat.">
     <span class="dot"></span><span class="txt">Python · siap dimuat</span>
@@ -455,14 +478,14 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
     <div class="feature card"><div class="ficon">◐</div><h3>Visualisasi Klasik–Kuantum</h3><p>Panel mekanika klasik dan kuantum berdampingan dengan parameter yang tersinkronisasi.</p></div>
     <div class="feature card"><div class="ficon">⇄</div><h3>Perbandingan Transmisi</h3><p>Bandingkan T klasik, T kuantum, dan selisihnya, termasuk refleksi saat E &gt; V₀.</p></div>
     <div class="feature card"><div class="ficon">∞</div><h3>Penjelajah Limit Klasik</h3><p>Amati bagaimana massa dan lebar penghalang membawa hasil kuantum mendekati klasik, lengkap dengan osilasi resonansi.</p></div>
-    <div class="feature card"><div class="ficon">✎</div><h3>Skenario Belajar</h3><p>Skenario terpandu: E &lt; V₀, E = V₀, E &gt; V₀, resonansi, penghalang tipis dan tebal.</p></div>
+    <div class="feature card"><div class="ficon">✎</div><h3>Skenario terpandu</h3><p>Pilihan skenario: E &lt; V₀, E = V₀, E &gt; V₀, resonansi, penghalang tipis dan tebal.</p></div>
     <div class="feature card"><div class="ficon">✓</div><h3>Verifikasi Fisika</h3><p>Solusi analitik dibandingkan dengan integrasi numerik Persamaan Schrödinger, di JavaScript dan Python.</p></div>
   </div>
 
   <h2 class="sec-title">Alur Belajar</h2>
   <ol class="steps">
     <li><b>Kerjakan pretes</b> (menu Kuis), lalu baca tujuan pembelajaran dan teori.</li>
-    <li><b>Pilih skenario</b> di halaman Simulasi, atau atur parameter sendiri.</li>
+    <li><b>Pilih Skenario terpandu</b> di halaman Simulasi, atau atur parameter sendiri.</li>
     <li><b>Amati dan bandingkan</b> prediksi klasik, kuantum, dan aliran partikel.</li>
     <li><b>Analisis grafik</b> T(E), T(a), dan limit klasik; kerjakan menu Tugas.</li>
     <li><b>Verifikasi</b> kebenaran fisika, lalu kerjakan <b>postes</b>.</li>
@@ -618,7 +641,7 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
         <input type="range" id="sM" min="0" max="3.5" step="0.01" value="0" class="hidden" aria-label="Massa kustom (skala log)">
       </div>
 
-      <h3 class="mt">Skenario Belajar <span class="tip" tabindex="0" data-tip="Pilih skenario untuk mengatur parameter otomatis dan membaca panduan pengamatannya.">?</span></h3>
+      <h3 class="mt">Skenario terpandu <span class="tip" tabindex="0" data-tip="Pilih skenario untuk mengatur parameter otomatis dan membaca panduan pengamatannya.">?</span></h3>
       <div class="scenarios" id="scenarios"></div>
       <div class="scenario-note" id="scenarioNote" aria-live="polite">Pilih skenario untuk panduan eksplorasi.</div>
 
@@ -737,7 +760,8 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
   <div class="quiz-wrap wide">
     <div class="card">
       <div class="quiz-top"><h2>Tugas Terstruktur</h2><span class="chip" id="taskProg"></span></div>
-      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Hasil tersimpan di peramban ini dan dapat diunduh sebagai CSV untuk uji kepraktisan.</p>
+      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Untuk setiap tugas, <b>percobaan pertama yang dihitung</b>.</p>
+      <p class="privacy">🔒 Data hanya disimpan di peramban perangkat ini dan <b>tidak dikirim ke server</b>. Tekan <b>Unduh hasil (CSV)</b> sebelum menutup halaman; nama berkas memuat kode responden.</p>
       <div class="resp-row">
         <label for="respCode">Kode responden</label>
         <input id="respCode" class="inp" placeholder="contoh: R07" maxlength="20" autocomplete="off">
@@ -762,6 +786,7 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
     </div>
     <div class="card mt">
       <div class="quiz-top"><h3>Riwayat Skor di Peramban Ini</h3><button class="btn sm" id="btnQuizCSV">Unduh CSV</button></div>
+      <p class="privacy">🔒 Skor hanya disimpan di peramban perangkat ini dan tidak dikirim ke server. Hanya <b>percobaan pertama</b> pretes dan postes yang dihitung. Unduh CSV sebelum menutup halaman.</p>
       <div class="tbl-wrap"><table class="tbl" id="quizHist"><thead><tr><th>Waktu</th><th>Kode</th><th>Mode</th><th>Skor</th><th>Durasi</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
@@ -818,16 +843,27 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 
 <footer class="foot">
   © 2026 Kelompok 7 — Ernauli Br. Haloho · Heny Asvarinda · Dila Badiro · Q-Tunnel Lab
-  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.1.0 · Apa yang baru?</button>
+  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.1.1 · Apa yang baru?</button>
 </footer>
 
 <dialog id="changelog" aria-labelledby="clTitle">
   <div class="cl-head">
-    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.1.0</h2><p class="muted small">27 November 2026 · revisi berdasarkan masukan dosen pengampu</p></div>
+    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.1.1</h2><p class="muted small">30 November 2026 · tindak lanjut masukan dosen pengampu</p></div>
     <button class="btn sm ghost" id="clClose" aria-label="Tutup">✕</button>
   </div>
   <div class="cl-body">
-    <h4>Baru</h4>
+    <h4>v1.1.1</h4>
+    <ul>
+      <li><b>Pretes dan postes memakai paket soal berbeda</b> (paket A dan paket B, 12 soal setara per indikator). Kunci dan pembahasan tidak ditampilkan pada pretes dan postes, hanya pada Latihan.</li>
+      <li><b>Aturan data</b>: hanya percobaan pertama yang dihitung (kolom <i>percobaan_ke</i> dan <i>dihitung</i> di CSV); berkas CSV memuat kode responden dan tanggal; pengingat sebelum menutup halaman bila data belum diunduh; catatan privasi.</li>
+      <li>Istilah diseragamkan menjadi <b>Skenario terpandu</b>.</li>
+      <li>Target sentuh minimal 44 × 44 piksel untuk tombol tema, status Python, “Apa yang baru?”, kotak centang, dan slider.</li>
+      <li>Kontras teks kecil ditingkatkan hingga ≥ 4,5 : 1 pada semua tema.</li>
+      <li>T yang sangat kecil ditampilkan sebagai orde besar (log₁₀ T), tanpa mantisa yang tidak bermakna.</li>
+      <li>Satuan “eV” pada header tabel Verifikasi tidak lagi berhuruf kapital.</li>
+    </ul>
+    <h4>v1.1.0 (27 November 2026) · Baru</h4>
+
     <ul>
       <li><b>Python aktif di situs publik.</b> Verifikasi Python kini berjalan langsung di browser (Pyodide + NumPy + Matplotlib), tanpa server.</li>
       <li><b>Tujuan pembelajaran</b>: CPMK, indikator ketercapaian, prasyarat, dan perkiraan waktu belajar di halaman Teori.</li>
@@ -837,7 +873,7 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
       <li><b>Kuis baru</b>: 12 soal dengan pengecoh dari miskonsepsi umum, urutan soal dan opsi diacak, mode Latihan/Pretes/Postes, skor tersimpan dan dapat diunduh.</li>
       <li><b>Keterangan (tooltip)</b> pada setiap kontrol simulasi.</li>
     </ul>
-    <h4>Perbaikan</h4>
+    <h4>v1.1.0 · Perbaikan</h4>
     <ul>
       <li>T yang sangat kecil tidak lagi ditampilkan “0 %”, melainkan dalam pangkat sepuluh (misalnya ≈ 10⁻¹⁷²⁹ %).</li>
       <li>Halaman Verifikasi menjalankan uji JavaScript otomatis dan mencantumkan daftar kriterianya.</li>
@@ -851,7 +887,7 @@ dialog#changelog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden>
-  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.1.0</b></span>
+  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.1.1</b></span>
   <button class="btn sm" id="toastOpen">Lihat perubahan</button>
   <button class="btn sm ghost" id="toastClose" aria-label="Tutup pemberitahuan">✕</button>
 </div>
@@ -978,7 +1014,7 @@ def verify(V0=5.0, a=0.4, m=1.0):
         ("Massa besar → mendekati klasik", Tp < Te and Tp < 1e-10, f"elektron T={Te:.2e} · proton T={Tp:.2e}"),
         ("Contoh acuan (e⁻, V₀=5, a=0,4, E=3) ≈ 1,16 %", abs(ref * 100 - 1.16) < 0.01, f"T = {ref*100:.4f} %"),
         ("T sangat kecil tidak dibulatkan ke nol", np.isfinite(lgx) and lgx < -300,
-         f"m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → T ≈ 10^{lgx:.1f} (bukan 0)"),
+         f"m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → log₁₀ T ≈ {lgx:.2f} (bukan 0)"),
     ]
     return dict(checks=[dict(name=n, pass_=bool(p), detail=d) for n, p, d in checks], table=table)
 
@@ -1166,11 +1202,11 @@ const Physics = (() => {
   function loadColors() { const cs = getComputedStyle(document.documentElement); for (const k in CVMAP) COL[k] = cs.getPropertyValue(CVMAP[k]).trim(); }
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
-    document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.theme === t));
+    document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.setTheme === t));
     try { localStorage.setItem('qtl-theme', t); } catch (e) {}
     loadColors(); drawAll(); if (document.querySelector('#page-analysis.active')) drawAnalysis();
   }
-  document.querySelectorAll('#themeSwitch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  document.querySelectorAll('#themeSwitch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
 
   // ================= util =================
   const fmtPct = (v) => {
@@ -1183,10 +1219,9 @@ const Physics = (() => {
   const sup = (n) => String(n).split('').map((c) => SUP[c] ?? c).join('');
   /** T dalam persen; bila T terlalu kecil untuk angka biasa, tampilkan sebagai pangkat sepuluh dari log10 T. */
   function fmtT(T, lg) {
+    // Di bawah batas float, mantisa tidak bermakna (sangat peka terhadap konstanta): tampilkan log10 T saja.
     if (T > 1e-300 || !isFinite(lg)) return fmtPct(T);
-    const e = lg + 2; // persen
-    const ex = Math.floor(e), mant = Math.pow(10, e - ex);
-    return '≈ ' + mant.toFixed(2) + '×10' + sup(ex) + ' %';
+    return 'log₁₀T ≈ ' + lg.toFixed(1).replace('.', ',');
   }
 
   function setupCanvas(cv) {
@@ -1284,7 +1319,7 @@ const Physics = (() => {
     const tn = $('tinyNote');
     if (T < 1e-12 && isFinite(lgT)) {
       tn.hidden = false;
-      tn.innerHTML = `T sangat kecil tetapi <b>bukan nol</b>: T ≈ 10<sup>${lgT.toFixed(1)}</sup>. ` +
+      tn.innerHTML = `T sangat kecil tetapi <b>bukan nol</b>: log₁₀ T ≈ ${lgT.toFixed(2).replace('.', ',')} (T sebagai pecahan, orde 10<sup>${Math.floor(lgT)}</sup>). ` +
         (T <= 1e-300 ? 'Nilai ini di bawah batas angka komputer (~10⁻³⁰⁸), sehingga dihitung dalam bentuk logaritma dengan pendekatan pers. (5), yang sangat teliti untuk κa besar. Pada skala ini, prediksi kuantum praktis sama dengan klasik.' : 'Pada skala ini, prediksi kuantum praktis sama dengan klasik (limit klasik).');
     } else tn.hidden = true;
     $('oE').textContent = E.toFixed(2) + ' eV';
@@ -1649,7 +1684,7 @@ const Physics = (() => {
       { name: 'Resonansi T = 1 pada k′a = π', pass: Math.abs(Tres - 1) < 1e-9, detail: `E = ${Eres.toFixed(4)} eV → T = ${Tres.toFixed(12)}` },
       { name: 'Massa besar → mendekati klasik', pass: Tp < Te && Tp < 1e-10, detail: `elektron T=${Te.toExponential(2)} · proton T=${Tp.toExponential(2)}` },
       { name: 'Contoh acuan (e⁻, V₀=5, a=0,4, E=3) ≈ 1,16 %', pass: Math.abs(ref * 100 - 1.16) < 0.01, detail: 'T = ' + (ref * 100).toFixed(4) + ' %' },
-      { name: 'T sangat kecil tidak dibulatkan ke nol', pass: isFinite(lgx) && lgx < -300, detail: `m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → T ≈ 10^${lgx.toFixed(1)} (bukan 0)` },
+      { name: 'T sangat kecil tidak dibulatkan ke nol', pass: isFinite(lgx) && lgx < -300, detail: `m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → log₁₀ T ≈ ${lgx.toFixed(2)} (bukan 0)` },
     ];
     renderVerify({ checks, table }, `Sumber: mesin JavaScript (RK4, N = 4000 langkah) · V₀=${V0} eV, a=${a} nm, m=${m.toFixed(2)} mₑ`);
   }
@@ -1734,7 +1769,7 @@ json.dumps(res, default=float)`);
   });
   let th = 'dark'; try { th = localStorage.getItem('qtl-theme') || 'dark'; } catch (e) {}
   document.documentElement.dataset.theme = th; loadColors();
-  document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.theme === th));
+  document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.setTheme === th));
   readControls();
   // Muat Python otomatis di latar belakang (kecuali mode hemat data); badge juga bisa diklik.
   $('engineBadge').setAttribute('role', 'button'); $('engineBadge').tabIndex = 0;
@@ -1757,7 +1792,7 @@ json.dumps(res, default=float)`);
 /* Q-Tunnel Lab — kuis (latihan/pretes/postes), tugas terstruktur, dan catatan pembaruan */
 (() => {
   const $ = (id) => document.getElementById(id);
-  const VERSION = '1.1.0';
+  const VERSION = '1.1.1';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -1780,12 +1815,17 @@ json.dumps(res, default=float)`);
   const DEV = deviceInfo();
 
   // ---------- kode responden (dipakai bersama oleh Kuis dan Tugas) ----------
+  // Unduhan berisi data kode responden aktif (atau semua data bila kode kosong); nama berkas memuat kode dan tanggal.
+  const forCode = (rows) => { const c = getCode(); return c ? rows.filter((r) => r.code === c) : rows; };
+  const fileName = (kind) => `qtunnel_${kind}_${(getCode() || 'semua').replace(/[^\w-]/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`;
+  window.addEventListener('beforeunload', (e) => { if (store.get('qtl-dirty', false)) { e.preventDefault(); e.returnValue = ''; } });
   const getCode = () => (store.get('qtl-resp', '') || '').trim();
   const setCode = (v) => store.set('qtl-resp', v.trim());
 
   // ================= KUIS =================
-  // Opsi pertama selalu kunci; urutan opsi dan soal diacak saat ditampilkan.
-  const QUIZ = [
+  // Dua paket paralel: soal ke-n pada paket A dan B mengukur indikator yang sama.
+  // Pretes = paket A, Postes = paket B, Latihan = paket A. Opsi pertama = kunci; urutan soal dan opsi diacak.
+  const QUIZ_A = [
     { q: 'Menurut mekanika klasik, apa yang terjadi pada partikel dengan E < V₀ yang menumbuk penghalang?', o: ['Selalu terpantul (T = 0)', 'Sebagian kecil dapat menembus bila penghalangnya tipis', 'Menembus dengan energi yang berkurang', 'Berhenti di dalam penghalang'], e: 'Secara klasik energi kinetik di dalam penghalang akan negatif, jadi partikel pasti terpantul: T = 0, berapa pun lebarnya.' },
     { q: 'Untuk E < V₀, bagaimana bentuk fungsi gelombang di dalam penghalang?', o: ['Kombinasi e^(κx) dan e^(−κx): meluruh, tetapi tidak nol', 'Berosilasi dengan panjang gelombang lebih panjang', 'Nol, karena partikel tidak boleh berada di sana', 'Berosilasi dengan amplitudo lebih kecil karena partikel kehilangan energi'], e: 'k′ menjadi imajiner (k′ = iκ), sehingga ψ = Ce^(κx) + De^(−κx). Amplitudonya meluruh tetapi tidak nol.' },
     { q: 'Sebuah elektron berenergi 3 eV berhasil menembus penghalang 5 eV. Berapa energinya setelah keluar dari penghalang?', o: ['Tetap 3 eV', 'Kurang dari 3 eV karena sebagian energi terpakai di penghalang', '5 eV, sama dengan tinggi penghalang', 'Nol, karena hanya peluangnya yang menembus'], e: 'Penghalang statis tidak menyerap energi; yang berkurang adalah amplitudo (peluang), bukan energi. Panjang gelombang di kiri dan kanan penghalang sama.' },
@@ -1799,12 +1839,28 @@ json.dumps(res, default=float)`);
     { q: 'Pada E < V₀ dan lebar tetap, apa yang terjadi pada T jika V₀ dinaikkan?', o: ['T berkurang karena κ bertambah', 'T bertambah karena penghalang lebih kuat memantulkan gelombang balik', 'T tidak berubah karena hanya lebar yang berpengaruh', 'T menjadi nol tepat saat V₀ = 2E'], e: 'κ ∝ √(V₀−E): menaikkan V₀ memperbesar κ dan mengecilkan T secara eksponensial.' },
     { q: 'Untuk E < V₀, seperti apa |ψ|² di sebelah kanan penghalang (x > a)?', o: ['Konstan dan sebanding dengan T', 'Terus meluruh eksponensial', 'Nol', 'Berosilasi lebih besar daripada gelombang datang'], e: 'Di x > a hanya ada gelombang yang diteruskan, t·e^(ikx), sehingga |ψ|² = |t|² = T, konstan.' },
   ];
+  const QUIZ_B = [
+    { q: 'Sebuah bola menggelinding menuju bukit yang puncaknya lebih tinggi daripada energi bola. Menurut mekanika klasik, apa yang terjadi?', o: ['Bola selalu kembali dan tidak pernah melewati puncak', 'Bola kadang-kadang melewati puncak bila bukitnya sempit', 'Bola melewati puncak dengan energi yang berkurang', 'Bola berhenti tepat di puncak bukit'], e: 'Secara klasik partikel tidak dapat berada di daerah dengan V > E, sehingga selalu berbalik: T = 0.' },
+    { q: 'Untuk E < V₀, bagaimana rapat peluang |ψ|² di dalam penghalang?', o: ['Berkurang secara eksponensial menuju sisi kanan, tetapi tidak nol', 'Nol di seluruh penghalang', 'Berosilasi dengan amplitudo sama seperti di luar penghalang', 'Naik ke arah sisi kanan karena partikel menumpuk di sana'], e: 'Di dalam penghalang ψ = Ce^(κx) + De^(−κx) dengan suku meluruh yang dominan, sehingga |ψ|² mengecil secara eksponensial tetapi tidak nol.' },
+    { q: 'Bandingkan panjang gelombang de Broglie elektron di sebelah kanan penghalang dengan di sebelah kiri (E < V₀).', o: ['Sama, karena energi elektron di kedua sisi sama', 'Lebih panjang, karena elektron kehilangan energi di penghalang', 'Lebih pendek, karena elektron dipercepat oleh penghalang', 'Tidak terdefinisi, karena elektron hanya berupa peluang'], e: 'Di kedua sisi V = 0 dan energinya sama, jadi k = √(2mE)/ħ sama. Yang berbeda hanya amplitudonya.' },
+    { q: 'Pada penghalang dengan κa ≈ 3, jika lebar a dijadikan setengahnya, T akan…', o: ['Naik sangat besar, kira-kira dengan faktor e^(κa)', 'Menjadi dua kali semula', 'Tidak berubah karena tinggi penghalang tetap', 'Turun karena gelombang lebih sering terpantul'], e: 'T ≈ 16(E/V₀)(1−E/V₀)e^(−2κa). Mengurangi a menjadi a/2 mengubah faktor e^(−2κa) menjadi e^(−κa), naik dengan faktor e^(κa) ≈ 20.' },
+    { q: 'Elektron berenergi 8 eV menumbuk penghalang setinggi 5 eV. Pernyataan mana yang benar menurut mekanika kuantum?', o: ['Sebagian elektron dapat terpantul walaupun energinya di atas penghalang', 'Semua elektron pasti lolos', 'Semua elektron terpantul karena ada penghalang', 'Elektron yang lolos kehilangan energi 5 eV'], e: 'Untuk E > V₀, pers. (3) umumnya memberi T < 1. Pantulan hanya hilang pada resonansi k′a = nπ.' },
+    { q: 'Muon (207 mₑ) dan elektron memiliki E, V₀, dan a yang sama dengan E < V₀. Bagaimana T muon dibandingkan T elektron?', o: ['T muon jauh lebih kecil', 'T muon lebih besar karena partikel berat menembus lebih kuat', 'Keduanya sama karena energinya sama', 'T muon tepat nol'], e: 'κ ∝ √m, sehingga κ muon sekitar √207 ≈ 14 kali κ elektron dan e^(−2κa) jauh lebih kecil, tetapi tidak nol.' },
+    { q: 'Mengapa turunan dψ/dx harus kontinu di x = 0 dan x = a?', o: ['Karena potensialnya berhingga, sehingga d²ψ/dx² juga berhingga', 'Karena energi total partikel kekal', 'Karena ψ harus nol di batas penghalang', 'Karena partikel bermuatan listrik'], e: 'Dari pers. (1), d²ψ/dx² = (2m/ħ²)(V−E)ψ berhingga bila V berhingga, sehingga dψ/dx tidak dapat melompat.' },
+    { q: 'Sebuah penghalang memberi T = 0,30. Berapa koefisien refleksinya?', o: ['R = 0,70', 'R = 0,30', 'R = 1,30', 'Tidak dapat ditentukan tanpa mengetahui lebar penghalang'], e: 'Kekekalan peluang: T + R = 1, sehingga R = 1 − 0,30 = 0,70.' },
+    { q: 'Elektron dengan E = 2 eV menumbuk penghalang V₀ = 4 eV selebar 0,3 nm. Nilai T paling dekat dengan…', o: ['5,0 %', '0 %', '40 %', '100 %'], e: 'κ = √((V₀−E)/0,0381) ≈ 7,25 nm⁻¹, jadi κa ≈ 2,17 dan T ≈ 5,0 %. Periksa di halaman Simulasi.' },
+    { q: 'Untuk elektron dengan V₀ = 5 eV dan a = 0,5 nm, pada energi berapa resonansi pertama (T = 1) terjadi?', o: ['Sekitar 6,5 eV', 'Tepat 5 eV', 'Sekitar 10 eV', 'Sekitar 3,5 eV'], e: 'Resonansi pertama saat k′a = π: E = V₀ + (ħ²/2m)(π/a)² = 5 + 0,0381·(π/0,5)² ≈ 6,50 eV.' },
+    { q: 'Pada E < V₀ dan lebar tetap, jika selisih (V₀ − E) dijadikan empat kali semula, κ menjadi…', o: ['Dua kali semula, sehingga T turun drastis', 'Empat kali semula, sehingga T turun empat kali', 'Tetap, karena E tidak berubah', 'Setengahnya, sehingga T naik'], e: 'κ = √(2m(V₀−E))/ħ ∝ √(V₀−E), jadi menjadi √4 = 2 kali. Karena T ≈ e^(−2κa), penurunannya eksponensial.' },
+    { q: 'Mengapa |ψ|² di sebelah kiri penghalang (x < 0) tampak berosilasi?', o: ['Karena gelombang datang berinterferensi dengan gelombang pantul', 'Karena partikel bergetar maju-mundur di depan penghalang', 'Karena penghalang memancarkan gelombang baru', 'Karena |ψ|² di kiri penghalang memang selalu konstan'], e: 'ψ = e^(ikx) + r·e^(−ikx); hasil kali silangnya memberi pola gelombang berdiri parsial pada |ψ|².' },
+  ];
+  const PACK = { Latihan: { name: 'A', items: QUIZ_A }, Pretes: { name: 'A', items: QUIZ_A }, Postes: { name: 'B', items: QUIZ_B } };
+  const QUIZ = QUIZ_A;
   let quiz = null;
   function renderQuizStart() {
     $('quizBar').style.width = '0%';
     $('quizProg').textContent = QUIZ.length + ' soal';
     $('quizBody').innerHTML = `
-      <p class="muted">Pilih mode. <b>Latihan</b> menampilkan pembahasan setiap soal. <b>Pretes</b> dan <b>Postes</b> tidak menampilkan pembahasan sampai selesai dan skornya disimpan bersama kode responden.</p>
+      <p class="muted">Pilih mode. <b>Pretes</b> (paket A) dan <b>Postes</b> (paket B) berisi soal setara yang berbeda; kunci dan pembahasan tidak ditampilkan, dan skornya disimpan bersama kode responden. <b>Latihan</b> memakai paket A dengan pembahasan per soal, jadi kerjakan setelah pretes.</p>
       <div class="resp-row"><label for="quizCode">Kode responden</label><input id="quizCode" class="inp" placeholder="contoh: R07" maxlength="20" autocomplete="off" value="${esc(getCode())}"></div>
       <div class="mode-row">
         <button class="btn" data-mode="Latihan">Latihan</button>
@@ -1815,13 +1871,15 @@ json.dumps(res, default=float)`);
     $('quizBody').querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
       const code = $('quizCode').value.trim(); setCode(code); syncCode();
       if (b.dataset.mode !== 'Latihan' && !code) { $('quizWarn').textContent = 'Isi kode responden terlebih dahulu untuk pretes atau postes.'; $('quizCode').focus(); return; }
+      const prev = store.get('qtl-quiz', []).filter((h) => h.code === code && h.mode === b.dataset.mode).length;
+      if (b.dataset.mode !== 'Latihan' && prev && !confirm(`Kode ${code} sudah pernah mengerjakan ${b.dataset.mode}. Hanya percobaan pertama yang dihitung. Tetap lanjutkan?`)) return;
       startQuiz(b.dataset.mode, code);
     }));
   }
   function startQuiz(mode, code) {
     quiz = {
-      mode, code, i: 0, score: 0, t0: Date.now(), answers: [],
-      items: shuffle(QUIZ.map((q, idx) => ({ ...q, id: idx + 1, opts: shuffle(q.o.map((t, k) => ({ t, ok: k === 0 }))) }))),
+      mode, code, pack: PACK[mode].name, i: 0, score: 0, t0: Date.now(), answers: [],
+      items: shuffle(PACK[mode].items.map((q, idx) => ({ ...q, id: idx + 1, opts: shuffle(q.o.map((t, k) => ({ t, ok: k === 0 }))) }))),
     };
     renderQ();
   }
@@ -1830,7 +1888,7 @@ json.dumps(res, default=float)`);
     $('quizBar').style.width = (Z.i / N) * 100 + '%';
     if (Z.i >= N) return finishQuiz();
     const Q = Z.items[Z.i]; let done = false;
-    $('quizProg').textContent = `${Z.mode} · Soal ${Z.i + 1} / ${N}` + (Z.mode === 'Latihan' ? ` · Skor ${Z.score}` : '');
+    $('quizProg').textContent = `${Z.mode} (paket ${Z.pack}) · Soal ${Z.i + 1} / ${N}` + (Z.mode === 'Latihan' ? ` · Skor ${Z.score}` : '');
     body.innerHTML = `<div class="qtext">${esc(Q.q)}</div><div class="opts" role="group">${Q.opts.map((o, k) => `<button class="opt" data-k="${k}">${'ABCD'[k]}. ${esc(o.t)}</button>`).join('')}</div><div id="qExp" aria-live="polite"></div><div class="quiz-nav"><button class="btn primary hidden" id="qNext">${Z.i + 1 < N ? 'Lanjut →' : 'Selesai'}</button></div>`;
     body.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
       if (done) return; done = true;
@@ -1852,24 +1910,28 @@ json.dumps(res, default=float)`);
     $('quizBar').style.width = '100%'; $('quizProg').textContent = Z.mode + ' · selesai';
     if (Z.mode !== 'Latihan') {
       const hist = store.get('qtl-quiz', []);
-      hist.push({ time: new Date().toISOString(), code: Z.code, mode: Z.mode, score: Z.score, total: N, dur, device: DEV.dev, browser: DEV.br, answers: Z.answers.map((a) => `S${a.id}:${a.ok ? 1 : 0}`).join(' ') });
-      store.set('qtl-quiz', hist); renderHist();
+      const attempt = hist.filter((h) => h.code === Z.code && h.mode === Z.mode).length + 1;
+      hist.push({ time: new Date().toISOString(), code: Z.code, mode: Z.mode, pack: Z.pack, attempt, score: Z.score, total: N, dur, device: DEV.dev, browser: DEV.br, answers: Z.answers.map((a) => `S${a.id}:${a.ok ? 1 : 0}`).join(' ') });
+      store.set('qtl-quiz', hist); store.set('qtl-dirty', true); renderHist();
     }
     const review = Z.items.map((Q, n) => {
       const a = Z.answers[n];
       return `<li class="${a.ok ? 'ok' : 'no'}"><b>${a.ok ? '✓' : '✗'} ${esc(Q.q)}</b><br><span class="muted small">Kunci: ${esc(Q.o[0])}</span><br><span class="small">${esc(Q.e)}</span></li>`;
     }).join('');
-    $('quizBody').innerHTML = `<div class="score"><div class="big">${pct}</div><p>Benar ${Z.score} dari ${N} soal · ${Math.floor(dur / 60)} menit ${dur % 60} detik.${Z.mode !== 'Latihan' ? ' Skor tersimpan untuk kode <b>' + esc(Z.code) + '</b>.' : ''}</p><button class="btn primary" id="qRestart">Kembali ke pilihan mode</button></div><details class="review"><summary>Lihat pembahasan semua soal</summary><ol>${review}</ol></details>`;
+    $('quizBody').innerHTML = `<div class="score"><div class="big">${pct}</div><p>Benar ${Z.score} dari ${N} soal · ${Math.floor(dur / 60)} menit ${dur % 60} detik.${Z.mode !== 'Latihan' ? ' Skor tersimpan untuk kode <b>' + esc(Z.code) + '</b>.' : ''}</p><button class="btn primary" id="qRestart">Kembali ke pilihan mode</button></div>` +
+      (Z.mode === 'Latihan' ? `<details class="review"><summary>Lihat pembahasan semua soal</summary><ol>${review}</ol></details>`
+        : `<p class="note">Kunci dan pembahasan ${Z.mode.toLowerCase()} tidak ditampilkan agar hasil tes tetap sahih. Jangan lupa menekan <b>Unduh CSV</b> di bawah sebelum menutup halaman.</p>`);
     $('qRestart').onclick = renderQuizStart;
   }
   function renderHist() {
     const tb = $('quizHist').querySelector('tbody'), hist = store.get('qtl-quiz', []);
-    tb.innerHTML = hist.length ? hist.slice().reverse().map((h) => `<tr><td>${new Date(h.time).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td><td>${esc(h.code)}</td><td>${h.mode}</td><td>${h.score}/${h.total}</td><td>${Math.round(h.dur / 60)} mnt</td></tr>`).join('') : '<tr><td colspan="5" class="muted">Belum ada pretes atau postes yang tersimpan.</td></tr>';
+    tb.innerHTML = hist.length ? hist.slice().reverse().map((h) => `<tr><td>${new Date(h.time).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td><td>${esc(h.code)}</td><td>${h.mode} ${h.pack ? '(' + h.pack + ')' : ''}${(h.attempt || 1) > 1 ? ' · percobaan ' + h.attempt : ''}</td><td>${h.score}/${h.total}</td><td>${Math.round(h.dur / 60)} mnt</td></tr>`).join('') : '<tr><td colspan="5" class="muted">Belum ada pretes atau postes yang tersimpan.</td></tr>';
   }
   $('btnQuizCSV').addEventListener('click', () => {
-    const hist = store.get('qtl-quiz', []);
-    download('qtunnel_kuis.csv', [['waktu', 'kode_responden', 'mode', 'skor', 'jumlah_soal', 'persen', 'durasi_detik', 'perangkat', 'peramban', 'jawaban_per_soal(1=benar)']]
-      .concat(hist.map((h) => [h.time, h.code, h.mode, h.score, h.total, Math.round(h.score / h.total * 100), h.dur, h.device, h.browser, h.answers])));
+    const hist = forCode(store.get('qtl-quiz', []));
+    download(fileName('kuis'), [['waktu', 'kode_responden', 'mode', 'paket', 'percobaan_ke', 'dihitung(1=percobaan_pertama)', 'skor', 'jumlah_soal', 'persen', 'durasi_detik', 'perangkat', 'peramban', 'jawaban_per_soal(1=benar)']]
+      .concat(hist.map((h) => [h.time, h.code, h.mode, h.pack || 'A', h.attempt || 1, (h.attempt || 1) === 1 ? 1 : 0, h.score, h.total, Math.round(h.score / h.total * 100), h.dur, h.device, h.browser, h.answers])));
+    store.set('qtl-dirty', false);
   });
 
   // ================= TUGAS TERSTRUKTUR =================
@@ -1923,8 +1985,9 @@ json.dumps(res, default=float)`);
         }
         const seconds = Math.round((Date.now() - st.t0) / 1000);
         const res = store.get('qtl-task', []);
-        res.push({ time: new Date().toISOString(), code: getCode(), task: t.id, answer: ans, correct: ok, seconds, tries: st.tries, device: DEV.dev, browser: DEV.br, width: DEV.w });
-        store.set('qtl-task', res);
+        const attempt = res.filter((r) => r.code === getCode() && r.task === t.id).length + 1;
+        res.push({ attempt, time: new Date().toISOString(), code: getCode(), task: t.id, answer: ans, correct: ok, seconds, tries: st.tries, device: DEV.dev, browser: DEV.br, width: DEV.w });
+        store.set('qtl-task', res); store.set('qtl-dirty', true);
         delete taskState[t.id];
         renderTasks();
         const fb = $('taskList').querySelector(`[data-id="${t.id}"]`);
@@ -1935,13 +1998,14 @@ json.dumps(res, default=float)`);
   $('respCode').addEventListener('input', (e) => { setCode(e.target.value); renderTasks(); });
   $('deviceInfo').textContent = `Perangkat: ${DEV.dev} · ${DEV.br} · lebar layar ${DEV.w} px`;
   $('btnTaskCSV').addEventListener('click', () => {
-    const res = store.get('qtl-task', []);
-    download('qtunnel_tugas.csv', [['waktu', 'kode_responden', 'tugas', 'jawaban', 'benar(1/0)', 'waktu_detik', 'jumlah_kirim', 'perangkat', 'peramban', 'lebar_layar_px']]
-      .concat(res.map((r) => [r.time, r.code, r.task, r.answer, r.correct ? 1 : 0, r.seconds, r.tries, r.device, r.browser, r.width])));
+    const res = forCode(store.get('qtl-task', []));
+    download(fileName('tugas'), [['waktu', 'kode_responden', 'tugas', 'percobaan_ke', 'dihitung(1=percobaan_pertama)', 'jawaban', 'benar(1/0)', 'waktu_detik', 'jumlah_kirim', 'perangkat', 'peramban', 'lebar_layar_px']]
+      .concat(res.map((r) => [r.time, r.code, r.task, r.attempt || 1, (r.attempt || 1) === 1 ? 1 : 0, r.answer, r.correct ? 1 : 0, r.seconds, r.tries, r.device, r.browser, r.width])));
+    store.set('qtl-dirty', false);
   });
   $('btnTaskClear').addEventListener('click', () => {
     if (!confirm('Hapus semua hasil tugas dan kuis yang tersimpan di peramban ini? Unduh CSV terlebih dahulu bila diperlukan.')) return;
-    store.set('qtl-task', []); store.set('qtl-quiz', []); renderTasks(); renderHist();
+    store.set('qtl-task', []); store.set('qtl-quiz', []); store.set('qtl-dirty', false); renderTasks(); renderHist();
   });
 
   // ================= CATATAN PEMBARUAN =================

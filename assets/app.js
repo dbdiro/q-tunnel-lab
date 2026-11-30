@@ -11,11 +11,11 @@
   function loadColors() { const cs = getComputedStyle(document.documentElement); for (const k in CVMAP) COL[k] = cs.getPropertyValue(CVMAP[k]).trim(); }
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
-    document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.theme === t));
+    document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.setTheme === t));
     try { localStorage.setItem('qtl-theme', t); } catch (e) {}
     loadColors(); drawAll(); if (document.querySelector('#page-analysis.active')) drawAnalysis();
   }
-  document.querySelectorAll('#themeSwitch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  document.querySelectorAll('#themeSwitch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
 
   // ================= util =================
   const fmtPct = (v) => {
@@ -28,10 +28,9 @@
   const sup = (n) => String(n).split('').map((c) => SUP[c] ?? c).join('');
   /** T dalam persen; bila T terlalu kecil untuk angka biasa, tampilkan sebagai pangkat sepuluh dari log10 T. */
   function fmtT(T, lg) {
+    // Di bawah batas float, mantisa tidak bermakna (sangat peka terhadap konstanta): tampilkan log10 T saja.
     if (T > 1e-300 || !isFinite(lg)) return fmtPct(T);
-    const e = lg + 2; // persen
-    const ex = Math.floor(e), mant = Math.pow(10, e - ex);
-    return '≈ ' + mant.toFixed(2) + '×10' + sup(ex) + ' %';
+    return 'log₁₀T ≈ ' + lg.toFixed(1).replace('.', ',');
   }
 
   function setupCanvas(cv) {
@@ -129,7 +128,7 @@
     const tn = $('tinyNote');
     if (T < 1e-12 && isFinite(lgT)) {
       tn.hidden = false;
-      tn.innerHTML = `T sangat kecil tetapi <b>bukan nol</b>: T ≈ 10<sup>${lgT.toFixed(1)}</sup>. ` +
+      tn.innerHTML = `T sangat kecil tetapi <b>bukan nol</b>: log₁₀ T ≈ ${lgT.toFixed(2).replace('.', ',')} (T sebagai pecahan, orde 10<sup>${Math.floor(lgT)}</sup>). ` +
         (T <= 1e-300 ? 'Nilai ini di bawah batas angka komputer (~10⁻³⁰⁸), sehingga dihitung dalam bentuk logaritma dengan pendekatan pers. (5), yang sangat teliti untuk κa besar. Pada skala ini, prediksi kuantum praktis sama dengan klasik.' : 'Pada skala ini, prediksi kuantum praktis sama dengan klasik (limit klasik).');
     } else tn.hidden = true;
     $('oE').textContent = E.toFixed(2) + ' eV';
@@ -494,7 +493,7 @@
       { name: 'Resonansi T = 1 pada k′a = π', pass: Math.abs(Tres - 1) < 1e-9, detail: `E = ${Eres.toFixed(4)} eV → T = ${Tres.toFixed(12)}` },
       { name: 'Massa besar → mendekati klasik', pass: Tp < Te && Tp < 1e-10, detail: `elektron T=${Te.toExponential(2)} · proton T=${Tp.toExponential(2)}` },
       { name: 'Contoh acuan (e⁻, V₀=5, a=0,4, E=3) ≈ 1,16 %', pass: Math.abs(ref * 100 - 1.16) < 0.01, detail: 'T = ' + (ref * 100).toFixed(4) + ' %' },
-      { name: 'T sangat kecil tidak dibulatkan ke nol', pass: isFinite(lgx) && lgx < -300, detail: `m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → T ≈ 10^${lgx.toFixed(1)} (bukan 0)` },
+      { name: 'T sangat kecil tidak dibulatkan ke nol', pass: isFinite(lgx) && lgx < -300, detail: `m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → log₁₀ T ≈ ${lgx.toFixed(2)} (bukan 0)` },
     ];
     renderVerify({ checks, table }, `Sumber: mesin JavaScript (RK4, N = 4000 langkah) · V₀=${V0} eV, a=${a} nm, m=${m.toFixed(2)} mₑ`);
   }
@@ -579,7 +578,7 @@ json.dumps(res, default=float)`);
   });
   let th = 'dark'; try { th = localStorage.getItem('qtl-theme') || 'dark'; } catch (e) {}
   document.documentElement.dataset.theme = th; loadColors();
-  document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.theme === th));
+  document.querySelectorAll('#themeSwitch button').forEach((b) => b.classList.toggle('on', b.dataset.setTheme === th));
   readControls();
   // Muat Python otomatis di latar belakang (kecuali mode hemat data); badge juga bisa diklik.
   $('engineBadge').setAttribute('role', 'button'); $('engineBadge').tabIndex = 0;

@@ -1,5 +1,16 @@
 # Catatan Rilis
 
+## v1.1.1 — Tindak Lanjut Masukan Dosen (30 November 2026)
+
+Perbaikan situs berdasarkan *Lembar Masukan Tindak Lanjut J1 Q-Tunnel Lab v1.1.0* (Dr. Rida SN Mahmudah, M.Si.).
+
+- **3.1 Paket soal paralel:** Pretes memakai paket A dan Postes memakai paket B (masing-masing 12 soal; soal ke-n mengukur indikator yang sama). Kunci dan pembahasan tidak ditampilkan pada Pretes dan Postes, hanya pada Latihan (paket A).
+- **3.2 Aturan data:** kolom `percobaan_ke` dan `dihitung` (1 = percobaan pertama) pada CSV kuis dan tugas; peringatan bila kode sudah pernah mengerjakan pretes/postes; berkas CSV hanya berisi data kode responden aktif dengan nama `qtunnel_<jenis>_<kode>_<tanggal>.csv`; pengingat sebelum menutup halaman bila data belum diunduh; catatan privasi (data hanya di peramban).
+- **3.4 Istilah:** “Skenario terpandu” dipakai di seluruh situs.
+- **3.5 Target sentuh ≥ 44 × 44 px:** tombol tema, status Python, “Apa yang baru?”, kotak centang (label dapat diketuk), slider, tombol skenario dan tombol kecil.
+- **3.6 Kontras ≥ 4,5 : 1** pada keempat tema (terukur minimum 4,59 terang, 5,80 gelap, 4,91 biru, 5,23 klasik). Ikon tombol tema tidak lagi mewarisi warna tema lain; tautan memakai warna tema.
+- **Perbaikan kecil:** header tabel Verifikasi menulis “E (eV)”; T yang sangat kecil ditampilkan sebagai log₁₀ T (contoh ≈ −1731,2), bukan mantisa persen.
+
 ## v1.1.0 — Revisi Masukan Dosen Pengampu (27 November 2026)
 
 Revisi situs berdasarkan *Lembar Masukan Dosen Pengampu, Luaran Proyek J1* (Dr. Rida SN Mahmudah, M.Si.), temuan T1–T10.

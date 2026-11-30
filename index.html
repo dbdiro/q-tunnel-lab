@@ -37,10 +37,10 @@
     <button data-tab="team">Tim</button>
   </nav>
   <div class="theme-switch" id="themeSwitch" role="group" aria-label="Mode tampilan">
-    <button data-theme="light" title="Mode Terang" aria-label="Mode terang">☀</button>
-    <button data-theme="dark" title="Mode Gelap" aria-label="Mode gelap">☾</button>
-    <button data-theme="blue" title="Mode Biru" aria-label="Mode biru">◆</button>
-    <button data-theme="classic" title="Mode Klasik (gaya lama)" aria-label="Mode klasik">❦</button>
+    <button data-set-theme="light" title="Mode Terang" aria-label="Mode terang">☀</button>
+    <button data-set-theme="dark" title="Mode Gelap" aria-label="Mode gelap">☾</button>
+    <button data-set-theme="blue" title="Mode Biru" aria-label="Mode biru">◆</button>
+    <button data-set-theme="classic" title="Mode Klasik (gaya lama)" aria-label="Mode klasik">❦</button>
   </div>
   <div class="engine idle" id="engineBadge" title="Mesin Python (NumPy) berjalan langsung di browser lewat Pyodide. Klik untuk memuat.">
     <span class="dot"></span><span class="txt">Python · siap dimuat</span>
@@ -78,14 +78,14 @@
     <div class="feature card"><div class="ficon">◐</div><h3>Visualisasi Klasik–Kuantum</h3><p>Panel mekanika klasik dan kuantum berdampingan dengan parameter yang tersinkronisasi.</p></div>
     <div class="feature card"><div class="ficon">⇄</div><h3>Perbandingan Transmisi</h3><p>Bandingkan T klasik, T kuantum, dan selisihnya, termasuk refleksi saat E &gt; V₀.</p></div>
     <div class="feature card"><div class="ficon">∞</div><h3>Penjelajah Limit Klasik</h3><p>Amati bagaimana massa dan lebar penghalang membawa hasil kuantum mendekati klasik, lengkap dengan osilasi resonansi.</p></div>
-    <div class="feature card"><div class="ficon">✎</div><h3>Skenario Belajar</h3><p>Skenario terpandu: E &lt; V₀, E = V₀, E &gt; V₀, resonansi, penghalang tipis dan tebal.</p></div>
+    <div class="feature card"><div class="ficon">✎</div><h3>Skenario terpandu</h3><p>Pilihan skenario: E &lt; V₀, E = V₀, E &gt; V₀, resonansi, penghalang tipis dan tebal.</p></div>
     <div class="feature card"><div class="ficon">✓</div><h3>Verifikasi Fisika</h3><p>Solusi analitik dibandingkan dengan integrasi numerik Persamaan Schrödinger, di JavaScript dan Python.</p></div>
   </div>
 
   <h2 class="sec-title">Alur Belajar</h2>
   <ol class="steps">
     <li><b>Kerjakan pretes</b> (menu Kuis), lalu baca tujuan pembelajaran dan teori.</li>
-    <li><b>Pilih skenario</b> di halaman Simulasi, atau atur parameter sendiri.</li>
+    <li><b>Pilih Skenario terpandu</b> di halaman Simulasi, atau atur parameter sendiri.</li>
     <li><b>Amati dan bandingkan</b> prediksi klasik, kuantum, dan aliran partikel.</li>
     <li><b>Analisis grafik</b> T(E), T(a), dan limit klasik; kerjakan menu Tugas.</li>
     <li><b>Verifikasi</b> kebenaran fisika, lalu kerjakan <b>postes</b>.</li>
@@ -241,7 +241,7 @@
         <input type="range" id="sM" min="0" max="3.5" step="0.01" value="0" class="hidden" aria-label="Massa kustom (skala log)">
       </div>
 
-      <h3 class="mt">Skenario Belajar <span class="tip" tabindex="0" data-tip="Pilih skenario untuk mengatur parameter otomatis dan membaca panduan pengamatannya.">?</span></h3>
+      <h3 class="mt">Skenario terpandu <span class="tip" tabindex="0" data-tip="Pilih skenario untuk mengatur parameter otomatis dan membaca panduan pengamatannya.">?</span></h3>
       <div class="scenarios" id="scenarios"></div>
       <div class="scenario-note" id="scenarioNote" aria-live="polite">Pilih skenario untuk panduan eksplorasi.</div>
 
@@ -360,7 +360,8 @@
   <div class="quiz-wrap wide">
     <div class="card">
       <div class="quiz-top"><h2>Tugas Terstruktur</h2><span class="chip" id="taskProg"></span></div>
-      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Hasil tersimpan di peramban ini dan dapat diunduh sebagai CSV untuk uji kepraktisan.</p>
+      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Untuk setiap tugas, <b>percobaan pertama yang dihitung</b>.</p>
+      <p class="privacy">🔒 Data hanya disimpan di peramban perangkat ini dan <b>tidak dikirim ke server</b>. Tekan <b>Unduh hasil (CSV)</b> sebelum menutup halaman; nama berkas memuat kode responden.</p>
       <div class="resp-row">
         <label for="respCode">Kode responden</label>
         <input id="respCode" class="inp" placeholder="contoh: R07" maxlength="20" autocomplete="off">
@@ -385,6 +386,7 @@
     </div>
     <div class="card mt">
       <div class="quiz-top"><h3>Riwayat Skor di Peramban Ini</h3><button class="btn sm" id="btnQuizCSV">Unduh CSV</button></div>
+      <p class="privacy">🔒 Skor hanya disimpan di peramban perangkat ini dan tidak dikirim ke server. Hanya <b>percobaan pertama</b> pretes dan postes yang dihitung. Unduh CSV sebelum menutup halaman.</p>
       <div class="tbl-wrap"><table class="tbl" id="quizHist"><thead><tr><th>Waktu</th><th>Kode</th><th>Mode</th><th>Skor</th><th>Durasi</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
@@ -441,16 +443,27 @@
 
 <footer class="foot">
   © 2026 Kelompok 7 — Ernauli Br. Haloho · Heny Asvarinda · Dila Badiro · Q-Tunnel Lab
-  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.1.0 · Apa yang baru?</button>
+  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.1.1 · Apa yang baru?</button>
 </footer>
 
 <dialog id="changelog" aria-labelledby="clTitle">
   <div class="cl-head">
-    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.1.0</h2><p class="muted small">27 November 2026 · revisi berdasarkan masukan dosen pengampu</p></div>
+    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.1.1</h2><p class="muted small">30 November 2026 · tindak lanjut masukan dosen pengampu</p></div>
     <button class="btn sm ghost" id="clClose" aria-label="Tutup">✕</button>
   </div>
   <div class="cl-body">
-    <h4>Baru</h4>
+    <h4>v1.1.1</h4>
+    <ul>
+      <li><b>Pretes dan postes memakai paket soal berbeda</b> (paket A dan paket B, 12 soal setara per indikator). Kunci dan pembahasan tidak ditampilkan pada pretes dan postes, hanya pada Latihan.</li>
+      <li><b>Aturan data</b>: hanya percobaan pertama yang dihitung (kolom <i>percobaan_ke</i> dan <i>dihitung</i> di CSV); berkas CSV memuat kode responden dan tanggal; pengingat sebelum menutup halaman bila data belum diunduh; catatan privasi.</li>
+      <li>Istilah diseragamkan menjadi <b>Skenario terpandu</b>.</li>
+      <li>Target sentuh minimal 44 × 44 piksel untuk tombol tema, status Python, “Apa yang baru?”, kotak centang, dan slider.</li>
+      <li>Kontras teks kecil ditingkatkan hingga ≥ 4,5 : 1 pada semua tema.</li>
+      <li>T yang sangat kecil ditampilkan sebagai orde besar (log₁₀ T), tanpa mantisa yang tidak bermakna.</li>
+      <li>Satuan “eV” pada header tabel Verifikasi tidak lagi berhuruf kapital.</li>
+    </ul>
+    <h4>v1.1.0 (27 November 2026) · Baru</h4>
+
     <ul>
       <li><b>Python aktif di situs publik.</b> Verifikasi Python kini berjalan langsung di browser (Pyodide + NumPy + Matplotlib), tanpa server.</li>
       <li><b>Tujuan pembelajaran</b>: CPMK, indikator ketercapaian, prasyarat, dan perkiraan waktu belajar di halaman Teori.</li>
@@ -460,7 +473,7 @@
       <li><b>Kuis baru</b>: 12 soal dengan pengecoh dari miskonsepsi umum, urutan soal dan opsi diacak, mode Latihan/Pretes/Postes, skor tersimpan dan dapat diunduh.</li>
       <li><b>Keterangan (tooltip)</b> pada setiap kontrol simulasi.</li>
     </ul>
-    <h4>Perbaikan</h4>
+    <h4>v1.1.0 · Perbaikan</h4>
     <ul>
       <li>T yang sangat kecil tidak lagi ditampilkan “0 %”, melainkan dalam pangkat sepuluh (misalnya ≈ 10⁻¹⁷²⁹ %).</li>
       <li>Halaman Verifikasi menjalankan uji JavaScript otomatis dan mencantumkan daftar kriterianya.</li>
@@ -474,7 +487,7 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden>
-  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.1.0</b></span>
+  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.1.1</b></span>
   <button class="btn sm" id="toastOpen">Lihat perubahan</button>
   <button class="btn sm ghost" id="toastClose" aria-label="Tutup pemberitahuan">✕</button>
 </div>
