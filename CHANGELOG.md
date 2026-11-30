@@ -1,6 +1,6 @@
 # Catatan Rilis
 
-## v1.1.1 — Tindak Lanjut Masukan Dosen (30 November 2026)
+## v1.2.0 — Tindak Lanjut Masukan Dosen (30 November 2026)
 
 Perbaikan situs berdasarkan *Lembar Masukan Tindak Lanjut J1 Q-Tunnel Lab v1.1.0* (Dr. Rida SN Mahmudah, M.Si.).
 
