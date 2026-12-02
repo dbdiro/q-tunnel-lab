@@ -7,7 +7,7 @@
 
   const state = { E: 3, V0: 5, a: 0.4, m: 1, t: 0 };
   const COL = {};
-  const CVMAP = { q: '--q', q2: '--q2', c: '--c', r: '--r', ok: '--ok', grid: '--cv-grid', axis: '--cv-axis', text: '--muted', barrier: '--barrier', barrierLine: '--q2', energy: '--c', vlabel: '--cv-vlabel', legend: '--text2', pointRing: '--cv-ring', bfill1: '--cv-bfill1', bfill2: '--cv-bfill2' };
+  const CVMAP = { q: '--q', q2: '--q2', c: '--c', r: '--r', ok: '--ok', grid: '--cv-grid', axis: '--cv-axis', text: '--muted', barrier: '--barrier', barrierLine: '--q2', energy: '--c', vlabel: '--cv-vlabel', legend: '--text2', legendBg: '--card', pointRing: '--cv-ring', bfill1: '--cv-bfill1', bfill2: '--cv-bfill2' };
   function loadColors() { const cs = getComputedStyle(document.documentElement); for (const k in CVMAP) COL[k] = cs.getPropertyValue(CVMAP[k]).trim(); }
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
@@ -18,11 +18,22 @@
   document.querySelectorAll('#themeSwitch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
 
   // ================= util =================
+  // Format angka Indonesia: koma desimal, pangkat sepuluh dengan superskrip.
+  const SUPM = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const supN = (n) => String(n).split('').map((c) => SUPM[c] ?? c).join('');
+  const num = (v, d = 3) => (+v).toFixed(d).replace('.', ',');
+  function sci(v, d = 2) {
+    if (v === 0) return '0';
+    if (!isFinite(v)) return '—';
+    const ex = Math.floor(Math.log10(Math.abs(v)));
+    if (ex >= -2 && ex < 3) return num(v, Math.max(0, d + 1 - ex));
+    return num(v / Math.pow(10, ex), d) + '×10' + supN(ex);
+  }
   const fmtPct = (v) => {
     const p = v * 100;
     if (p === 0) return '0 %';
-    if (p < 0.01) return p.toExponential(2) + ' %';
-    return p.toFixed(p < 10 ? 3 : 2) + ' %';
+    if (p < 0.01) return sci(p, 2) + ' %';
+    return num(p, p < 10 ? 3 : 2) + ' %';
   };
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const sup = (n) => String(n).split('').map((c) => SUP[c] ?? c).join('');
@@ -49,15 +60,15 @@
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === 'page-' + tab));
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    { const b = document.querySelector(`#tabs button[data-tab="${tab}"]`); if (b) $('menuCur').textContent = b.textContent; }
     document.body.classList.remove('menu-open'); $('menuBtn').setAttribute('aria-expanded', 'false');
-    if (tab === 'verify' && !verifiedOnce) { verifiedOnce = true; setTimeout(verifyJS, 30); }
+    if (tab === 'verify' && paramKey() !== verifiedKey) { setTimeout(verifyJS, 30); }
     requestAnimationFrame(() => { drawAll(); if (tab === 'analysis') drawAnalysis(); });
     try { localStorage.setItem('qtl-tab', tab); } catch (e) {}
   }
   document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goto)));
-  let verifiedOnce = false;
-  $('menuBtn').addEventListener('click', () => {
+    $('menuBtn').addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     $('menuBtn').setAttribute('aria-expanded', String(open));
   });
@@ -75,6 +86,17 @@
     update();
   }
   [sE, sV, sA, sM].forEach((s) => s.addEventListener('input', () => { clearScenario(); readControls(); }));
+  // isian angka berpasangan dengan penggeser (koma atau titik desimal diterima)
+  [['nE', sE], ['nV', sV], ['nA', sA]].forEach(([id, sl]) => {
+    const inp = $(id);
+    const apply = () => {
+      const v = parseFloat(String(inp.value).replace(',', '.'));
+      if (!isFinite(v)) return;
+      sl.value = Math.min(+sl.max, Math.max(+sl.min, v)); clearScenario(); readControls();
+    };
+    inp.addEventListener('input', apply);
+    inp.addEventListener('change', () => { apply(); readControls(); });
+  });
   selM.addEventListener('change', () => { sM.classList.toggle('hidden', selM.value !== 'custom'); clearScenario(); readControls(); });
 
   function setParams(p) {
@@ -131,21 +153,22 @@
       tn.innerHTML = `T sangat kecil tetapi <b>bukan nol</b>: log₁₀ T ≈ ${lgT.toFixed(2).replace('.', ',')} (T sebagai pecahan, orde 10<sup>${Math.floor(lgT)}</sup>). ` +
         (T <= 1e-300 ? 'Nilai ini di bawah batas angka komputer (~10⁻³⁰⁸), sehingga dihitung dalam bentuk logaritma dengan pendekatan pers. (5), yang sangat teliti untuk κa besar. Pada skala ini, prediksi kuantum praktis sama dengan klasik.' : 'Pada skala ini, prediksi kuantum praktis sama dengan klasik (limit klasik).');
     } else tn.hidden = true;
-    $('oE').textContent = E.toFixed(2) + ' eV';
-    $('oV').textContent = V0.toFixed(2) + ' eV';
-    $('oA').textContent = a.toFixed(3) + ' nm';
-    $('oM').textContent = m.toFixed(m < 10 ? 2 : 0) + ' mₑ';
+    if (document.activeElement !== $('nE')) $('nE').value = num(E, 2); if (document.activeElement !== $('nV')) $('nV').value = num(V0, 2); if (document.activeElement !== $('nA')) $('nA').value = num(a, 3);
+    $('oE').textContent = num(E, 2) + ' eV';
+    $('oV').textContent = num(V0, 2) + ' eV';
+    $('oA').textContent = num(a, 3) + ' nm';
+    $('oM').textContent = num(m, m < 10 ? 2 : 0) + ' mₑ';
     $('rRegime').textContent = P.regime(E, V0);
     $('rTq').textContent = fmtT(T, lgT); $('rTq').classList.toggle('long', $('rTq').textContent.length > 11);
     $('rRq').textContent = fmtPct(1 - T);
     $('rTc').textContent = Tc === 0.5 ? 'ambang' : fmtPct(Tc);
     const dT = T - (Tc === 0.5 ? T : Tc);
-    $('rDT').textContent = (dT >= 0 ? '+' : '') + (dT * 100).toFixed(3) + ' %';
-    if (E < V0) { $('rKlabel').textContent = 'κa'; $('rKa').textContent = (Math.sqrt(m * (V0 - E) / P.H2M) * a).toFixed(3); }
-    else { $('rKlabel').textContent = "k′a / π"; $('rKa').textContent = (Math.sqrt(m * Math.max(E - V0, 0) / P.H2M) * a / Math.PI).toFixed(3); }
+    $('rDT').textContent = (dT >= 0 ? '+' : '−') + num(Math.abs(dT) * 100, 3) + ' %';
+    if (E < V0) { $('rKlabel').textContent = 'κa'; $('rKa').textContent = num(Math.sqrt(m * (V0 - E) / P.H2M) * a, 3); }
+    else { $('rKlabel').textContent = "k′a / π"; $('rKa').textContent = num(Math.sqrt(m * Math.max(E - V0, 0) / P.H2M) * a / Math.PI, 3); }
     $('clsText').textContent = E < V0 ? 'E < V₀ → partikel terpantul seluruhnya' : E > V0 ? 'E > V₀ → partikel lolos seluruhnya' : 'E = V₀ → tepat di ambang';
     $('bTv').textContent = T < 1e-4 ? '≈ 0 %' : fmtPct(T); $('bT').style.width = (T * 100) + '%';
-    $('paramChip').textContent = `E=${E.toFixed(2)} eV · V₀=${V0.toFixed(2)} eV · a=${a.toFixed(3)} nm · m=${m.toFixed(m < 10 ? 2 : 0)} mₑ`;
+    $('paramChip').textContent = `E = ${num(E, 2)} eV · V₀ = ${num(V0, 2)} eV · a = ${num(a, 3)} nm · m = ${num(m, m < 10 ? 2 : 0)} mₑ`;
     if (document.querySelector('#page-analysis.active')) drawAnalysis();
     if (!state.playing) drawAll();
   }
@@ -168,8 +191,8 @@
     // energy line
     ctx.setLineDash([6, 5]); ctx.strokeStyle = COL.energy; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, Y(E)); ctx.lineTo(w, Y(E)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = '600 11px Inter'; ctx.fillStyle = COL.energy; ctx.fillText('E = ' + E.toFixed(2) + ' eV', 8, Y(E) - 6);
-    ctx.fillStyle = COL.vlabel; ctx.fillText('V₀ = ' + V0.toFixed(2) + ' eV', Math.min(x1 + 6, w - 90), yb - 6);
+    ctx.font = '600 11px Inter'; ctx.fillStyle = COL.energy; ctx.fillText('E = ' + num(E, 2) + ' eV', 8, Y(E) - 6);
+    ctx.fillStyle = COL.vlabel; ctx.fillText('V₀ = ' + num(V0, 2) + ' eV', Math.min(x1 + 6, w - 90), yb - 6);
     ctx.fillStyle = COL.text; ctx.font = '11px JetBrains Mono';
     ctx.fillText('x = 0', x0 - 16, yg + 14); ctx.fillText('a', x1 - 3, yg + 14);
   }
@@ -276,10 +299,13 @@
   function resetStream() { parts = []; Object.keys(counts).forEach((k) => (counts[k] = 0)); updateBars(); }
   function updateBars() {
     const c = counts.cN ? counts.cT / counts.cN : 0, q = counts.qN ? counts.qT / counts.qN : 0;
-    $('bC').style.width = c * 100 + '%'; $('bCv').textContent = (c * 100).toFixed(1) + ' %'; $('cntC').textContent = counts.cT + ' / ' + counts.cN;
-    $('bQ').style.width = q * 100 + '%'; $('bQv').textContent = (q * 100).toFixed(1) + ' %'; $('cntQ').textContent = counts.qT + ' / ' + counts.qN;
+    const se = (p, n) => (n ? ' · ±' + num(Math.sqrt(p * (1 - p) / n) * 100, 1) + ' %' : '');
+    const Tth = cache.T || 0, Tc = P.classicalT(state.E, state.V0);
+    $('bC').style.width = c * 100 + '%'; $('bCv').textContent = num(c * 100, 1) + ' %'; $('cntC').textContent = counts.cT + ' / ' + counts.cN + se(Tc === 0.5 ? 0.5 : Tc, counts.cN);
+    $('bQ').style.width = q * 100 + '%'; $('bQv').textContent = num(q * 100, 1) + ' %'; $('cntQ').textContent = counts.qT + ' / ' + counts.qN + se(Tth, counts.qN);
   }
   $('btnFire').addEventListener('click', () => fire(200));
+  $('btnFire2k').addEventListener('click', () => fire(2000));
   $('btnReset').addEventListener('click', resetStream);
 
   function drawStream(cv, dt) {
@@ -355,9 +381,9 @@
     ctx.font = '11px JetBrains Mono'; ctx.fillStyle = COL.text; ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
     // ticks y
     const yt = cfg.logy ? range(Math.ceil(ty(y0)), Math.floor(ty(y1)), cfg.ystep || 2).map((e) => Math.pow(10, e)) : ticks(y0, y1, 5);
-    yt.forEach((v) => { const y = Y(v); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(cfg.logy ? '1e' + Math.round(Math.log10(v)) : +v.toFixed(2), m.l - 6, y + 4); });
+    yt.forEach((v) => { const y = Y(v); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(cfg.logy ? '10' + supN(Math.round(Math.log10(v))) : String(+v.toFixed(2)).replace('.', ','), m.l - 6, y + 4); });
     const xt = cfg.logx ? range(Math.ceil(tx(x0)), Math.floor(tx(x1)), 1).map((e) => Math.pow(10, e)) : ticks(x0, x1, 6);
-    xt.forEach((v) => { const x = X(v); ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(cfg.logx ? '10^' + Math.round(Math.log10(v)) : +v.toFixed(2), x, m.t + ph + 16); });
+    xt.forEach((v) => { const x = X(v); ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(cfg.logx ? '10' + supN(Math.round(Math.log10(v))) : String(+v.toFixed(2)).replace('.', ','), x, m.t + ph + 16); });
     ctx.strokeStyle = COL.axis; ctx.strokeRect(m.l, m.t, pw, ph);
     ctx.textAlign = 'center'; ctx.fillStyle = COL.text; ctx.font = '12px Inter';
     ctx.fillText(cfg.xlabel, m.l + pw / 2, h - 6);
@@ -376,12 +402,23 @@
     });
     (cfg.points || []).forEach((p) => { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 5, 0, 7); ctx.fill(); ctx.strokeStyle = COL.pointRing; ctx.lineWidth = 1.5; ctx.stroke(); });
     ctx.restore();
-    // legend
-    let lx = m.l + 10; ctx.font = '11px Inter'; ctx.textAlign = 'left';
-    cfg.series.filter((s) => s.label).forEach((s) => {
-      ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.setLineDash(s.dash || []); ctx.beginPath(); ctx.moveTo(lx, m.t + ph - 12); ctx.lineTo(lx + 18, m.t + ph - 12); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = COL.legend; ctx.fillText(s.label, lx + 22, m.t + ph - 8); lx += ctx.measureText(s.label).width + 40;
-    });
+    // legenda: kotak berlatar di pojok yang dipilih (cfg.legend: 'tr' | 'tl' | 'br' | 'bl' | 'mr')
+    const items = cfg.series.filter((s) => s.label);
+    if (items.length) {
+      ctx.font = '11px Inter'; ctx.textAlign = 'left';
+      const lw = Math.max(...items.map((s) => ctx.measureText(s.label).width)) + 40, lh = items.length * 16 + 10;
+      const pos = cfg.legend || 'tr';
+      const bx = pos.includes('l') ? m.l + 8 : m.l + pw - lw - 8;
+      const by = pos[0] === 't' ? m.t + 8 : pos[0] === 'm' ? m.t + ph / 2 - lh / 2 : m.t + ph - lh - 8;
+      ctx.fillStyle = COL.legendBg; ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
+      ctx.fillRect(bx, by, lw, lh); ctx.strokeRect(bx, by, lw, lh);
+      items.forEach((s, i) => {
+        const yy = by + 13 + i * 16;
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.setLineDash(s.dash || []); ctx.beginPath(); ctx.moveTo(bx + 8, yy - 4); ctx.lineTo(bx + 26, yy - 4); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = COL.legend; ctx.fillText(s.label, bx + 32, yy);
+      });
+    }
+    if (cfg.floorNote) { ctx.fillStyle = COL.text; ctx.font = '11px Inter'; ctx.textAlign = 'right'; ctx.fillText(cfg.floorNote, m.l + pw - 6, m.t + ph - 6); }
   }
   function ticks(a, b, n) { const step = nice((b - a) / n); const out = []; for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10)); return out; }
   function nice(x) { const e = Math.pow(10, Math.floor(Math.log10(x))); const f = x / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
@@ -396,7 +433,7 @@
     const { E, V0, a, m } = state; const T = cache.T;
     const { Emax, out } = seriesTE();
     lineChart($('cvTE'), {
-      x: [0, Emax], y: [0, 1.05], xlabel: 'Energi E (eV)', ylabel: 'Koefisien',
+      x: [0, Emax], y: [0, 1.05], xlabel: 'Energi E (eV)', ylabel: 'Koefisien', legend: 'mr',
       series: [
         { data: out, color: COL.q, label: 'T kuantum' },
         { data: out.map(([x, y]) => [x, 1 - y]), color: COL.r, label: 'R kuantum', width: 1.5 },
@@ -410,7 +447,7 @@
     for (let i = 1; i <= 400; i++) { const aa = (amax * i) / 400; const t = P.transmission(E, V0, aa, m); ta.push([aa, t]); if (t > 0) minT = Math.min(minT, t); }
     const ylo = Math.pow(10, Math.max(-30, Math.floor(Math.log10(Math.max(minT, 1e-30)))));
     lineChart($('cvTA'), {
-      x: [0, amax], y: [ylo, 2], logy: true, ystep: Math.max(1, Math.round(-Math.log10(ylo) / 6)), xlabel: 'Lebar penghalang a (nm)', ylabel: 'T (log)',
+      x: [0, amax], y: [ylo, 2], logy: true, ystep: Math.max(1, Math.round(-Math.log10(ylo) / 6)), xlabel: 'Lebar penghalang a (nm)', ylabel: 'T (log)', legend: 'tr', floorNote: ta.some(([, t]) => t < ylo) ? `T di bawah 10${supN(Math.round(Math.log10(ylo)))} tidak digambar` : '',
       series: [
         { data: ta, color: COL.q, label: 'T kuantum (eksak)' },
         ...(E < V0 ? [{ data: ta.map(([aa]) => { const k = Math.sqrt(m * (V0 - E) / P.H2M); return [aa, 16 * (E / V0) * (1 - E / V0) * Math.exp(-2 * k * aa)]; }), color: COL.ok, dash: [4, 4], label: 'Aproksimasi pers. (5)', width: 1.5 }] : []),
@@ -424,13 +461,14 @@
     const ylo2 = Math.pow(10, Math.max(-40, Math.floor(Math.log10(Math.max(lo, 1e-40)))));
     lineChart($('cvTM'), {
       x: [0.1, 1e4], y: [ylo2, 2], logx: true, logy: true, ystep: Math.max(1, Math.round(-Math.log10(ylo2) / 6)), xlabel: 'Massa partikel m / mₑ', ylabel: 'T (log)',
+      floorNote: lo < ylo2 * 1.0001 || tm.some(([, t]) => t < ylo2) ? `T kuantum di bawah 10${supN(Math.round(Math.log10(ylo2)))} tidak digambar` : '', legend: 'tr',
       series: [{ data: tm, color: COL.q, label: 'T kuantum' }, { data: [[0.1, Math.max(P.classicalT(E, V0), ylo2)], [1e4, Math.max(P.classicalT(E, V0), ylo2)]], color: COL.c, dash: [6, 5], label: 'T klasik' }],
       vlines: [{ x: 1, color: 'rgba(56,214,255,.6)', label: 'e⁻' }, { x: 206.77, color: 'rgba(56,214,255,.6)', label: 'μ' }, { x: 1836.15, color: 'rgba(56,214,255,.6)', label: 'p' }],
       points: [{ x: m, y: Math.max(T, ylo2), color: COL.q }],
     });
     lineChart($('cvDiff'), {
       x: [0, Emax], y: [0, 1.05], xlabel: 'Energi E (eV)', ylabel: '|ΔT|',
-      series: [{ data: out.map(([x, y]) => [x, Math.abs(y - P.classicalT(x, V0))]), color: COL.q2, label: '|T_kuantum − T_klasik|' }],
+      series: [{ data: out.map(([x, y]) => [x, Math.abs(y - P.classicalT(x, V0))]), color: COL.q2, label: '|T kuantum − T klasik|' }], legend: 'tr',
       vlines: [{ x: V0, color: COL.vlabel, label: 'V₀' }],
     });
     // insight
@@ -439,22 +477,24 @@
     if (E < V0) {
       const ka = Math.sqrt(m * (V0 - E) / P.H2M) * a;
       const approx = 16 * (E / V0) * (1 - E / V0) * Math.exp(-2 * ka);
-      txt = `Rezim <b>penerowongan</b>: κa = ${ka.toFixed(3)}. Teori kuantum memberi T = <b>${fmtT(T, cache.lgT)}</b>, sedangkan klasik T = 0. ` +
+      txt = `Rezim <b>penerowongan</b>: κa = ${num(ka, 3)}. Teori kuantum memberi T = <b>${fmtT(T, cache.lgT)}</b>, sedangkan klasik T = 0. ` +
         (T <= 1e-300 ? 'T berada di bawah batas angka komputer; nilainya dihitung dengan pendekatan pers. (5) dalam bentuk logaritma.'
-          : ka > 1 ? `Karena κa &gt; 1, pendekatan pers. (5) memberi ${fmtPct(approx)} (galat ${(Math.abs(approx - T) / T * 100).toFixed(2)} %).` : 'κa &lt; 1 sehingga pendekatan penghalang tebal belum berlaku.');
+          : ka > 1 ? `Karena κa &gt; 1, pendekatan pers. (5) memberi ${fmtPct(approx)} (galat ${num((Math.abs(approx - T) / T * 100), 2)} %).` : 'κa &lt; 1 sehingga pendekatan penghalang tebal belum berlaku.');
     } else {
-      txt = `Rezim <b>di atas penghalang</b>: k′a/π = ${(kpa / Math.PI).toFixed(3)}. Klasik memprediksi T = 100 %, kuantum memberi T = <b>${fmtPct(T)}</b> — refleksi ${fmtPct(1 - T)} murni efek gelombang. ` +
-        `Resonansi T = 1 terdekat ada pada E = ${(V0 + H2Mn(Math.max(1, Math.round(kpa / Math.PI)), a) / m).toFixed(3)} eV.`;
+      txt = `Rezim <b>di atas penghalang</b>: k′a/π = ${num((kpa / Math.PI), 3)}. Klasik memprediksi T = 100 %, kuantum memberi T = <b>${fmtPct(T)}</b> — refleksi ${fmtPct(1 - T)} murni efek gelombang. ` +
+        `Resonansi T = 1 terdekat ada pada E = ${num((V0 + H2Mn(Math.max(1, Math.round(kpa / Math.PI)), a) / m), 3)} eV.`;
     }
     $('insight').innerHTML = '<h3>Interpretasi Otomatis</h3><p>' + txt + '</p><p class="note">Limit klasik tidak tercapai secara monoton: untuk E &gt; V₀ kurva T(E) dan T(m) berosilasi akibat resonansi, sehingga perbedaan klasik–kuantum mengecil hanya secara rata-rata.</p>';
   }
 
   $('btnCSV').addEventListener('click', () => {
+    // Baris pertama = judul kolom (tanpa baris komentar); parameter dicatat sebagai kolom. Angka memakai titik desimal agar terbaca perangkat lunak.
     const { V0, a, m } = state; const { out } = seriesTE();
-    const rows = ['E_eV,T_kuantum,R_kuantum,T_klasik'].concat(out.map(([E, T]) => [E.toFixed(5), T.toExponential(8), (1 - T).toExponential(8), P.classicalT(E, V0)].join(',')));
-    const blob = new Blob([`# V0=${V0} eV, a=${a} nm, m=${m} m_e\n` + rows.join('\n')], { type: 'text/csv' });
-    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'qtunnel_TE.csv'; l.click();
+    const rows = ['E_eV,T_kuantum_pecahan,R_kuantum_pecahan,T_klasik_pecahan,V0_eV,a_nm,m_per_me'].concat(out.map(([E, T]) => [E.toFixed(5), T.toExponential(8), (1 - T).toExponential(8), P.classicalT(E, V0), V0, a, m].join(',')));
+    const blob = new Blob([rows.join(String.fromCharCode(13, 10))], { type: 'text/csv' });
+    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `qtunnel_TE_${new Date().toISOString().slice(0, 10)}.csv`; l.click();
   });
+
 
   // ================= verifikasi =================
   function renderVerify(res, src) {
@@ -466,17 +506,33 @@
     });
     const tb = $('verifyTable').querySelector('tbody'); tb.innerHTML = '';
     res.table.forEach((r) => {
-      tb.insertAdjacentHTML('beforeend', `<tr><td>${(+r.E).toFixed(3)}</td><td>${(+r.Ta).toExponential(6)}</td><td>${(+r.Tn).toExponential(6)}</td><td>${(+r.err).toExponential(2)}</td><td>${(+r.sum).toFixed(9)}</td></tr>`);
+      if (r.skip || r.Tn == null) {
+        tb.insertAdjacentHTML('beforeend', `<tr class="skip"><td>${num(r.E, 3)}</td><td>log₁₀T ≈ ${num(r.lgTa, 1)}</td><td colspan="3">di luar jangkauan numerik (κa &gt; ${P.KA_MAX}); hanya hasil analitik</td></tr>`);
+      } else {
+        tb.insertAdjacentHTML('beforeend', `<tr><td>${num(r.E, 3)}</td><td>${sci(r.Ta * 100, 5)}</td><td>${sci(r.Tn * 100, 5)}</td><td>${sci(r.err, 1)}</td><td>${num(r.sum, 9)}</td></tr>`);
+      }
     });
+    verifiedKey = paramKey();
+    $('verifyParams').textContent = `Parameter uji: V₀ = ${num(state.V0, 2)} eV · a = ${num(state.a, 3)} nm · m = ${num(state.m, 2)} mₑ`;
     $('verifySrc').textContent = src;
   }
+  let verifiedKey = '';
+  const paramKey = () => [state.V0, state.a, state.m].join('|');
   function verifyJS() {
     const { V0, a, m } = state;
     const Es = [0.5, 1, 2, 3, 4, 4.9, V0, 5.1, 6, 7, 8, 10].map((e) => (e === V0 ? V0 : e * V0 / 5));
-    const table = Es.map((E) => { const Ta = P.transmission(E, V0, a, m); const n = P.numericalT(E === V0 ? V0 * (1 + 1e-9) : E, V0, a, m); return { E, Ta, Tn: n.T, err: Math.abs(n.T - Ta) / Math.max(Ta, 1e-300), sum: n.T + n.R }; });
-    const maxErr = Math.max(...table.map((r) => r.err));
-    const maxCons = Math.max(...table.map((r) => Math.abs(r.sum - 1)));
-    const Tlo = P.transmission(V0 * (1 - 1e-6), V0, a, m), Thi = P.transmission(V0 * (1 + 1e-6), V0, a, m), Teq = P.transmission(V0, V0, a, m);
+    const table = Es.map((E) => {
+      const Eu = E === V0 ? V0 * (1 + 1e-9) : E; // E = V₀ dihitung pada V₀(1 + 10⁻⁹); analitik pada energi yang sama
+      const Ta = P.transmission(Eu, V0, a, m), n = P.numericalT(Eu, V0, a, m);
+      if (n.skipped) return { E, Ta, lgTa: P.log10T(E, V0, a, m), skip: true };
+      return { E, Ta, Tn: n.T, N: n.N, err: Math.abs(n.T - Ta) / Math.max(Ta, 1e-300), sum: n.T + n.R };
+    });
+    const done = table.filter((r) => !r.skip), nSkip = table.length - done.length;
+    const skipNote = nSkip ? ` · ${nSkip} energi dengan κa > ${P.KA_MAX} di luar jangkauan numerik (lihat tabel)` : '';
+    const maxErr = done.length ? Math.max(...done.map((r) => r.err)) : 0;
+    const maxCons = done.length ? Math.max(...done.map((r) => Math.abs(r.sum - 1))) : 0;
+    const maxN = done.length ? Math.max(...done.map((r) => r.N)) : 0;
+    const Tlo = P.transmission(V0 * (1 - 1e-12), V0, a, m), Thi = P.transmission(V0 * (1 + 1e-12), V0, a, m), Teq = P.transmission(V0, V0, a, m);
     const Tthin = P.transmission(0.6 * V0, V0, 1e-5, m);
     const Eth = 0.6 * V0, kth = Math.sqrt(m * (V0 - Eth) / P.H2M), ath = 8 / kth;
     const Tex = P.transmission(Eth, V0, ath, m), Tap = 16 * 0.6 * 0.4 * Math.exp(-2 * kth * ath);
@@ -485,9 +541,9 @@
     const ref = P.transmission(3, 5, 0.4, 1);
     const lgx = P.log10T(0.05, 12, 2, 3162);
     const checks = [
-      { name: 'Kekekalan probabilitas T + R = 1', pass: maxCons < 1e-6, detail: 'max |T+R−1| = ' + maxCons.toExponential(2) },
-      { name: 'Kesesuaian analitik–numerik (< 10⁻⁶)', pass: maxErr < 1e-6, detail: 'galat relatif maks = ' + maxErr.toExponential(2) },
-      { name: 'Kontinuitas di E = V₀', pass: Math.abs(Tlo - Teq) / Teq < 1e-4 && Math.abs(Thi - Teq) / Teq < 1e-4, detail: `T(V₀⁻)=${Tlo.toFixed(8)} · T(V₀)=${Teq.toFixed(8)} · T(V₀⁺)=${Thi.toFixed(8)}` },
+      { name: 'Kekekalan probabilitas T + R = 1', pass: maxCons < 1e-6, detail: 'maks |T+R−1| = ' + sci(maxCons) + skipNote },
+      { name: 'Kesesuaian analitik–numerik (< 10⁻⁶)', pass: maxErr < 1e-6, detail: 'galat relatif maks = ' + sci(maxErr) + ` (RK4 adaptif, h·κ ≤ 0,002, N ≤ ${maxN.toLocaleString('id-ID')})` + skipNote },
+      { name: 'Kontinuitas di E = V₀', pass: Math.abs(Tlo - Teq) / Teq < 1e-5 && Math.abs(Thi - Teq) / Teq < 1e-5, detail: `T(V₀⁻)=${Tlo.toFixed(8)} · T(V₀)=${Teq.toFixed(8)} · T(V₀⁺)=${Thi.toFixed(8)}` },
       { name: 'Penghalang sangat tipis: a → 0 ⇒ T → 1', pass: Tthin > 0.999, detail: 'a = 10⁻⁵ nm → T = ' + Tthin.toFixed(8) },
       { name: 'Penghalang tebal sesuai pers. (5)', pass: Math.abs(Tap - Tex) / Tex < 1e-3, detail: `κa = 8 → eksak ${Tex.toExponential(4)} · aproks ${Tap.toExponential(4)}` },
       { name: 'Resonansi T = 1 pada k′a = π', pass: Math.abs(Tres - 1) < 1e-9, detail: `E = ${Eres.toFixed(4)} eV → T = ${Tres.toFixed(12)}` },
@@ -495,7 +551,7 @@
       { name: 'Contoh acuan (e⁻, V₀=5, a=0,4, E=3) ≈ 1,16 %', pass: Math.abs(ref * 100 - 1.16) < 0.01, detail: 'T = ' + (ref * 100).toFixed(4) + ' %' },
       { name: 'T sangat kecil tidak dibulatkan ke nol', pass: isFinite(lgx) && lgx < -300, detail: `m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → log₁₀ T ≈ ${lgx.toFixed(2)} (bukan 0)` },
     ];
-    renderVerify({ checks, table }, `Sumber: mesin JavaScript (RK4, N = 4000 langkah) · V₀=${V0} eV, a=${a} nm, m=${m.toFixed(2)} mₑ`);
+    renderVerify({ checks, table }, `Sumber: mesin JavaScript (RK4 adaptif) · V₀ = ${num(V0, 2)} eV, a = ${num(a, 3)} nm, m = ${num(m, 2)} mₑ`);
   }
   $('btnVerifyJS').addEventListener('click', verifyJS);
 

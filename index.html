@@ -25,7 +25,7 @@
       <div class="brand-sub">Laboratorium Virtual Penerowongan Kuantum · Kelompok 7</div>
     </div>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tabs" aria-label="Buka menu">☰ Menu</button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tabs" aria-label="Buka menu">☰ <span id="menuCur">Beranda</span></button>
   <nav class="tabs" id="tabs" aria-label="Menu utama">
     <button data-tab="home" class="active">Beranda</button>
     <button data-tab="theory">Teori</button>
@@ -42,7 +42,7 @@
     <button data-set-theme="blue" title="Mode Biru" aria-label="Mode biru">◆</button>
     <button data-set-theme="classic" title="Mode Klasik (gaya lama)" aria-label="Mode klasik">❦</button>
   </div>
-  <div class="engine idle" id="engineBadge" title="Mesin Python (NumPy) berjalan langsung di browser lewat Pyodide. Klik untuk memuat.">
+  <div class="engine idle" id="engineBadge" title="Mesin Python (NumPy) berjalan langsung di peramban lewat Pyodide. Klik untuk memuat.">
     <span class="dot"></span><span class="txt">Python · siap dimuat</span>
   </div>
 </header>
@@ -63,7 +63,7 @@
       <div class="hero-stats">
         <div><b>6</b><span>Fitur utama</span></div>
         <div><b>3</b><span>Daerah energi</span></div>
-        <div><b>&lt;10⁻⁶</b><span>Galat analitik–numerik</span></div>
+        <div><b>&lt;10⁻⁶</b><span>Galat analitik–numerik (κa ≤ 300)</span></div>
       </div>
     </div>
     <div class="hero-visual card">
@@ -98,8 +98,8 @@
     <h2>Tujuan Pembelajaran</h2>
     <div class="goals-grid">
       <div>
-        <h4>Capaian Pembelajaran Mata Kuliah (CPMK)</h4>
-        <p>Mahasiswa mampu menerapkan Persamaan Schrödinger tak bergantung waktu pada sistem potensial satu dimensi untuk menjelaskan gejala kuantum, termasuk penerowongan melalui penghalang potensial, serta membandingkannya dengan prediksi mekanika klasik.</p>
+        <h4>Sub-CPMK (turunan CPMK 2, Blok 2: potensial tangga dan terowongan)</h4>
+        <p>Rumusan ini diturunkan dari CPMK 2 mata kuliah Fisika Kuantum, yang juga mencakup penyelesaian analitik dan numerik (Python) persamaan Schrödinger. Pada pokok bahasan ini: mahasiswa mampu menerapkan Persamaan Schrödinger tak bergantung waktu pada sistem potensial satu dimensi untuk menjelaskan gejala kuantum, termasuk penerowongan melalui penghalang potensial, serta membandingkannya dengan prediksi mekanika klasik.</p>
         <h4>Prasyarat</h4>
         <ul>
           <li>Bilangan kompleks dan fungsi eksponensial/hiperbolik</li>
@@ -126,14 +126,25 @@
   <div class="grid-2">
     <article class="card prose">
       <h2>Persamaan Schrödinger</h2>
-      <p>Partikel bermassa \(m\) dan energi \(E\) dalam satu dimensi memenuhi persamaan Schrödinger tak bergantung waktu:</p>
+      <p>Partikel bermassa \(m\) dan energi \(E\) dalam satu dimensi memenuhi persamaan Schrödinger tak bergantung waktu [1, 2, 3]:</p>
       <div class="eq">$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi \qquad (1)$$</div>
       <p>dengan \(V(x)=V_0\) untuk \(0&lt;x&lt;a\) dan \(V(x)=0\) di luar daerah tersebut. Di luar penghalang \(k=\sqrt{2mE}/\hbar\).</p>
       <p><b>Untuk \(E&gt;V_0\)</b>, gelombang di dalam penghalang berosilasi dengan \(k'=\sqrt{2m(E-V_0)}/\hbar\):</p>
       <div class="eq">$$\psi(x)=\begin{cases} e^{ikx}+r\,e^{-ikx}, & x&lt;0\\ C e^{ik'x}+D e^{-ik'x}, & 0\le x\le a\\ t\,e^{ikx}, & x&gt;a\end{cases}$$</div>
       <p><b>Untuk \(E&lt;V_0\)</b>, \(k'\) menjadi imajiner (\(k'=i\kappa\)) sehingga di dalam penghalang ψ meluruh/tumbuh eksponensial dengan \(\kappa=\sqrt{2m(V_0-E)}/\hbar\):</p>
       <div class="eq">$$\psi(x)=C e^{\kappa x}+D e^{-\kappa x},\qquad 0\le x\le a$$</div>
-      <p>Konstanta \(r, C, D, t\) ditentukan dari kontinuitas \(\psi\) dan \(d\psi/dx\) di \(x=0\) dan \(x=a\). Koefisien transmisi \(T=|t|^2\) dan refleksi \(R=|r|^2\).</p>
+      <p>Konstanta \(r, C, D, t\) ditentukan dari kontinuitas \(\psi\) dan \(d\psi/dx\) di \(x=0\) dan \(x=a\). Koefisien transmisi \(T=|t|^2\) dan refleksi \(R=|r|^2\) [1, 2].</p>
+      <details class="derive">
+        <summary>Turunan singkat: dari syarat sambungan ke rumus T</summary>
+        <p><b>1. Empat persamaan sambungan</b> (ψ dan dψ/dx kontinu):</p>
+        <div class="eq">$$x=0:\quad 1+r=C+D,\qquad ik(1-r)=ik'(C-D)$$</div>
+        <div class="eq">$$x=a:\quad Ce^{ik'a}+De^{-ik'a}=t\,e^{ika},\qquad ik'\!\left(Ce^{ik'a}-De^{-ik'a}\right)=ik\,t\,e^{ika}$$</div>
+        <p><b>2. Eliminasi C dan D.</b> Dua persamaan di \(x=a\) memberi \(C\) dan \(D\) dalam \(t\); hasilnya disubstitusikan ke persamaan di \(x=0\), lalu \(r\) dieliminasi:</p>
+        <div class="eq">$$t=\frac{4kk'\,e^{-ika}}{(k+k')^2e^{-ik'a}-(k-k')^2e^{ik'a}}$$</div>
+        <p><b>3. Kuadrat mutlak.</b> Dengan \(k^2-k'^2=2mV_0/\hbar^2\) dan \(k^2k'^2=(2m/\hbar^2)^2E(E-V_0)\):</p>
+        <div class="eq">$$T=|t|^2=\left[1+\frac{(k^2-k'^2)^2\sin^2(k'a)}{4k^2k'^2}\right]^{-1}=\left[1+\frac{V_0^2\sin^2(k'a)}{4E(E-V_0)}\right]^{-1}$$</div>
+        <p><b>4. Kasus lain.</b> Untuk \(E&lt;V_0\), substitusi \(k'=i\kappa\) dan \(\sin(i\kappa a)=i\sinh(\kappa a)\) memberi pers. (2). Untuk \(E\to V_0\), \(\sin(k'a)/k'\to a\) memberi pers. (4).</p>
+      </details>
       <h2>Koefisien Transmisi</h2>
       <p><b>Daerah \(0&lt;E&lt;V_0\)</b> (penerowongan):</p>
       <div class="eq">$$T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}\qquad(2)$$</div>
@@ -156,8 +167,8 @@
             <tr><td>\(E&gt;V_0\)</td><td>\(T=1\): selalu lolos</td><td>\(T\le1\): masih ada refleksi</td></tr>
           </tbody>
         </table>
-        <p class="note">Resonansi \(T=1\) terjadi saat \(k'a=n\pi\) (\(n=1,2,3,\dots\)): pantulan di kedua tepi penghalang saling meniadakan, mirip interferensi pada lapisan tipis.</p>
-        <p class="note">Partikel yang menembus <b>tidak kehilangan energi</b>: energinya tetap E di kedua sisi; yang berkurang adalah amplitudo (peluang).</p>
+        <p class="note">Resonansi \(T=1\) terjadi saat \(k'a=n\pi\) (\(n=1,2,3,\dots\)): pantulan di kedua tepi penghalang saling meniadakan, mirip interferensi pada lapisan tipis [1].</p>
+        <p class="note">Partikel yang menembus <b>tidak kehilangan energi</b>: energinya tetap E di kedua sisi; yang berkurang adalah amplitudo (peluang). Anggapan bahwa energi hilang di penghalang adalah miskonsepsi yang sering ditemukan [7].</p>
       </div>
       <div class="card prose">
         <h2>Konstanta yang Dipakai</h2>
@@ -178,29 +189,31 @@
     <div class="apps">
       <div class="app">
         <h4>Mikroskop Penerowongan (STM)</h4>
-        <p>Jarum logam didekatkan ke permukaan sampel hingga celah vakum sekitar 0,5 nm. Elektron menembus celah itu walaupun energinya lebih rendah daripada fungsi kerja (~4,5 eV), sehingga κ ≈ 11 nm⁻¹. Karena T ∝ e<sup>−2κa</sup>, perubahan celah 0,1 nm saja mengubah arus sekitar 9 kali, yang membuat STM mampu “melihat” atom satu per satu.</p>
+        <p>Jarum logam didekatkan ke permukaan sampel hingga celah vakum sekitar 0,5 nm. Elektron menembus celah itu walaupun energinya lebih rendah daripada fungsi kerja (~4,5 eV), sehingga κ ≈ 11 nm⁻¹. Karena T ∝ e<sup>−2κa</sup>, perubahan celah 0,1 nm saja mengubah arus sekitar 9 kali, yang membuat STM mampu “melihat” atom satu per satu [4].</p>
         <button class="btn sm" data-preset='{"E":1,"V0":5.5,"a":0.5,"m":1}'>Coba di simulasi</button>
       </div>
       <div class="app">
         <h4>Peluruhan Alfa</h4>
-        <p>Partikel alfa (≈ 7300 mₑ) terkurung oleh penghalang Coulomb inti setinggi ~25–30 MeV, padahal energinya hanya 4–9 MeV. Secara klasik ia tidak dapat keluar; secara kuantum ia menerowong (teori Gamow, 1928). Karena T bergantung eksponensial pada κa, selisih energi beberapa MeV menghasilkan waktu paruh dari mikrodetik sampai miliaran tahun.</p>
-        <p class="muted small">Skala MeV–femtometer berada di luar rentang slider; gunakan skenario proton untuk melihat efek massa besar.</p>
+        <p>Partikel alfa (≈ 7300 mₑ) terkurung oleh penghalang Coulomb inti setinggi ~25–30 MeV, padahal energinya hanya 4–9 MeV. Secara klasik ia tidak dapat keluar; secara kuantum ia menerowong (teori Gamow, 1928) [5, 9]. Karena T bergantung eksponensial pada κa, selisih energi beberapa MeV menghasilkan waktu paruh dari mikrodetik sampai miliaran tahun.</p>
+        <p class="muted small">Skala MeV–femtometer berada di luar rentang penggeser; gunakan skenario proton untuk melihat efek massa besar.</p>
       </div>
       <div class="app">
         <h4>Memori Flash dan Dioda Terowongan</h4>
-        <p>Pada memori flash, elektron dipaksa menembus lapisan oksida silikon (penghalang ~3 eV) untuk mengisi atau mengosongkan “gerbang mengambang”. Lapisan oksida dibuat cukup tebal (beberapa nm) agar T sangat kecil saat data disimpan, sehingga data bertahan bertahun-tahun. Dioda terowongan (Esaki, 1958) memakai sambungan p–n yang sangat tipis sehingga elektron menerowong langsung.</p>
+        <p>Pada memori flash jenis NAND, “gerbang mengambang” diisi dan dikosongkan lewat <b>penerowongan Fowler–Nordheim</b>: tegangan besar membuat medan listrik kuat di lapisan oksida silikon (penghalang ~3,1 eV), sehingga penghalangnya menjadi <b>segitiga</b> dan lebar efektifnya menyempit [8]. Tanpa tegangan, penghalang oksida setebal beberapa nm membuat T sangat kecil, sehingga data bertahan bertahun-tahun. Dioda terowongan [6] memakai sambungan p–n dengan <b>doping sangat tinggi</b>, sehingga daerah deplesinya hanya sekitar 10 nm dan elektron dapat menerowong langsung.</p>
+        <p class="muted small">Simulasi memakai penghalang persegi; bentuk penghalang segitiga hanya mengubah nilai κa efektif, bukan sifat eksponensialnya.</p>
         <button class="btn sm" data-preset='{"E":1,"V0":4,"a":1.5,"m":1}'>Coba di simulasi</button>
       </div>
       <div class="app">
         <h4>Fusi Nuklir di Matahari</h4>
-        <p>Di inti Matahari (~15 juta K), energi termal proton hanya ~1 keV, jauh di bawah penghalang Coulomb (~1 MeV). Tanpa penerowongan, fusi hidrogen tidak akan terjadi. Massa proton yang besar membuat κ besar, sehingga penerowongan hanya mungkin karena penghalangnya sangat tipis pada skala inti.</p>
-        <button class="btn sm" data-preset='{"E":3,"V0":5,"a":0.02,"m":1836.15}'>Coba di simulasi (proton, penghalang tipis)</button>
+        <p>Di inti Matahari (~15 juta K), energi termal proton hanya ~1 keV, jauh di bawah penghalang Coulomb (~1 MeV). Pada energi itu titik balik klasik berjarak sekitar 1.440 fm (1,44 MeV·fm / 1 keV), sehingga penghalangnya <b>tidak tipis</b> dan peluang menerowong sangat kecil. Fusi tetap terjadi karena jumlah proton sangat banyak: proton pada ekor distribusi Maxwell–Boltzmann (energi beberapa kali kT) memiliki peluang menerowong yang cukup. Hasil kali kedua faktor itu memuncak pada <b>puncak Gamow</b>, sekitar 6 keV untuk reaksi p–p [9, 10].</p>
+        <button class="btn sm" data-preset='{"E":3,"V0":5,"a":0.05,"m":1836.15}'>Coba di simulasi (proton: T sangat peka terhadap a)</button>
       </div>
     </div>
   </div>
 
   <div class="card prose refs">
     <h2>Rujukan</h2>
+    <p class="muted small">Nomor dalam kurung siku pada teks merujuk ke daftar ini.</p>
     <ol>
       <li>Griffiths, D. J., &amp; Schroeter, D. F. (2018). <i>Introduction to Quantum Mechanics</i> (3rd ed.). Cambridge University Press.</li>
       <li>Serway, R. A., Moses, C. J., &amp; Moyer, C. A. (2005). <i>Modern Physics</i> (3rd ed.). Thomson Brooks/Cole.</li>
@@ -209,6 +222,9 @@
       <li>Gamow, G. (1928). Zur Quantentheorie des Atomkernes. <i>Zeitschrift für Physik, 51</i>, 204–212.</li>
       <li>Esaki, L. (1958). New phenomenon in narrow germanium p–n junctions. <i>Physical Review, 109</i>(2), 603–604.</li>
       <li>McKagan, S. B., Perkins, K. K., &amp; Wieman, C. E. (2008). A deeper look at student learning of quantum mechanics: The case of tunneling. <i>Physical Review Special Topics – Physics Education Research, 4</i>(2), 020103.</li>
+      <li>Lenzlinger, M., &amp; Snow, E. H. (1969). Fowler–Nordheim tunneling into thermally grown SiO₂. <i>Journal of Applied Physics, 40</i>(1), 278–283.</li>
+      <li>Krane, K. S. (1988). <i>Introductory Nuclear Physics</i>. John Wiley &amp; Sons.</li>
+      <li>Adelberger, E. G., dkk. (2011). Solar fusion cross sections. II. The pp chain and CNO cycles. <i>Reviews of Modern Physics, 83</i>(1), 195–245.</li>
     </ol>
   </div>
 </section>
@@ -220,15 +236,15 @@
       <h3>Pengatur Parameter Interaktif</h3>
       <div class="ctrl">
         <label for="sE">Energi partikel <i>E</i> <span class="tip" tabindex="0" data-tip="Energi kinetik partikel datang. Bandingkan dengan V₀: E < V₀ = penerowongan, E > V₀ = di atas penghalang.">?</span><output id="oE"></output></label>
-        <input type="range" id="sE" min="0.05" max="15" step="0.01" value="3">
+        <div class="rng"><input type="range" id="sE" min="0.05" max="15" step="0.01" value="3" aria-label="Energi partikel (penggeser)"><input type="text" inputmode="decimal" id="nE" class="inp num" min="0.05" max="15" step="0.01" value="3" aria-label="Energi partikel dalam eV"></div>
       </div>
       <div class="ctrl">
         <label for="sV">Tinggi penghalang <i>V₀</i> <span class="tip" tabindex="0" data-tip="Energi potensial di dalam penghalang (0 < x < a). Makin tinggi V₀, makin besar κ dan makin kecil T.">?</span><output id="oV"></output></label>
-        <input type="range" id="sV" min="0.5" max="12" step="0.05" value="5">
+        <div class="rng"><input type="range" id="sV" min="0.5" max="12" step="0.05" value="5" aria-label="Tinggi penghalang (penggeser)"><input type="text" inputmode="decimal" id="nV" class="inp num" min="0.5" max="12" step="0.05" value="5" aria-label="Tinggi penghalang dalam eV"></div>
       </div>
       <div class="ctrl">
         <label for="sA">Lebar penghalang <i>a</i> <span class="tip" tabindex="0" data-tip="Tebal penghalang. Untuk E < V₀, T turun kira-kira sebanding e^(−2κa).">?</span><output id="oA"></output></label>
-        <input type="range" id="sA" min="0.02" max="2" step="0.005" value="0.4">
+        <div class="rng"><input type="range" id="sA" min="0.02" max="2" step="0.005" value="0.4" aria-label="Lebar penghalang (penggeser)"><input type="text" inputmode="decimal" id="nA" class="inp num" min="0.02" max="2" step="0.005" value="0.4" aria-label="Lebar penghalang dalam nm"></div>
       </div>
       <div class="ctrl">
         <label for="selM">Massa partikel <span class="tip" tabindex="0" data-tip="Massa dalam kelipatan massa elektron. κ ∝ √m, jadi partikel berat sulit menerowong (limit klasik).">?</span><output id="oM"></output></label>
@@ -257,7 +273,7 @@
       <div class="readouts" aria-live="polite">
         <div class="ro"><span>Rezim</span><b id="rRegime">—</b></div>
         <div class="ro"><span>T kuantum <span class="tip" tabindex="0" data-tip="Peluang partikel diteruskan, dari pers. (2)–(4). Nilai sangat kecil ditulis dalam pangkat sepuluh.">?</span></span><b id="rTq" class="c-q">—</b></div>
-        <div class="ro"><span>R kuantum</span><b id="rRq" class="c-r">—</b></div>
+        <div class="ro"><span>R kuantum <span class="tip" tabindex="0" data-tip="R dihitung sebagai 1 − T. Kekekalan peluang T + R = 1 diperiksa secara independen (integrasi numerik) di halaman Verifikasi.">?</span></span><b id="rRq" class="c-r">—</b></div>
         <div class="ro"><span>T klasik</span><b id="rTc" class="c-c">—</b></div>
         <div class="ro"><span>ΔT (kuantum − klasik)</span><b id="rDT">—</b></div>
         <div class="ro"><span id="rKlabel">κa</span><b id="rKa">—</b></div>
@@ -281,6 +297,7 @@
           <span class="sub">Setiap titik adalah satu partikel; hasil empiris mendekati nilai teoretis</span>
           <div class="spacer"></div>
           <button class="btn sm" id="btnFire">Tembakkan 200</button>
+          <button class="btn sm" id="btnFire2k">Tembakkan 2.000</button>
           <button class="btn sm ghost" id="btnReset">Reset</button>
         </div>
         <canvas id="cvStream" role="img" aria-label="Simulasi aliran partikel klasik dan kuantum"></canvas>
@@ -289,6 +306,7 @@
           <div class="bar-row"><span>Kuantum</span><div class="bar"><i id="bQ" class="b-q"></i></div><b id="bQv">0 %</b><small id="cntQ">0 / 0</small></div>
           <div class="bar-row"><span>Teori T</span><div class="bar"><i id="bT" class="b-t"></i></div><b id="bTv">0 %</b><small>analitik</small></div>
         </div>
+        <p class="muted small mt">Angka ± adalah galat baku binomial √(T(1 − T)/N): fluktuasi hasil empiris akibat jumlah partikel N yang terbatas, bukan galat model. Untuk T kecil, gunakan 2.000 partikel.</p>
       </div>
     </div>
   </div>
@@ -338,6 +356,7 @@
       <button class="btn primary" id="btnVerifyPy">Jalankan (Python)</button>
     </div>
   </div>
+  <p class="chip vparams" id="verifyParams" aria-live="polite"></p>
   <div class="grid-2">
     <div class="card">
       <h3>Hasil Kriteria</h3>
@@ -345,7 +364,7 @@
     </div>
     <div class="card">
       <h3>Tabel Analitik vs Numerik</h3>
-      <div class="tbl-wrap"><table class="tbl mono" id="verifyTable"><thead><tr><th>E (eV)</th><th>T analitik</th><th>T numerik</th><th>Galat relatif</th><th>T+R</th></tr></thead><tbody></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl mono" id="verifyTable"><thead><tr><th>E (eV)</th><th>T analitik (%)</th><th>T numerik (%)</th><th>Galat relatif</th><th>T + R</th></tr></thead><tbody></tbody></table></div>
       <p class="muted small" id="verifySrc"></p>
     </div>
   </div>
@@ -360,13 +379,14 @@
   <div class="quiz-wrap wide">
     <div class="card">
       <div class="quiz-top"><h2>Tugas Terstruktur</h2><span class="chip" id="taskProg"></span></div>
-      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Untuk setiap tugas, <b>percobaan pertama yang dihitung</b>.</p>
+      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Untuk setiap tugas, <b>percobaan pertama yang dihitung</b>. Gunakan isian angka di samping penggeser untuk nilai yang tepat.</p>
       <p class="privacy">🔒 Data hanya disimpan di peramban perangkat ini dan <b>tidak dikirim ke server</b>. Tekan <b>Unduh hasil (CSV)</b> sebelum menutup halaman; nama berkas memuat kode responden.</p>
       <div class="resp-row">
         <label for="respCode">Kode responden</label>
         <input id="respCode" class="inp" placeholder="contoh: R07" maxlength="20" autocomplete="off">
         <span class="muted small" id="deviceInfo"></span>
       </div>
+      <p class="form-msg" id="respMsg" role="alert" aria-live="assertive"></p>
       <div id="taskList" class="task-list"></div>
       <div class="row-gap mt">
         <button class="btn primary" id="btnTaskCSV">Unduh hasil (CSV)</button>
@@ -425,7 +445,7 @@
       <div class="addie">
         <div><b>A</b><span>Analisis</span></div><div><b>D</b><span>Desain</span></div><div><b>D</b><span>Pengembangan</span></div><div><b>I</b><span>Implementasi</span></div><div><b>E</b><span>Evaluasi</span></div>
       </div>
-      <p>Teknologi: HTML, CSS, dan JavaScript (Canvas) untuk antarmuka; Python (NumPy, Matplotlib) sebagai mesin acuan kebenaran, dijalankan di browser dengan Pyodide.</p>
+      <p>Teknologi: HTML, CSS, dan JavaScript (Canvas) untuk antarmuka; Python (NumPy, Matplotlib) sebagai mesin acuan kebenaran, dijalankan di peramban dengan Pyodide.</p>
       <p>Kode sumber: <a href="https://github.com/dbdiro/q-tunnel-lab" target="_blank" rel="noopener">github.com/dbdiro/q-tunnel-lab</a></p>
     </div>
     <div class="card prose">
@@ -443,21 +463,32 @@
 
 <footer class="foot">
   © 2026 Kelompok 7 — Ernauli Br. Haloho · Heny Asvarinda · Dila Badiro · Q-Tunnel Lab
-  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.2.0 · Apa yang baru?</button>
+  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.3.0 · Apa yang baru?</button>
 </footer>
 
 <dialog id="changelog" aria-labelledby="clTitle">
   <div class="cl-head">
-    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.2.0</h2><p class="muted small">30 November 2026 · tindak lanjut masukan dosen pengampu</p></div>
+    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.3.0</h2><p class="muted small">2 Desember 2026 · revisi hasil validasi ahli materi dan ahli media</p></div>
     <button class="btn sm ghost" id="clClose" aria-label="Tutup">✕</button>
   </div>
   <div class="cl-body">
-    <h4>v1.2.0</h4>
+    <h4>v1.3.0</h4>
+    <ul>
+      <li><b>Verifikasi numerik adaptif.</b> Jumlah langkah RK4 menyesuaikan κa (h·κ ≤ 0,002), sehingga galat analitik–numerik di bawah 10⁻⁶ juga untuk muon, proton, dan penghalang lebar. Energi dengan κa &gt; 300 ditandai “di luar jangkauan numerik” (bukan NaN), dan uji diulang otomatis bila parameter berubah.</li>
+      <li><b>Teori:</b> label Sub-CPMK, turunan singkat dari syarat sambungan ke rumus T, penjelasan memori flash (Fowler–Nordheim) dan fusi Matahari (puncak Gamow) yang diperbaiki, serta nomor rujukan di dalam teks.</li>
+      <li><b>Kuis:</b> pasangan soal paket A dan B disetarakan; pengecoh diganti dengan miskonsepsi nyata; soal ke-13 tentang penerapan (STM, memori flash).</li>
+      <li><b>Tugas 4</b> tentang kepekaan arus STM; umpan balik tugas disertai langkah penyelesaian.</li>
+      <li><b>Simulasi:</b> isian angka di samping penggeser, tombol 2.000 partikel, galat baku binomial, dan keterangan R = 1 − T.</li>
+      <li><b>Format:</b> koma desimal dan pangkat sepuluh (10⁻⁵) pada keluaran dan sumbu grafik; T dalam persen pada Simulasi dan Verifikasi; legenda grafik tidak menimpa kurva; penanda bila kurva di bawah batas sumbu.</li>
+      <li><b>Ponsel:</b> halaman Teori, Verifikasi, dan Tim tidak lagi melebihi lebar layar; tombol menu menampilkan nama halaman aktif.</li>
+      <li>Kontras tema terang dan label tombol bergradasi ditingkatkan; tautan dan tombol tutup minimal 44 px; pemberitahuan versi hilang sendiri; pesan sebaris menggantikan kotak dialog.</li>
+    </ul>
+    <h4>v1.2.0 (30 November 2026)</h4>
     <ul>
       <li><b>Pretes dan postes memakai paket soal berbeda</b> (paket A dan paket B, 12 soal setara per indikator). Kunci dan pembahasan tidak ditampilkan pada pretes dan postes, hanya pada Latihan.</li>
       <li><b>Aturan data</b>: hanya percobaan pertama yang dihitung (kolom <i>percobaan_ke</i> dan <i>dihitung</i> di CSV); berkas CSV memuat kode responden dan tanggal; pengingat sebelum menutup halaman bila data belum diunduh; catatan privasi.</li>
       <li>Istilah diseragamkan menjadi <b>Skenario terpandu</b>.</li>
-      <li>Target sentuh minimal 44 × 44 piksel untuk tombol tema, status Python, “Apa yang baru?”, kotak centang, dan slider.</li>
+      <li>Target sentuh minimal 44 × 44 piksel untuk tombol tema, status Python, “Apa yang baru?”, kotak centang, dan penggeser.</li>
       <li>Kontras teks kecil ditingkatkan hingga ≥ 4,5 : 1 pada semua tema.</li>
       <li>T yang sangat kecil ditampilkan sebagai orde besar (log₁₀ T), tanpa mantisa yang tidak bermakna.</li>
       <li>Satuan “eV” pada header tabel Verifikasi tidak lagi berhuruf kapital.</li>
@@ -465,7 +496,7 @@
     <h4>v1.1.0 (27 November 2026) · Baru</h4>
 
     <ul>
-      <li><b>Python aktif di situs publik.</b> Verifikasi Python kini berjalan langsung di browser (Pyodide + NumPy + Matplotlib), tanpa server.</li>
+      <li><b>Python aktif di situs publik.</b> Verifikasi Python kini berjalan langsung di peramban (Pyodide + NumPy + Matplotlib), tanpa server.</li>
       <li><b>Tujuan pembelajaran</b>: CPMK, indikator ketercapaian, prasyarat, dan perkiraan waktu belajar di halaman Teori.</li>
       <li><b>Rujukan</b>: daftar pustaka buku dan artikel acuan.</li>
       <li><b>Penerapan nyata dijelaskan</b>: STM, peluruhan alfa, memori flash, dan fusi di Matahari, dengan tombol “Coba di simulasi”.</li>
@@ -487,7 +518,7 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden>
-  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.2.0</b></span>
+  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.3.0</b></span>
   <button class="btn sm" id="toastOpen">Lihat perubahan</button>
   <button class="btn sm ghost" id="toastClose" aria-label="Tutup pemberitahuan">✕</button>
 </div>

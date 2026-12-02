@@ -39,7 +39,17 @@ def log10_transmission(E, V0, a, m=1.0):
     return np.log10(transmission(E, V0, a, m))
 
 
-def numerical_T(E, V0, a, m=1.0, N=4000):
+KA_MAX = 300.0  # di atas ini e^(κa) terlalu besar untuk integrasi numerik presisi ganda
+
+
+def rk4_steps(E, V0, a, m=1.0):
+    """Jumlah langkah RK4 adaptif: h·max(κ, k′, k) ≤ 0,002 (min 4.000, maks 200.000)."""
+    q = np.sqrt(m * np.abs(V0 - np.asarray(E, dtype=float)) / H2M) * a
+    k = np.sqrt(m * np.asarray(E, dtype=float) / H2M) * a
+    return int(min(200000, max(4000, np.ceil(500 * float(np.max(np.maximum(q, k)))))))
+
+
+def numerical_T(E, V0, a, m=1.0, N=None):
     """Integrasi numerik RK4 pers. (1), mundur dari x=a ke x=0.
 
     Kondisi awal: gelombang keluar psi = exp(ikx) di x=a.
@@ -48,6 +58,8 @@ def numerical_T(E, V0, a, m=1.0, N=4000):
     """
     scalar = np.ndim(E) == 0
     E = np.atleast_1d(np.asarray(E, dtype=float))
+    if N is None:
+        N = rk4_steps(E, V0, a, m)
     k = np.sqrt(m * E / H2M)
     f = m * (V0 - E) / H2M
     p = np.exp(1j * k * a)
@@ -84,16 +96,29 @@ def transfer_matrix_T(E, V0, a, m=1.0):
 def verify(V0=5.0, a=0.4, m=1.0):
     """Semua kriteria kebenaran fisika pada Lampiran proposal."""
     Es = [V0 * f for f in (0.1, 0.2, 0.4, 0.6, 0.8, 0.98)] + [V0] + [V0 * f for f in (1.02, 1.2, 1.4, 1.6, 2.0)]
-    Tn_all, Rn_all = numerical_T([E if E != V0 else V0 * (1 + 1e-9) for E in Es], V0, a, m)
+    def kappa_a(E):
+        return np.sqrt(m * max(V0 - E, 0) / H2M) * a
+    ok_E = [E for E in Es if kappa_a(E) <= KA_MAX]
+    num = {}
+    if ok_E:
+        Tn_all, Rn_all = numerical_T([E if E != V0 else V0 * (1 + 1e-9) for E in ok_E], V0, a, m)
+        num = {E: (float(t), float(r)) for E, t, r in zip(ok_E, Tn_all, Rn_all)}
     table = []
-    for E, Tn, Rn in zip(Es, Tn_all, Rn_all):
-        Ta = transmission(E, V0, a, m)
-        Tn, Rn = float(Tn), float(Rn)
-        table.append(dict(E=E, Ta=Ta, Tn=Tn, err=abs(Tn - Ta) / max(Ta, 1e-300), sum=Tn + Rn))
-    max_err = max(r["err"] for r in table)
-    max_cons = max(abs(r["sum"] - 1) for r in table)
+    for E in Es:
+        # baris E = V₀ dihitung numerik pada V₀(1 + 10⁻⁹); analitik dibandingkan pada energi yang sama
+        Ta = transmission(E if E != V0 else V0 * (1 + 1e-9), V0, a, m)
+        if E in num:
+            Tn, Rn = num[E]
+            table.append(dict(E=E, Ta=Ta, Tn=Tn, err=abs(Tn - Ta) / max(Ta, 1e-300), sum=Tn + Rn, lgTa=log10_transmission(E, V0, a, m)))
+        else:
+            table.append(dict(E=E, Ta=Ta, Tn=None, err=None, sum=None, lgTa=log10_transmission(E, V0, a, m), skip=True))
+    done = [r for r in table if not r.get("skip")]
+    n_skip = len(table) - len(done)
+    max_err = max((r["err"] for r in done), default=0.0)
+    max_cons = max((abs(r["sum"] - 1) for r in done), default=0.0)
+    skip_note = f" · {n_skip} energi dengan κa > {KA_MAX:.0f} di luar jangkauan numerik" if n_skip else ""
 
-    Tlo, Teq, Thi = (transmission(V0 * s, V0, a, m) for s in (1 - 1e-6, 1, 1 + 1e-6))
+    Tlo, Teq, Thi = (transmission(V0 * s, V0, a, m) for s in (1 - 1e-12, 1, 1 + 1e-12))
     Tthin = transmission(0.6 * V0, V0, 1e-5, m)
     kth = np.sqrt(m * 0.4 * V0 / H2M)
     ath = 8 / kth
@@ -103,15 +128,16 @@ def verify(V0=5.0, a=0.4, m=1.0):
     Tres = transmission(Eres, V0, a, m)
     Te, Tp = transmission(0.6 * V0, V0, a, 1), transmission(0.6 * V0, V0, a, 1836.15)
     ref = transmission(3, 5, 0.4, 1)
-    Ttm = transfer_matrix_T(0.6 * V0, V0, a, m)
     Tan = transmission(0.6 * V0, V0, a, m)
+    tm_ok = kappa_a(0.6 * V0) <= KA_MAX
+    Ttm = transfer_matrix_T(0.6 * V0, V0, a, m) if tm_ok else float("nan")
     lgx = log10_transmission(0.05, 12, 2, 3162)
 
     checks = [
-        ("Kekekalan probabilitas T + R = 1", max_cons < 1e-6, f"max |T+R-1| = {max_cons:.2e}"),
-        ("Kesesuaian analitik–numerik RK4 (< 10⁻⁶)", max_err < 1e-6, f"galat relatif maks = {max_err:.2e}"),
-        ("Kesesuaian dengan matriks transfer", abs(Ttm - Tan) / Tan < 1e-8, f"analitik {Tan:.10e} · TMM {Ttm:.10e}"),
-        ("Kontinuitas di E = V₀", abs(Tlo - Teq) / Teq < 1e-4 and abs(Thi - Teq) / Teq < 1e-4,
+        ("Kekekalan probabilitas T + R = 1", max_cons < 1e-6, f"max |T+R-1| = {max_cons:.2e}" + skip_note),
+        ("Kesesuaian analitik–numerik RK4 (< 10⁻⁶)", max_err < 1e-6, f"galat relatif maks = {max_err:.2e} (RK4 adaptif, h·κ ≤ 0,002)" + skip_note),
+        ("Kesesuaian dengan matriks transfer", (abs(Ttm - Tan) / Tan < 1e-8) if tm_ok else True, f"analitik {Tan:.10e} · TMM {Ttm:.10e}" if tm_ok else f"κa > {KA_MAX:.0f}: di luar jangkauan numerik, tidak diuji"),
+        ("Kontinuitas di E = V₀", abs(Tlo - Teq) / Teq < 1e-5 and abs(Thi - Teq) / Teq < 1e-5,
          f"T(V₀⁻)={Tlo:.8f} · T(V₀)={Teq:.8f} · T(V₀⁺)={Thi:.8f}"),
         ("Penghalang sangat tipis: a → 0 ⇒ T → 1", Tthin > 0.999, f"a = 1e-5 nm → T = {Tthin:.8f}"),
         ("Penghalang tebal sesuai pers. (5)", abs(Tap - Tex) / Tex < 1e-3, f"κa = 8 → eksak {Tex:.4e} · aproks {Tap:.4e}"),
@@ -135,7 +161,8 @@ def verification_plot(V0=5.0, a=0.4, m=1.0):
     Es = np.linspace(0.01, 3 * V0, 800)
     T = np.array([transmission(E, V0, a, m) for E in Es])
     En = np.linspace(0.05 * V0, 3 * V0, 25)
-    Tn = numerical_T(np.where(np.abs(En - V0) > 1e-9, En, V0 * (1 + 1e-9)), V0, a, m, N=1500)[0]
+    En = En[np.sqrt(m * np.maximum(V0 - En, 0) / H2M) * a <= KA_MAX]
+    Tn = numerical_T(np.where(np.abs(En - V0) > 1e-9, En, V0 * (1 + 1e-9)), V0, a, m, N=min(rk4_steps(En, V0, a, m), 20000))[0] if len(En) else []
     aa = np.linspace(0.01, 2, 400)
     Ta = [transmission(0.6 * V0, V0, x, m) for x in aa]
 

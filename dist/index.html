@@ -410,6 +410,43 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
 .theme-switch button.on{color:var(--on-accent)}
 .scenarios button,.btn.sm,.mode-row .btn{min-height:44px}
 
+/* ===================== v1.3 ===================== */
+.rng{display:grid;grid-template-columns:1fr 86px;gap:10px;align-items:center}
+.inp.num{min-width:0;width:100%;padding:8px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.bar-row{grid-template-columns:70px 1fr 70px minmax(120px,auto)}
+.vparams{display:inline-block;margin:0 0 14px}
+#verifyTable tr.skip td{color:var(--muted);font-style:italic}
+/* tata letak ponsel: kolom grid tidak boleh melebar karena tabel/persamaan */
+.grid-2>*,.sim-layout>*,.dual>*,.team>*,.goals-grid>*,.apps>*{min-width:0}
+.card{min-width:0}
+.tbl-wrap,.eq{max-width:100%;overflow-x:auto}
+@media (max-width:860px){
+  #page-verify .grid-2,#page-analysis .grid-2,.grid-2{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:60px 1fr 60px}
+}
+/* target sentuh sisa */
+.skip:focus{min-height:44px;display:inline-flex;align-items:center}
+#toastClose{min-width:44px}
+.team a,.prose a,.cl-body a{display:inline-block;padding:12px 0;margin:-12px 0}
+/* kontras v1.3 */
+[data-theme="light"]{--muted:#525e78}
+.lead{color:var(--text2)}
+.vitem.pass .ic{color:var(--ok)}
+[data-theme="light"] .vitem.pass .ic{color:#086244}
+:root,[data-theme="dark"]{--btn-grad:linear-gradient(135deg,#38d6ff,#a592ff)}
+[data-theme="light"]{--btn-grad:linear-gradient(135deg,#0573a0,#5b3fd6)}
+[data-theme="blue"]{--btn-grad:linear-gradient(135deg,#5ff0ff,#b9d6ff)}
+.btn.primary{background:var(--btn-grad)}
+[data-theme="classic"] .btn.primary{background:var(--q2)}
+.form-msg{color:var(--bad);font-size:13px;font-weight:600}
+.toast{bottom:auto;top:86px}
+.addie{grid-template-columns:repeat(5,minmax(0,1fr))}
+.addie span{display:block;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:420px){ .addie{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.skip{min-height:44px;display:inline-flex;align-items:center}
+details.derive{margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.derive summary{cursor:pointer;font-weight:600;color:var(--q);min-height:32px}
+
 </style>
 </head>
 <body>
@@ -425,7 +462,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <div class="brand-sub">Laboratorium Virtual Penerowongan Kuantum · Kelompok 7</div>
     </div>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tabs" aria-label="Buka menu">☰ Menu</button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tabs" aria-label="Buka menu">☰ <span id="menuCur">Beranda</span></button>
   <nav class="tabs" id="tabs" aria-label="Menu utama">
     <button data-tab="home" class="active">Beranda</button>
     <button data-tab="theory">Teori</button>
@@ -442,7 +479,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
     <button data-set-theme="blue" title="Mode Biru" aria-label="Mode biru">◆</button>
     <button data-set-theme="classic" title="Mode Klasik (gaya lama)" aria-label="Mode klasik">❦</button>
   </div>
-  <div class="engine idle" id="engineBadge" title="Mesin Python (NumPy) berjalan langsung di browser lewat Pyodide. Klik untuk memuat.">
+  <div class="engine idle" id="engineBadge" title="Mesin Python (NumPy) berjalan langsung di peramban lewat Pyodide. Klik untuk memuat.">
     <span class="dot"></span><span class="txt">Python · siap dimuat</span>
   </div>
 </header>
@@ -463,7 +500,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <div class="hero-stats">
         <div><b>6</b><span>Fitur utama</span></div>
         <div><b>3</b><span>Daerah energi</span></div>
-        <div><b>&lt;10⁻⁶</b><span>Galat analitik–numerik</span></div>
+        <div><b>&lt;10⁻⁶</b><span>Galat analitik–numerik (κa ≤ 300)</span></div>
       </div>
     </div>
     <div class="hero-visual card">
@@ -498,8 +535,8 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
     <h2>Tujuan Pembelajaran</h2>
     <div class="goals-grid">
       <div>
-        <h4>Capaian Pembelajaran Mata Kuliah (CPMK)</h4>
-        <p>Mahasiswa mampu menerapkan Persamaan Schrödinger tak bergantung waktu pada sistem potensial satu dimensi untuk menjelaskan gejala kuantum, termasuk penerowongan melalui penghalang potensial, serta membandingkannya dengan prediksi mekanika klasik.</p>
+        <h4>Sub-CPMK (turunan CPMK 2, Blok 2: potensial tangga dan terowongan)</h4>
+        <p>Rumusan ini diturunkan dari CPMK 2 mata kuliah Fisika Kuantum, yang juga mencakup penyelesaian analitik dan numerik (Python) persamaan Schrödinger. Pada pokok bahasan ini: mahasiswa mampu menerapkan Persamaan Schrödinger tak bergantung waktu pada sistem potensial satu dimensi untuk menjelaskan gejala kuantum, termasuk penerowongan melalui penghalang potensial, serta membandingkannya dengan prediksi mekanika klasik.</p>
         <h4>Prasyarat</h4>
         <ul>
           <li>Bilangan kompleks dan fungsi eksponensial/hiperbolik</li>
@@ -526,14 +563,25 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
   <div class="grid-2">
     <article class="card prose">
       <h2>Persamaan Schrödinger</h2>
-      <p>Partikel bermassa \(m\) dan energi \(E\) dalam satu dimensi memenuhi persamaan Schrödinger tak bergantung waktu:</p>
+      <p>Partikel bermassa \(m\) dan energi \(E\) dalam satu dimensi memenuhi persamaan Schrödinger tak bergantung waktu [1, 2, 3]:</p>
       <div class="eq">$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi \qquad (1)$$</div>
       <p>dengan \(V(x)=V_0\) untuk \(0&lt;x&lt;a\) dan \(V(x)=0\) di luar daerah tersebut. Di luar penghalang \(k=\sqrt{2mE}/\hbar\).</p>
       <p><b>Untuk \(E&gt;V_0\)</b>, gelombang di dalam penghalang berosilasi dengan \(k'=\sqrt{2m(E-V_0)}/\hbar\):</p>
       <div class="eq">$$\psi(x)=\begin{cases} e^{ikx}+r\,e^{-ikx}, & x&lt;0\\ C e^{ik'x}+D e^{-ik'x}, & 0\le x\le a\\ t\,e^{ikx}, & x&gt;a\end{cases}$$</div>
       <p><b>Untuk \(E&lt;V_0\)</b>, \(k'\) menjadi imajiner (\(k'=i\kappa\)) sehingga di dalam penghalang ψ meluruh/tumbuh eksponensial dengan \(\kappa=\sqrt{2m(V_0-E)}/\hbar\):</p>
       <div class="eq">$$\psi(x)=C e^{\kappa x}+D e^{-\kappa x},\qquad 0\le x\le a$$</div>
-      <p>Konstanta \(r, C, D, t\) ditentukan dari kontinuitas \(\psi\) dan \(d\psi/dx\) di \(x=0\) dan \(x=a\). Koefisien transmisi \(T=|t|^2\) dan refleksi \(R=|r|^2\).</p>
+      <p>Konstanta \(r, C, D, t\) ditentukan dari kontinuitas \(\psi\) dan \(d\psi/dx\) di \(x=0\) dan \(x=a\). Koefisien transmisi \(T=|t|^2\) dan refleksi \(R=|r|^2\) [1, 2].</p>
+      <details class="derive">
+        <summary>Turunan singkat: dari syarat sambungan ke rumus T</summary>
+        <p><b>1. Empat persamaan sambungan</b> (ψ dan dψ/dx kontinu):</p>
+        <div class="eq">$$x=0:\quad 1+r=C+D,\qquad ik(1-r)=ik'(C-D)$$</div>
+        <div class="eq">$$x=a:\quad Ce^{ik'a}+De^{-ik'a}=t\,e^{ika},\qquad ik'\!\left(Ce^{ik'a}-De^{-ik'a}\right)=ik\,t\,e^{ika}$$</div>
+        <p><b>2. Eliminasi C dan D.</b> Dua persamaan di \(x=a\) memberi \(C\) dan \(D\) dalam \(t\); hasilnya disubstitusikan ke persamaan di \(x=0\), lalu \(r\) dieliminasi:</p>
+        <div class="eq">$$t=\frac{4kk'\,e^{-ika}}{(k+k')^2e^{-ik'a}-(k-k')^2e^{ik'a}}$$</div>
+        <p><b>3. Kuadrat mutlak.</b> Dengan \(k^2-k'^2=2mV_0/\hbar^2\) dan \(k^2k'^2=(2m/\hbar^2)^2E(E-V_0)\):</p>
+        <div class="eq">$$T=|t|^2=\left[1+\frac{(k^2-k'^2)^2\sin^2(k'a)}{4k^2k'^2}\right]^{-1}=\left[1+\frac{V_0^2\sin^2(k'a)}{4E(E-V_0)}\right]^{-1}$$</div>
+        <p><b>4. Kasus lain.</b> Untuk \(E&lt;V_0\), substitusi \(k'=i\kappa\) dan \(\sin(i\kappa a)=i\sinh(\kappa a)\) memberi pers. (2). Untuk \(E\to V_0\), \(\sin(k'a)/k'\to a\) memberi pers. (4).</p>
+      </details>
       <h2>Koefisien Transmisi</h2>
       <p><b>Daerah \(0&lt;E&lt;V_0\)</b> (penerowongan):</p>
       <div class="eq">$$T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}\qquad(2)$$</div>
@@ -556,8 +604,8 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
             <tr><td>\(E&gt;V_0\)</td><td>\(T=1\): selalu lolos</td><td>\(T\le1\): masih ada refleksi</td></tr>
           </tbody>
         </table>
-        <p class="note">Resonansi \(T=1\) terjadi saat \(k'a=n\pi\) (\(n=1,2,3,\dots\)): pantulan di kedua tepi penghalang saling meniadakan, mirip interferensi pada lapisan tipis.</p>
-        <p class="note">Partikel yang menembus <b>tidak kehilangan energi</b>: energinya tetap E di kedua sisi; yang berkurang adalah amplitudo (peluang).</p>
+        <p class="note">Resonansi \(T=1\) terjadi saat \(k'a=n\pi\) (\(n=1,2,3,\dots\)): pantulan di kedua tepi penghalang saling meniadakan, mirip interferensi pada lapisan tipis [1].</p>
+        <p class="note">Partikel yang menembus <b>tidak kehilangan energi</b>: energinya tetap E di kedua sisi; yang berkurang adalah amplitudo (peluang). Anggapan bahwa energi hilang di penghalang adalah miskonsepsi yang sering ditemukan [7].</p>
       </div>
       <div class="card prose">
         <h2>Konstanta yang Dipakai</h2>
@@ -578,29 +626,31 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
     <div class="apps">
       <div class="app">
         <h4>Mikroskop Penerowongan (STM)</h4>
-        <p>Jarum logam didekatkan ke permukaan sampel hingga celah vakum sekitar 0,5 nm. Elektron menembus celah itu walaupun energinya lebih rendah daripada fungsi kerja (~4,5 eV), sehingga κ ≈ 11 nm⁻¹. Karena T ∝ e<sup>−2κa</sup>, perubahan celah 0,1 nm saja mengubah arus sekitar 9 kali, yang membuat STM mampu “melihat” atom satu per satu.</p>
+        <p>Jarum logam didekatkan ke permukaan sampel hingga celah vakum sekitar 0,5 nm. Elektron menembus celah itu walaupun energinya lebih rendah daripada fungsi kerja (~4,5 eV), sehingga κ ≈ 11 nm⁻¹. Karena T ∝ e<sup>−2κa</sup>, perubahan celah 0,1 nm saja mengubah arus sekitar 9 kali, yang membuat STM mampu “melihat” atom satu per satu [4].</p>
         <button class="btn sm" data-preset='{"E":1,"V0":5.5,"a":0.5,"m":1}'>Coba di simulasi</button>
       </div>
       <div class="app">
         <h4>Peluruhan Alfa</h4>
-        <p>Partikel alfa (≈ 7300 mₑ) terkurung oleh penghalang Coulomb inti setinggi ~25–30 MeV, padahal energinya hanya 4–9 MeV. Secara klasik ia tidak dapat keluar; secara kuantum ia menerowong (teori Gamow, 1928). Karena T bergantung eksponensial pada κa, selisih energi beberapa MeV menghasilkan waktu paruh dari mikrodetik sampai miliaran tahun.</p>
-        <p class="muted small">Skala MeV–femtometer berada di luar rentang slider; gunakan skenario proton untuk melihat efek massa besar.</p>
+        <p>Partikel alfa (≈ 7300 mₑ) terkurung oleh penghalang Coulomb inti setinggi ~25–30 MeV, padahal energinya hanya 4–9 MeV. Secara klasik ia tidak dapat keluar; secara kuantum ia menerowong (teori Gamow, 1928) [5, 9]. Karena T bergantung eksponensial pada κa, selisih energi beberapa MeV menghasilkan waktu paruh dari mikrodetik sampai miliaran tahun.</p>
+        <p class="muted small">Skala MeV–femtometer berada di luar rentang penggeser; gunakan skenario proton untuk melihat efek massa besar.</p>
       </div>
       <div class="app">
         <h4>Memori Flash dan Dioda Terowongan</h4>
-        <p>Pada memori flash, elektron dipaksa menembus lapisan oksida silikon (penghalang ~3 eV) untuk mengisi atau mengosongkan “gerbang mengambang”. Lapisan oksida dibuat cukup tebal (beberapa nm) agar T sangat kecil saat data disimpan, sehingga data bertahan bertahun-tahun. Dioda terowongan (Esaki, 1958) memakai sambungan p–n yang sangat tipis sehingga elektron menerowong langsung.</p>
+        <p>Pada memori flash jenis NAND, “gerbang mengambang” diisi dan dikosongkan lewat <b>penerowongan Fowler–Nordheim</b>: tegangan besar membuat medan listrik kuat di lapisan oksida silikon (penghalang ~3,1 eV), sehingga penghalangnya menjadi <b>segitiga</b> dan lebar efektifnya menyempit [8]. Tanpa tegangan, penghalang oksida setebal beberapa nm membuat T sangat kecil, sehingga data bertahan bertahun-tahun. Dioda terowongan [6] memakai sambungan p–n dengan <b>doping sangat tinggi</b>, sehingga daerah deplesinya hanya sekitar 10 nm dan elektron dapat menerowong langsung.</p>
+        <p class="muted small">Simulasi memakai penghalang persegi; bentuk penghalang segitiga hanya mengubah nilai κa efektif, bukan sifat eksponensialnya.</p>
         <button class="btn sm" data-preset='{"E":1,"V0":4,"a":1.5,"m":1}'>Coba di simulasi</button>
       </div>
       <div class="app">
         <h4>Fusi Nuklir di Matahari</h4>
-        <p>Di inti Matahari (~15 juta K), energi termal proton hanya ~1 keV, jauh di bawah penghalang Coulomb (~1 MeV). Tanpa penerowongan, fusi hidrogen tidak akan terjadi. Massa proton yang besar membuat κ besar, sehingga penerowongan hanya mungkin karena penghalangnya sangat tipis pada skala inti.</p>
-        <button class="btn sm" data-preset='{"E":3,"V0":5,"a":0.02,"m":1836.15}'>Coba di simulasi (proton, penghalang tipis)</button>
+        <p>Di inti Matahari (~15 juta K), energi termal proton hanya ~1 keV, jauh di bawah penghalang Coulomb (~1 MeV). Pada energi itu titik balik klasik berjarak sekitar 1.440 fm (1,44 MeV·fm / 1 keV), sehingga penghalangnya <b>tidak tipis</b> dan peluang menerowong sangat kecil. Fusi tetap terjadi karena jumlah proton sangat banyak: proton pada ekor distribusi Maxwell–Boltzmann (energi beberapa kali kT) memiliki peluang menerowong yang cukup. Hasil kali kedua faktor itu memuncak pada <b>puncak Gamow</b>, sekitar 6 keV untuk reaksi p–p [9, 10].</p>
+        <button class="btn sm" data-preset='{"E":3,"V0":5,"a":0.05,"m":1836.15}'>Coba di simulasi (proton: T sangat peka terhadap a)</button>
       </div>
     </div>
   </div>
 
   <div class="card prose refs">
     <h2>Rujukan</h2>
+    <p class="muted small">Nomor dalam kurung siku pada teks merujuk ke daftar ini.</p>
     <ol>
       <li>Griffiths, D. J., &amp; Schroeter, D. F. (2018). <i>Introduction to Quantum Mechanics</i> (3rd ed.). Cambridge University Press.</li>
       <li>Serway, R. A., Moses, C. J., &amp; Moyer, C. A. (2005). <i>Modern Physics</i> (3rd ed.). Thomson Brooks/Cole.</li>
@@ -609,6 +659,9 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <li>Gamow, G. (1928). Zur Quantentheorie des Atomkernes. <i>Zeitschrift für Physik, 51</i>, 204–212.</li>
       <li>Esaki, L. (1958). New phenomenon in narrow germanium p–n junctions. <i>Physical Review, 109</i>(2), 603–604.</li>
       <li>McKagan, S. B., Perkins, K. K., &amp; Wieman, C. E. (2008). A deeper look at student learning of quantum mechanics: The case of tunneling. <i>Physical Review Special Topics – Physics Education Research, 4</i>(2), 020103.</li>
+      <li>Lenzlinger, M., &amp; Snow, E. H. (1969). Fowler–Nordheim tunneling into thermally grown SiO₂. <i>Journal of Applied Physics, 40</i>(1), 278–283.</li>
+      <li>Krane, K. S. (1988). <i>Introductory Nuclear Physics</i>. John Wiley &amp; Sons.</li>
+      <li>Adelberger, E. G., dkk. (2011). Solar fusion cross sections. II. The pp chain and CNO cycles. <i>Reviews of Modern Physics, 83</i>(1), 195–245.</li>
     </ol>
   </div>
 </section>
@@ -620,15 +673,15 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <h3>Pengatur Parameter Interaktif</h3>
       <div class="ctrl">
         <label for="sE">Energi partikel <i>E</i> <span class="tip" tabindex="0" data-tip="Energi kinetik partikel datang. Bandingkan dengan V₀: E < V₀ = penerowongan, E > V₀ = di atas penghalang.">?</span><output id="oE"></output></label>
-        <input type="range" id="sE" min="0.05" max="15" step="0.01" value="3">
+        <div class="rng"><input type="range" id="sE" min="0.05" max="15" step="0.01" value="3" aria-label="Energi partikel (penggeser)"><input type="text" inputmode="decimal" id="nE" class="inp num" min="0.05" max="15" step="0.01" value="3" aria-label="Energi partikel dalam eV"></div>
       </div>
       <div class="ctrl">
         <label for="sV">Tinggi penghalang <i>V₀</i> <span class="tip" tabindex="0" data-tip="Energi potensial di dalam penghalang (0 < x < a). Makin tinggi V₀, makin besar κ dan makin kecil T.">?</span><output id="oV"></output></label>
-        <input type="range" id="sV" min="0.5" max="12" step="0.05" value="5">
+        <div class="rng"><input type="range" id="sV" min="0.5" max="12" step="0.05" value="5" aria-label="Tinggi penghalang (penggeser)"><input type="text" inputmode="decimal" id="nV" class="inp num" min="0.5" max="12" step="0.05" value="5" aria-label="Tinggi penghalang dalam eV"></div>
       </div>
       <div class="ctrl">
         <label for="sA">Lebar penghalang <i>a</i> <span class="tip" tabindex="0" data-tip="Tebal penghalang. Untuk E < V₀, T turun kira-kira sebanding e^(−2κa).">?</span><output id="oA"></output></label>
-        <input type="range" id="sA" min="0.02" max="2" step="0.005" value="0.4">
+        <div class="rng"><input type="range" id="sA" min="0.02" max="2" step="0.005" value="0.4" aria-label="Lebar penghalang (penggeser)"><input type="text" inputmode="decimal" id="nA" class="inp num" min="0.02" max="2" step="0.005" value="0.4" aria-label="Lebar penghalang dalam nm"></div>
       </div>
       <div class="ctrl">
         <label for="selM">Massa partikel <span class="tip" tabindex="0" data-tip="Massa dalam kelipatan massa elektron. κ ∝ √m, jadi partikel berat sulit menerowong (limit klasik).">?</span><output id="oM"></output></label>
@@ -657,7 +710,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <div class="readouts" aria-live="polite">
         <div class="ro"><span>Rezim</span><b id="rRegime">—</b></div>
         <div class="ro"><span>T kuantum <span class="tip" tabindex="0" data-tip="Peluang partikel diteruskan, dari pers. (2)–(4). Nilai sangat kecil ditulis dalam pangkat sepuluh.">?</span></span><b id="rTq" class="c-q">—</b></div>
-        <div class="ro"><span>R kuantum</span><b id="rRq" class="c-r">—</b></div>
+        <div class="ro"><span>R kuantum <span class="tip" tabindex="0" data-tip="R dihitung sebagai 1 − T. Kekekalan peluang T + R = 1 diperiksa secara independen (integrasi numerik) di halaman Verifikasi.">?</span></span><b id="rRq" class="c-r">—</b></div>
         <div class="ro"><span>T klasik</span><b id="rTc" class="c-c">—</b></div>
         <div class="ro"><span>ΔT (kuantum − klasik)</span><b id="rDT">—</b></div>
         <div class="ro"><span id="rKlabel">κa</span><b id="rKa">—</b></div>
@@ -681,6 +734,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
           <span class="sub">Setiap titik adalah satu partikel; hasil empiris mendekati nilai teoretis</span>
           <div class="spacer"></div>
           <button class="btn sm" id="btnFire">Tembakkan 200</button>
+          <button class="btn sm" id="btnFire2k">Tembakkan 2.000</button>
           <button class="btn sm ghost" id="btnReset">Reset</button>
         </div>
         <canvas id="cvStream" role="img" aria-label="Simulasi aliran partikel klasik dan kuantum"></canvas>
@@ -689,6 +743,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
           <div class="bar-row"><span>Kuantum</span><div class="bar"><i id="bQ" class="b-q"></i></div><b id="bQv">0 %</b><small id="cntQ">0 / 0</small></div>
           <div class="bar-row"><span>Teori T</span><div class="bar"><i id="bT" class="b-t"></i></div><b id="bTv">0 %</b><small>analitik</small></div>
         </div>
+        <p class="muted small mt">Angka ± adalah galat baku binomial √(T(1 − T)/N): fluktuasi hasil empiris akibat jumlah partikel N yang terbatas, bukan galat model. Untuk T kecil, gunakan 2.000 partikel.</p>
       </div>
     </div>
   </div>
@@ -738,6 +793,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <button class="btn primary" id="btnVerifyPy">Jalankan (Python)</button>
     </div>
   </div>
+  <p class="chip vparams" id="verifyParams" aria-live="polite"></p>
   <div class="grid-2">
     <div class="card">
       <h3>Hasil Kriteria</h3>
@@ -745,7 +801,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
     </div>
     <div class="card">
       <h3>Tabel Analitik vs Numerik</h3>
-      <div class="tbl-wrap"><table class="tbl mono" id="verifyTable"><thead><tr><th>E (eV)</th><th>T analitik</th><th>T numerik</th><th>Galat relatif</th><th>T+R</th></tr></thead><tbody></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl mono" id="verifyTable"><thead><tr><th>E (eV)</th><th>T analitik (%)</th><th>T numerik (%)</th><th>Galat relatif</th><th>T + R</th></tr></thead><tbody></tbody></table></div>
       <p class="muted small" id="verifySrc"></p>
     </div>
   </div>
@@ -760,13 +816,14 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
   <div class="quiz-wrap wide">
     <div class="card">
       <div class="quiz-top"><h2>Tugas Terstruktur</h2><span class="chip" id="taskProg"></span></div>
-      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Untuk setiap tugas, <b>percobaan pertama yang dihitung</b>.</p>
+      <p class="muted">Kerjakan setiap tugas memakai halaman Simulasi atau Analisis. Waktu dihitung sejak tombol <b>Mulai</b> ditekan sampai jawaban dikirim. Untuk setiap tugas, <b>percobaan pertama yang dihitung</b>. Gunakan isian angka di samping penggeser untuk nilai yang tepat.</p>
       <p class="privacy">🔒 Data hanya disimpan di peramban perangkat ini dan <b>tidak dikirim ke server</b>. Tekan <b>Unduh hasil (CSV)</b> sebelum menutup halaman; nama berkas memuat kode responden.</p>
       <div class="resp-row">
         <label for="respCode">Kode responden</label>
         <input id="respCode" class="inp" placeholder="contoh: R07" maxlength="20" autocomplete="off">
         <span class="muted small" id="deviceInfo"></span>
       </div>
+      <p class="form-msg" id="respMsg" role="alert" aria-live="assertive"></p>
       <div id="taskList" class="task-list"></div>
       <div class="row-gap mt">
         <button class="btn primary" id="btnTaskCSV">Unduh hasil (CSV)</button>
@@ -825,7 +882,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
       <div class="addie">
         <div><b>A</b><span>Analisis</span></div><div><b>D</b><span>Desain</span></div><div><b>D</b><span>Pengembangan</span></div><div><b>I</b><span>Implementasi</span></div><div><b>E</b><span>Evaluasi</span></div>
       </div>
-      <p>Teknologi: HTML, CSS, dan JavaScript (Canvas) untuk antarmuka; Python (NumPy, Matplotlib) sebagai mesin acuan kebenaran, dijalankan di browser dengan Pyodide.</p>
+      <p>Teknologi: HTML, CSS, dan JavaScript (Canvas) untuk antarmuka; Python (NumPy, Matplotlib) sebagai mesin acuan kebenaran, dijalankan di peramban dengan Pyodide.</p>
       <p>Kode sumber: <a href="https://github.com/dbdiro/q-tunnel-lab" target="_blank" rel="noopener">github.com/dbdiro/q-tunnel-lab</a></p>
     </div>
     <div class="card prose">
@@ -843,21 +900,32 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
 
 <footer class="foot">
   © 2026 Kelompok 7 — Ernauli Br. Haloho · Heny Asvarinda · Dila Badiro · Q-Tunnel Lab
-  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.2.0 · Apa yang baru?</button>
+  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.3.0 · Apa yang baru?</button>
 </footer>
 
 <dialog id="changelog" aria-labelledby="clTitle">
   <div class="cl-head">
-    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.2.0</h2><p class="muted small">30 November 2026 · tindak lanjut masukan dosen pengampu</p></div>
+    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.3.0</h2><p class="muted small">2 Desember 2026 · revisi hasil validasi ahli materi dan ahli media</p></div>
     <button class="btn sm ghost" id="clClose" aria-label="Tutup">✕</button>
   </div>
   <div class="cl-body">
-    <h4>v1.2.0</h4>
+    <h4>v1.3.0</h4>
+    <ul>
+      <li><b>Verifikasi numerik adaptif.</b> Jumlah langkah RK4 menyesuaikan κa (h·κ ≤ 0,002), sehingga galat analitik–numerik di bawah 10⁻⁶ juga untuk muon, proton, dan penghalang lebar. Energi dengan κa &gt; 300 ditandai “di luar jangkauan numerik” (bukan NaN), dan uji diulang otomatis bila parameter berubah.</li>
+      <li><b>Teori:</b> label Sub-CPMK, turunan singkat dari syarat sambungan ke rumus T, penjelasan memori flash (Fowler–Nordheim) dan fusi Matahari (puncak Gamow) yang diperbaiki, serta nomor rujukan di dalam teks.</li>
+      <li><b>Kuis:</b> pasangan soal paket A dan B disetarakan; pengecoh diganti dengan miskonsepsi nyata; soal ke-13 tentang penerapan (STM, memori flash).</li>
+      <li><b>Tugas 4</b> tentang kepekaan arus STM; umpan balik tugas disertai langkah penyelesaian.</li>
+      <li><b>Simulasi:</b> isian angka di samping penggeser, tombol 2.000 partikel, galat baku binomial, dan keterangan R = 1 − T.</li>
+      <li><b>Format:</b> koma desimal dan pangkat sepuluh (10⁻⁵) pada keluaran dan sumbu grafik; T dalam persen pada Simulasi dan Verifikasi; legenda grafik tidak menimpa kurva; penanda bila kurva di bawah batas sumbu.</li>
+      <li><b>Ponsel:</b> halaman Teori, Verifikasi, dan Tim tidak lagi melebihi lebar layar; tombol menu menampilkan nama halaman aktif.</li>
+      <li>Kontras tema terang dan label tombol bergradasi ditingkatkan; tautan dan tombol tutup minimal 44 px; pemberitahuan versi hilang sendiri; pesan sebaris menggantikan kotak dialog.</li>
+    </ul>
+    <h4>v1.2.0 (30 November 2026)</h4>
     <ul>
       <li><b>Pretes dan postes memakai paket soal berbeda</b> (paket A dan paket B, 12 soal setara per indikator). Kunci dan pembahasan tidak ditampilkan pada pretes dan postes, hanya pada Latihan.</li>
       <li><b>Aturan data</b>: hanya percobaan pertama yang dihitung (kolom <i>percobaan_ke</i> dan <i>dihitung</i> di CSV); berkas CSV memuat kode responden dan tanggal; pengingat sebelum menutup halaman bila data belum diunduh; catatan privasi.</li>
       <li>Istilah diseragamkan menjadi <b>Skenario terpandu</b>.</li>
-      <li>Target sentuh minimal 44 × 44 piksel untuk tombol tema, status Python, “Apa yang baru?”, kotak centang, dan slider.</li>
+      <li>Target sentuh minimal 44 × 44 piksel untuk tombol tema, status Python, “Apa yang baru?”, kotak centang, dan penggeser.</li>
       <li>Kontras teks kecil ditingkatkan hingga ≥ 4,5 : 1 pada semua tema.</li>
       <li>T yang sangat kecil ditampilkan sebagai orde besar (log₁₀ T), tanpa mantisa yang tidak bermakna.</li>
       <li>Satuan “eV” pada header tabel Verifikasi tidak lagi berhuruf kapital.</li>
@@ -865,7 +933,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
     <h4>v1.1.0 (27 November 2026) · Baru</h4>
 
     <ul>
-      <li><b>Python aktif di situs publik.</b> Verifikasi Python kini berjalan langsung di browser (Pyodide + NumPy + Matplotlib), tanpa server.</li>
+      <li><b>Python aktif di situs publik.</b> Verifikasi Python kini berjalan langsung di peramban (Pyodide + NumPy + Matplotlib), tanpa server.</li>
       <li><b>Tujuan pembelajaran</b>: CPMK, indikator ketercapaian, prasyarat, dan perkiraan waktu belajar di halaman Teori.</li>
       <li><b>Rujukan</b>: daftar pustaka buku dan artikel acuan.</li>
       <li><b>Penerapan nyata dijelaskan</b>: STM, peluruhan alfa, memori flash, dan fusi di Matahari, dengan tombol “Coba di simulasi”.</li>
@@ -887,7 +955,7 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden>
-  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.2.0</b></span>
+  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.3.0</b></span>
   <button class="btn sm" id="toastOpen">Lihat perubahan</button>
   <button class="btn sm ghost" id="toastClose" aria-label="Tutup pemberitahuan">✕</button>
 </div>
@@ -934,7 +1002,17 @@ def log10_transmission(E, V0, a, m=1.0):
     return np.log10(transmission(E, V0, a, m))
 
 
-def numerical_T(E, V0, a, m=1.0, N=4000):
+KA_MAX = 300.0  # di atas ini e^(κa) terlalu besar untuk integrasi numerik presisi ganda
+
+
+def rk4_steps(E, V0, a, m=1.0):
+    """Jumlah langkah RK4 adaptif: h·max(κ, k′, k) ≤ 0,002 (min 4.000, maks 200.000)."""
+    q = np.sqrt(m * np.abs(V0 - np.asarray(E, dtype=float)) / H2M) * a
+    k = np.sqrt(m * np.asarray(E, dtype=float) / H2M) * a
+    return int(min(200000, max(4000, np.ceil(500 * float(np.max(np.maximum(q, k)))))))
+
+
+def numerical_T(E, V0, a, m=1.0, N=None):
     """Integrasi numerik RK4 pers. (1), mundur dari x=a ke x=0.
 
     Kondisi awal: gelombang keluar psi = exp(ikx) di x=a.
@@ -943,6 +1021,8 @@ def numerical_T(E, V0, a, m=1.0, N=4000):
     """
     scalar = np.ndim(E) == 0
     E = np.atleast_1d(np.asarray(E, dtype=float))
+    if N is None:
+        N = rk4_steps(E, V0, a, m)
     k = np.sqrt(m * E / H2M)
     f = m * (V0 - E) / H2M
     p = np.exp(1j * k * a)
@@ -979,16 +1059,29 @@ def transfer_matrix_T(E, V0, a, m=1.0):
 def verify(V0=5.0, a=0.4, m=1.0):
     """Semua kriteria kebenaran fisika pada Lampiran proposal."""
     Es = [V0 * f for f in (0.1, 0.2, 0.4, 0.6, 0.8, 0.98)] + [V0] + [V0 * f for f in (1.02, 1.2, 1.4, 1.6, 2.0)]
-    Tn_all, Rn_all = numerical_T([E if E != V0 else V0 * (1 + 1e-9) for E in Es], V0, a, m)
+    def kappa_a(E):
+        return np.sqrt(m * max(V0 - E, 0) / H2M) * a
+    ok_E = [E for E in Es if kappa_a(E) <= KA_MAX]
+    num = {}
+    if ok_E:
+        Tn_all, Rn_all = numerical_T([E if E != V0 else V0 * (1 + 1e-9) for E in ok_E], V0, a, m)
+        num = {E: (float(t), float(r)) for E, t, r in zip(ok_E, Tn_all, Rn_all)}
     table = []
-    for E, Tn, Rn in zip(Es, Tn_all, Rn_all):
-        Ta = transmission(E, V0, a, m)
-        Tn, Rn = float(Tn), float(Rn)
-        table.append(dict(E=E, Ta=Ta, Tn=Tn, err=abs(Tn - Ta) / max(Ta, 1e-300), sum=Tn + Rn))
-    max_err = max(r["err"] for r in table)
-    max_cons = max(abs(r["sum"] - 1) for r in table)
+    for E in Es:
+        # baris E = V₀ dihitung numerik pada V₀(1 + 10⁻⁹); analitik dibandingkan pada energi yang sama
+        Ta = transmission(E if E != V0 else V0 * (1 + 1e-9), V0, a, m)
+        if E in num:
+            Tn, Rn = num[E]
+            table.append(dict(E=E, Ta=Ta, Tn=Tn, err=abs(Tn - Ta) / max(Ta, 1e-300), sum=Tn + Rn, lgTa=log10_transmission(E, V0, a, m)))
+        else:
+            table.append(dict(E=E, Ta=Ta, Tn=None, err=None, sum=None, lgTa=log10_transmission(E, V0, a, m), skip=True))
+    done = [r for r in table if not r.get("skip")]
+    n_skip = len(table) - len(done)
+    max_err = max((r["err"] for r in done), default=0.0)
+    max_cons = max((abs(r["sum"] - 1) for r in done), default=0.0)
+    skip_note = f" · {n_skip} energi dengan κa > {KA_MAX:.0f} di luar jangkauan numerik" if n_skip else ""
 
-    Tlo, Teq, Thi = (transmission(V0 * s, V0, a, m) for s in (1 - 1e-6, 1, 1 + 1e-6))
+    Tlo, Teq, Thi = (transmission(V0 * s, V0, a, m) for s in (1 - 1e-12, 1, 1 + 1e-12))
     Tthin = transmission(0.6 * V0, V0, 1e-5, m)
     kth = np.sqrt(m * 0.4 * V0 / H2M)
     ath = 8 / kth
@@ -998,15 +1091,16 @@ def verify(V0=5.0, a=0.4, m=1.0):
     Tres = transmission(Eres, V0, a, m)
     Te, Tp = transmission(0.6 * V0, V0, a, 1), transmission(0.6 * V0, V0, a, 1836.15)
     ref = transmission(3, 5, 0.4, 1)
-    Ttm = transfer_matrix_T(0.6 * V0, V0, a, m)
     Tan = transmission(0.6 * V0, V0, a, m)
+    tm_ok = kappa_a(0.6 * V0) <= KA_MAX
+    Ttm = transfer_matrix_T(0.6 * V0, V0, a, m) if tm_ok else float("nan")
     lgx = log10_transmission(0.05, 12, 2, 3162)
 
     checks = [
-        ("Kekekalan probabilitas T + R = 1", max_cons < 1e-6, f"max |T+R-1| = {max_cons:.2e}"),
-        ("Kesesuaian analitik–numerik RK4 (< 10⁻⁶)", max_err < 1e-6, f"galat relatif maks = {max_err:.2e}"),
-        ("Kesesuaian dengan matriks transfer", abs(Ttm - Tan) / Tan < 1e-8, f"analitik {Tan:.10e} · TMM {Ttm:.10e}"),
-        ("Kontinuitas di E = V₀", abs(Tlo - Teq) / Teq < 1e-4 and abs(Thi - Teq) / Teq < 1e-4,
+        ("Kekekalan probabilitas T + R = 1", max_cons < 1e-6, f"max |T+R-1| = {max_cons:.2e}" + skip_note),
+        ("Kesesuaian analitik–numerik RK4 (< 10⁻⁶)", max_err < 1e-6, f"galat relatif maks = {max_err:.2e} (RK4 adaptif, h·κ ≤ 0,002)" + skip_note),
+        ("Kesesuaian dengan matriks transfer", (abs(Ttm - Tan) / Tan < 1e-8) if tm_ok else True, f"analitik {Tan:.10e} · TMM {Ttm:.10e}" if tm_ok else f"κa > {KA_MAX:.0f}: di luar jangkauan numerik, tidak diuji"),
+        ("Kontinuitas di E = V₀", abs(Tlo - Teq) / Teq < 1e-5 and abs(Thi - Teq) / Teq < 1e-5,
          f"T(V₀⁻)={Tlo:.8f} · T(V₀)={Teq:.8f} · T(V₀⁺)={Thi:.8f}"),
         ("Penghalang sangat tipis: a → 0 ⇒ T → 1", Tthin > 0.999, f"a = 1e-5 nm → T = {Tthin:.8f}"),
         ("Penghalang tebal sesuai pers. (5)", abs(Tap - Tex) / Tex < 1e-3, f"κa = 8 → eksak {Tex:.4e} · aproks {Tap:.4e}"),
@@ -1030,7 +1124,8 @@ def verification_plot(V0=5.0, a=0.4, m=1.0):
     Es = np.linspace(0.01, 3 * V0, 800)
     T = np.array([transmission(E, V0, a, m) for E in Es])
     En = np.linspace(0.05 * V0, 3 * V0, 25)
-    Tn = numerical_T(np.where(np.abs(En - V0) > 1e-9, En, V0 * (1 + 1e-9)), V0, a, m, N=1500)[0]
+    En = En[np.sqrt(m * np.maximum(V0 - En, 0) / H2M) * a <= KA_MAX]
+    Tn = numerical_T(np.where(np.abs(En - V0) > 1e-9, En, V0 * (1 + 1e-9)), V0, a, m, N=min(rk4_steps(En, V0, a, m), 20000))[0] if len(En) else []
     aa = np.linspace(0.01, 2, 400)
     Ta = [transmission(0.6 * V0, V0, x, m) for x in aa]
 
@@ -1161,7 +1256,15 @@ const Physics = (() => {
   /** Integrasi numerik RK4 Persamaan Schrödinger (independen dari solusi analitik).
    *  Mulai dari x=a dengan ψ = e^{ikx} (gelombang keluar), integrasi mundur ke x=0,
    *  lalu uraikan ψ(0), ψ'(0) menjadi A e^{ikx} + B e^{-ikx}.  T = 1/|A|^2. */
-  function numericalT(E, V0, a, m = 1, N = 4000) {
+  const KA_MAX = 300; // di atas ini e^(κa) terlalu besar untuk integrasi presisi ganda
+  /** Jumlah langkah RK4 adaptif: h·max(κ, k′, k) ≤ 0,002 (min 4.000, maks 200.000). */
+  function rk4Steps(E, V0, a, m = 1) {
+    const q = Math.sqrt(m * Math.abs(V0 - E) / H2M) * a, k = Math.sqrt(m * E / H2M) * a;
+    return Math.min(200000, Math.max(4000, Math.ceil(500 * Math.max(q, k))));
+  }
+  function numericalT(E, V0, a, m = 1, N = null) {
+    if (E < V0 && Math.sqrt(m * (V0 - E) / H2M) * a > KA_MAX) return { T: NaN, R: NaN, skipped: true };
+    if (N == null) N = rk4Steps(E, V0, a, m);
     const k = wavenumber(E, m);
     const f = m * (V0 - E) / H2M; // ψ'' = f ψ  di dalam penghalang
     let p = C(Math.cos(k * a), Math.sin(k * a));
@@ -1181,10 +1284,10 @@ const Physics = (() => {
     const B = scale(sub(p, div(dp, C(0, k))), 0.5);
     const T = 1 / abs2(A);
     const R = abs2(B) / abs2(A);
-    return { T, R };
+    return { T, R, N };
   }
 
-  return { H2M, transmission, log10T, classicalT, regime, amplitudes, psiFactory, numericalT, wavenumber, abs2 };
+  return { H2M, KA_MAX, rk4Steps, transmission, log10T, classicalT, regime, amplitudes, psiFactory, numericalT, wavenumber, abs2 };
 })();
 
 </script>
@@ -1198,7 +1301,7 @@ const Physics = (() => {
 
   const state = { E: 3, V0: 5, a: 0.4, m: 1, t: 0 };
   const COL = {};
-  const CVMAP = { q: '--q', q2: '--q2', c: '--c', r: '--r', ok: '--ok', grid: '--cv-grid', axis: '--cv-axis', text: '--muted', barrier: '--barrier', barrierLine: '--q2', energy: '--c', vlabel: '--cv-vlabel', legend: '--text2', pointRing: '--cv-ring', bfill1: '--cv-bfill1', bfill2: '--cv-bfill2' };
+  const CVMAP = { q: '--q', q2: '--q2', c: '--c', r: '--r', ok: '--ok', grid: '--cv-grid', axis: '--cv-axis', text: '--muted', barrier: '--barrier', barrierLine: '--q2', energy: '--c', vlabel: '--cv-vlabel', legend: '--text2', legendBg: '--card', pointRing: '--cv-ring', bfill1: '--cv-bfill1', bfill2: '--cv-bfill2' };
   function loadColors() { const cs = getComputedStyle(document.documentElement); for (const k in CVMAP) COL[k] = cs.getPropertyValue(CVMAP[k]).trim(); }
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
@@ -1209,11 +1312,22 @@ const Physics = (() => {
   document.querySelectorAll('#themeSwitch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
 
   // ================= util =================
+  // Format angka Indonesia: koma desimal, pangkat sepuluh dengan superskrip.
+  const SUPM = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const supN = (n) => String(n).split('').map((c) => SUPM[c] ?? c).join('');
+  const num = (v, d = 3) => (+v).toFixed(d).replace('.', ',');
+  function sci(v, d = 2) {
+    if (v === 0) return '0';
+    if (!isFinite(v)) return '—';
+    const ex = Math.floor(Math.log10(Math.abs(v)));
+    if (ex >= -2 && ex < 3) return num(v, Math.max(0, d + 1 - ex));
+    return num(v / Math.pow(10, ex), d) + '×10' + supN(ex);
+  }
   const fmtPct = (v) => {
     const p = v * 100;
     if (p === 0) return '0 %';
-    if (p < 0.01) return p.toExponential(2) + ' %';
-    return p.toFixed(p < 10 ? 3 : 2) + ' %';
+    if (p < 0.01) return sci(p, 2) + ' %';
+    return num(p, p < 10 ? 3 : 2) + ' %';
   };
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const sup = (n) => String(n).split('').map((c) => SUP[c] ?? c).join('');
@@ -1240,15 +1354,15 @@ const Physics = (() => {
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === 'page-' + tab));
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    { const b = document.querySelector(`#tabs button[data-tab="${tab}"]`); if (b) $('menuCur').textContent = b.textContent; }
     document.body.classList.remove('menu-open'); $('menuBtn').setAttribute('aria-expanded', 'false');
-    if (tab === 'verify' && !verifiedOnce) { verifiedOnce = true; setTimeout(verifyJS, 30); }
+    if (tab === 'verify' && paramKey() !== verifiedKey) { setTimeout(verifyJS, 30); }
     requestAnimationFrame(() => { drawAll(); if (tab === 'analysis') drawAnalysis(); });
     try { localStorage.setItem('qtl-tab', tab); } catch (e) {}
   }
   document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goto)));
-  let verifiedOnce = false;
-  $('menuBtn').addEventListener('click', () => {
+    $('menuBtn').addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     $('menuBtn').setAttribute('aria-expanded', String(open));
   });
@@ -1266,6 +1380,17 @@ const Physics = (() => {
     update();
   }
   [sE, sV, sA, sM].forEach((s) => s.addEventListener('input', () => { clearScenario(); readControls(); }));
+  // isian angka berpasangan dengan penggeser (koma atau titik desimal diterima)
+  [['nE', sE], ['nV', sV], ['nA', sA]].forEach(([id, sl]) => {
+    const inp = $(id);
+    const apply = () => {
+      const v = parseFloat(String(inp.value).replace(',', '.'));
+      if (!isFinite(v)) return;
+      sl.value = Math.min(+sl.max, Math.max(+sl.min, v)); clearScenario(); readControls();
+    };
+    inp.addEventListener('input', apply);
+    inp.addEventListener('change', () => { apply(); readControls(); });
+  });
   selM.addEventListener('change', () => { sM.classList.toggle('hidden', selM.value !== 'custom'); clearScenario(); readControls(); });
 
   function setParams(p) {
@@ -1322,21 +1447,22 @@ const Physics = (() => {
       tn.innerHTML = `T sangat kecil tetapi <b>bukan nol</b>: log₁₀ T ≈ ${lgT.toFixed(2).replace('.', ',')} (T sebagai pecahan, orde 10<sup>${Math.floor(lgT)}</sup>). ` +
         (T <= 1e-300 ? 'Nilai ini di bawah batas angka komputer (~10⁻³⁰⁸), sehingga dihitung dalam bentuk logaritma dengan pendekatan pers. (5), yang sangat teliti untuk κa besar. Pada skala ini, prediksi kuantum praktis sama dengan klasik.' : 'Pada skala ini, prediksi kuantum praktis sama dengan klasik (limit klasik).');
     } else tn.hidden = true;
-    $('oE').textContent = E.toFixed(2) + ' eV';
-    $('oV').textContent = V0.toFixed(2) + ' eV';
-    $('oA').textContent = a.toFixed(3) + ' nm';
-    $('oM').textContent = m.toFixed(m < 10 ? 2 : 0) + ' mₑ';
+    if (document.activeElement !== $('nE')) $('nE').value = num(E, 2); if (document.activeElement !== $('nV')) $('nV').value = num(V0, 2); if (document.activeElement !== $('nA')) $('nA').value = num(a, 3);
+    $('oE').textContent = num(E, 2) + ' eV';
+    $('oV').textContent = num(V0, 2) + ' eV';
+    $('oA').textContent = num(a, 3) + ' nm';
+    $('oM').textContent = num(m, m < 10 ? 2 : 0) + ' mₑ';
     $('rRegime').textContent = P.regime(E, V0);
     $('rTq').textContent = fmtT(T, lgT); $('rTq').classList.toggle('long', $('rTq').textContent.length > 11);
     $('rRq').textContent = fmtPct(1 - T);
     $('rTc').textContent = Tc === 0.5 ? 'ambang' : fmtPct(Tc);
     const dT = T - (Tc === 0.5 ? T : Tc);
-    $('rDT').textContent = (dT >= 0 ? '+' : '') + (dT * 100).toFixed(3) + ' %';
-    if (E < V0) { $('rKlabel').textContent = 'κa'; $('rKa').textContent = (Math.sqrt(m * (V0 - E) / P.H2M) * a).toFixed(3); }
-    else { $('rKlabel').textContent = "k′a / π"; $('rKa').textContent = (Math.sqrt(m * Math.max(E - V0, 0) / P.H2M) * a / Math.PI).toFixed(3); }
+    $('rDT').textContent = (dT >= 0 ? '+' : '−') + num(Math.abs(dT) * 100, 3) + ' %';
+    if (E < V0) { $('rKlabel').textContent = 'κa'; $('rKa').textContent = num(Math.sqrt(m * (V0 - E) / P.H2M) * a, 3); }
+    else { $('rKlabel').textContent = "k′a / π"; $('rKa').textContent = num(Math.sqrt(m * Math.max(E - V0, 0) / P.H2M) * a / Math.PI, 3); }
     $('clsText').textContent = E < V0 ? 'E < V₀ → partikel terpantul seluruhnya' : E > V0 ? 'E > V₀ → partikel lolos seluruhnya' : 'E = V₀ → tepat di ambang';
     $('bTv').textContent = T < 1e-4 ? '≈ 0 %' : fmtPct(T); $('bT').style.width = (T * 100) + '%';
-    $('paramChip').textContent = `E=${E.toFixed(2)} eV · V₀=${V0.toFixed(2)} eV · a=${a.toFixed(3)} nm · m=${m.toFixed(m < 10 ? 2 : 0)} mₑ`;
+    $('paramChip').textContent = `E = ${num(E, 2)} eV · V₀ = ${num(V0, 2)} eV · a = ${num(a, 3)} nm · m = ${num(m, m < 10 ? 2 : 0)} mₑ`;
     if (document.querySelector('#page-analysis.active')) drawAnalysis();
     if (!state.playing) drawAll();
   }
@@ -1359,8 +1485,8 @@ const Physics = (() => {
     // energy line
     ctx.setLineDash([6, 5]); ctx.strokeStyle = COL.energy; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, Y(E)); ctx.lineTo(w, Y(E)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = '600 11px Inter'; ctx.fillStyle = COL.energy; ctx.fillText('E = ' + E.toFixed(2) + ' eV', 8, Y(E) - 6);
-    ctx.fillStyle = COL.vlabel; ctx.fillText('V₀ = ' + V0.toFixed(2) + ' eV', Math.min(x1 + 6, w - 90), yb - 6);
+    ctx.font = '600 11px Inter'; ctx.fillStyle = COL.energy; ctx.fillText('E = ' + num(E, 2) + ' eV', 8, Y(E) - 6);
+    ctx.fillStyle = COL.vlabel; ctx.fillText('V₀ = ' + num(V0, 2) + ' eV', Math.min(x1 + 6, w - 90), yb - 6);
     ctx.fillStyle = COL.text; ctx.font = '11px JetBrains Mono';
     ctx.fillText('x = 0', x0 - 16, yg + 14); ctx.fillText('a', x1 - 3, yg + 14);
   }
@@ -1467,10 +1593,13 @@ const Physics = (() => {
   function resetStream() { parts = []; Object.keys(counts).forEach((k) => (counts[k] = 0)); updateBars(); }
   function updateBars() {
     const c = counts.cN ? counts.cT / counts.cN : 0, q = counts.qN ? counts.qT / counts.qN : 0;
-    $('bC').style.width = c * 100 + '%'; $('bCv').textContent = (c * 100).toFixed(1) + ' %'; $('cntC').textContent = counts.cT + ' / ' + counts.cN;
-    $('bQ').style.width = q * 100 + '%'; $('bQv').textContent = (q * 100).toFixed(1) + ' %'; $('cntQ').textContent = counts.qT + ' / ' + counts.qN;
+    const se = (p, n) => (n ? ' · ±' + num(Math.sqrt(p * (1 - p) / n) * 100, 1) + ' %' : '');
+    const Tth = cache.T || 0, Tc = P.classicalT(state.E, state.V0);
+    $('bC').style.width = c * 100 + '%'; $('bCv').textContent = num(c * 100, 1) + ' %'; $('cntC').textContent = counts.cT + ' / ' + counts.cN + se(Tc === 0.5 ? 0.5 : Tc, counts.cN);
+    $('bQ').style.width = q * 100 + '%'; $('bQv').textContent = num(q * 100, 1) + ' %'; $('cntQ').textContent = counts.qT + ' / ' + counts.qN + se(Tth, counts.qN);
   }
   $('btnFire').addEventListener('click', () => fire(200));
+  $('btnFire2k').addEventListener('click', () => fire(2000));
   $('btnReset').addEventListener('click', resetStream);
 
   function drawStream(cv, dt) {
@@ -1546,9 +1675,9 @@ const Physics = (() => {
     ctx.font = '11px JetBrains Mono'; ctx.fillStyle = COL.text; ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
     // ticks y
     const yt = cfg.logy ? range(Math.ceil(ty(y0)), Math.floor(ty(y1)), cfg.ystep || 2).map((e) => Math.pow(10, e)) : ticks(y0, y1, 5);
-    yt.forEach((v) => { const y = Y(v); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(cfg.logy ? '1e' + Math.round(Math.log10(v)) : +v.toFixed(2), m.l - 6, y + 4); });
+    yt.forEach((v) => { const y = Y(v); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(cfg.logy ? '10' + supN(Math.round(Math.log10(v))) : String(+v.toFixed(2)).replace('.', ','), m.l - 6, y + 4); });
     const xt = cfg.logx ? range(Math.ceil(tx(x0)), Math.floor(tx(x1)), 1).map((e) => Math.pow(10, e)) : ticks(x0, x1, 6);
-    xt.forEach((v) => { const x = X(v); ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(cfg.logx ? '10^' + Math.round(Math.log10(v)) : +v.toFixed(2), x, m.t + ph + 16); });
+    xt.forEach((v) => { const x = X(v); ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(cfg.logx ? '10' + supN(Math.round(Math.log10(v))) : String(+v.toFixed(2)).replace('.', ','), x, m.t + ph + 16); });
     ctx.strokeStyle = COL.axis; ctx.strokeRect(m.l, m.t, pw, ph);
     ctx.textAlign = 'center'; ctx.fillStyle = COL.text; ctx.font = '12px Inter';
     ctx.fillText(cfg.xlabel, m.l + pw / 2, h - 6);
@@ -1567,12 +1696,23 @@ const Physics = (() => {
     });
     (cfg.points || []).forEach((p) => { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 5, 0, 7); ctx.fill(); ctx.strokeStyle = COL.pointRing; ctx.lineWidth = 1.5; ctx.stroke(); });
     ctx.restore();
-    // legend
-    let lx = m.l + 10; ctx.font = '11px Inter'; ctx.textAlign = 'left';
-    cfg.series.filter((s) => s.label).forEach((s) => {
-      ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.setLineDash(s.dash || []); ctx.beginPath(); ctx.moveTo(lx, m.t + ph - 12); ctx.lineTo(lx + 18, m.t + ph - 12); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = COL.legend; ctx.fillText(s.label, lx + 22, m.t + ph - 8); lx += ctx.measureText(s.label).width + 40;
-    });
+    // legenda: kotak berlatar di pojok yang dipilih (cfg.legend: 'tr' | 'tl' | 'br' | 'bl' | 'mr')
+    const items = cfg.series.filter((s) => s.label);
+    if (items.length) {
+      ctx.font = '11px Inter'; ctx.textAlign = 'left';
+      const lw = Math.max(...items.map((s) => ctx.measureText(s.label).width)) + 40, lh = items.length * 16 + 10;
+      const pos = cfg.legend || 'tr';
+      const bx = pos.includes('l') ? m.l + 8 : m.l + pw - lw - 8;
+      const by = pos[0] === 't' ? m.t + 8 : pos[0] === 'm' ? m.t + ph / 2 - lh / 2 : m.t + ph - lh - 8;
+      ctx.fillStyle = COL.legendBg; ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
+      ctx.fillRect(bx, by, lw, lh); ctx.strokeRect(bx, by, lw, lh);
+      items.forEach((s, i) => {
+        const yy = by + 13 + i * 16;
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.setLineDash(s.dash || []); ctx.beginPath(); ctx.moveTo(bx + 8, yy - 4); ctx.lineTo(bx + 26, yy - 4); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = COL.legend; ctx.fillText(s.label, bx + 32, yy);
+      });
+    }
+    if (cfg.floorNote) { ctx.fillStyle = COL.text; ctx.font = '11px Inter'; ctx.textAlign = 'right'; ctx.fillText(cfg.floorNote, m.l + pw - 6, m.t + ph - 6); }
   }
   function ticks(a, b, n) { const step = nice((b - a) / n); const out = []; for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10)); return out; }
   function nice(x) { const e = Math.pow(10, Math.floor(Math.log10(x))); const f = x / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
@@ -1587,7 +1727,7 @@ const Physics = (() => {
     const { E, V0, a, m } = state; const T = cache.T;
     const { Emax, out } = seriesTE();
     lineChart($('cvTE'), {
-      x: [0, Emax], y: [0, 1.05], xlabel: 'Energi E (eV)', ylabel: 'Koefisien',
+      x: [0, Emax], y: [0, 1.05], xlabel: 'Energi E (eV)', ylabel: 'Koefisien', legend: 'mr',
       series: [
         { data: out, color: COL.q, label: 'T kuantum' },
         { data: out.map(([x, y]) => [x, 1 - y]), color: COL.r, label: 'R kuantum', width: 1.5 },
@@ -1601,7 +1741,7 @@ const Physics = (() => {
     for (let i = 1; i <= 400; i++) { const aa = (amax * i) / 400; const t = P.transmission(E, V0, aa, m); ta.push([aa, t]); if (t > 0) minT = Math.min(minT, t); }
     const ylo = Math.pow(10, Math.max(-30, Math.floor(Math.log10(Math.max(minT, 1e-30)))));
     lineChart($('cvTA'), {
-      x: [0, amax], y: [ylo, 2], logy: true, ystep: Math.max(1, Math.round(-Math.log10(ylo) / 6)), xlabel: 'Lebar penghalang a (nm)', ylabel: 'T (log)',
+      x: [0, amax], y: [ylo, 2], logy: true, ystep: Math.max(1, Math.round(-Math.log10(ylo) / 6)), xlabel: 'Lebar penghalang a (nm)', ylabel: 'T (log)', legend: 'tr', floorNote: ta.some(([, t]) => t < ylo) ? `T di bawah 10${supN(Math.round(Math.log10(ylo)))} tidak digambar` : '',
       series: [
         { data: ta, color: COL.q, label: 'T kuantum (eksak)' },
         ...(E < V0 ? [{ data: ta.map(([aa]) => { const k = Math.sqrt(m * (V0 - E) / P.H2M); return [aa, 16 * (E / V0) * (1 - E / V0) * Math.exp(-2 * k * aa)]; }), color: COL.ok, dash: [4, 4], label: 'Aproksimasi pers. (5)', width: 1.5 }] : []),
@@ -1615,13 +1755,14 @@ const Physics = (() => {
     const ylo2 = Math.pow(10, Math.max(-40, Math.floor(Math.log10(Math.max(lo, 1e-40)))));
     lineChart($('cvTM'), {
       x: [0.1, 1e4], y: [ylo2, 2], logx: true, logy: true, ystep: Math.max(1, Math.round(-Math.log10(ylo2) / 6)), xlabel: 'Massa partikel m / mₑ', ylabel: 'T (log)',
+      floorNote: lo < ylo2 * 1.0001 || tm.some(([, t]) => t < ylo2) ? `T kuantum di bawah 10${supN(Math.round(Math.log10(ylo2)))} tidak digambar` : '', legend: 'tr',
       series: [{ data: tm, color: COL.q, label: 'T kuantum' }, { data: [[0.1, Math.max(P.classicalT(E, V0), ylo2)], [1e4, Math.max(P.classicalT(E, V0), ylo2)]], color: COL.c, dash: [6, 5], label: 'T klasik' }],
       vlines: [{ x: 1, color: 'rgba(56,214,255,.6)', label: 'e⁻' }, { x: 206.77, color: 'rgba(56,214,255,.6)', label: 'μ' }, { x: 1836.15, color: 'rgba(56,214,255,.6)', label: 'p' }],
       points: [{ x: m, y: Math.max(T, ylo2), color: COL.q }],
     });
     lineChart($('cvDiff'), {
       x: [0, Emax], y: [0, 1.05], xlabel: 'Energi E (eV)', ylabel: '|ΔT|',
-      series: [{ data: out.map(([x, y]) => [x, Math.abs(y - P.classicalT(x, V0))]), color: COL.q2, label: '|T_kuantum − T_klasik|' }],
+      series: [{ data: out.map(([x, y]) => [x, Math.abs(y - P.classicalT(x, V0))]), color: COL.q2, label: '|T kuantum − T klasik|' }], legend: 'tr',
       vlines: [{ x: V0, color: COL.vlabel, label: 'V₀' }],
     });
     // insight
@@ -1630,22 +1771,24 @@ const Physics = (() => {
     if (E < V0) {
       const ka = Math.sqrt(m * (V0 - E) / P.H2M) * a;
       const approx = 16 * (E / V0) * (1 - E / V0) * Math.exp(-2 * ka);
-      txt = `Rezim <b>penerowongan</b>: κa = ${ka.toFixed(3)}. Teori kuantum memberi T = <b>${fmtT(T, cache.lgT)}</b>, sedangkan klasik T = 0. ` +
+      txt = `Rezim <b>penerowongan</b>: κa = ${num(ka, 3)}. Teori kuantum memberi T = <b>${fmtT(T, cache.lgT)}</b>, sedangkan klasik T = 0. ` +
         (T <= 1e-300 ? 'T berada di bawah batas angka komputer; nilainya dihitung dengan pendekatan pers. (5) dalam bentuk logaritma.'
-          : ka > 1 ? `Karena κa &gt; 1, pendekatan pers. (5) memberi ${fmtPct(approx)} (galat ${(Math.abs(approx - T) / T * 100).toFixed(2)} %).` : 'κa &lt; 1 sehingga pendekatan penghalang tebal belum berlaku.');
+          : ka > 1 ? `Karena κa &gt; 1, pendekatan pers. (5) memberi ${fmtPct(approx)} (galat ${num((Math.abs(approx - T) / T * 100), 2)} %).` : 'κa &lt; 1 sehingga pendekatan penghalang tebal belum berlaku.');
     } else {
-      txt = `Rezim <b>di atas penghalang</b>: k′a/π = ${(kpa / Math.PI).toFixed(3)}. Klasik memprediksi T = 100 %, kuantum memberi T = <b>${fmtPct(T)}</b> — refleksi ${fmtPct(1 - T)} murni efek gelombang. ` +
-        `Resonansi T = 1 terdekat ada pada E = ${(V0 + H2Mn(Math.max(1, Math.round(kpa / Math.PI)), a) / m).toFixed(3)} eV.`;
+      txt = `Rezim <b>di atas penghalang</b>: k′a/π = ${num((kpa / Math.PI), 3)}. Klasik memprediksi T = 100 %, kuantum memberi T = <b>${fmtPct(T)}</b> — refleksi ${fmtPct(1 - T)} murni efek gelombang. ` +
+        `Resonansi T = 1 terdekat ada pada E = ${num((V0 + H2Mn(Math.max(1, Math.round(kpa / Math.PI)), a) / m), 3)} eV.`;
     }
     $('insight').innerHTML = '<h3>Interpretasi Otomatis</h3><p>' + txt + '</p><p class="note">Limit klasik tidak tercapai secara monoton: untuk E &gt; V₀ kurva T(E) dan T(m) berosilasi akibat resonansi, sehingga perbedaan klasik–kuantum mengecil hanya secara rata-rata.</p>';
   }
 
   $('btnCSV').addEventListener('click', () => {
+    // Baris pertama = judul kolom (tanpa baris komentar); parameter dicatat sebagai kolom. Angka memakai titik desimal agar terbaca perangkat lunak.
     const { V0, a, m } = state; const { out } = seriesTE();
-    const rows = ['E_eV,T_kuantum,R_kuantum,T_klasik'].concat(out.map(([E, T]) => [E.toFixed(5), T.toExponential(8), (1 - T).toExponential(8), P.classicalT(E, V0)].join(',')));
-    const blob = new Blob([`# V0=${V0} eV, a=${a} nm, m=${m} m_e\n` + rows.join('\n')], { type: 'text/csv' });
-    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'qtunnel_TE.csv'; l.click();
+    const rows = ['E_eV,T_kuantum_pecahan,R_kuantum_pecahan,T_klasik_pecahan,V0_eV,a_nm,m_per_me'].concat(out.map(([E, T]) => [E.toFixed(5), T.toExponential(8), (1 - T).toExponential(8), P.classicalT(E, V0), V0, a, m].join(',')));
+    const blob = new Blob([rows.join(String.fromCharCode(13, 10))], { type: 'text/csv' });
+    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `qtunnel_TE_${new Date().toISOString().slice(0, 10)}.csv`; l.click();
   });
+
 
   // ================= verifikasi =================
   function renderVerify(res, src) {
@@ -1657,17 +1800,33 @@ const Physics = (() => {
     });
     const tb = $('verifyTable').querySelector('tbody'); tb.innerHTML = '';
     res.table.forEach((r) => {
-      tb.insertAdjacentHTML('beforeend', `<tr><td>${(+r.E).toFixed(3)}</td><td>${(+r.Ta).toExponential(6)}</td><td>${(+r.Tn).toExponential(6)}</td><td>${(+r.err).toExponential(2)}</td><td>${(+r.sum).toFixed(9)}</td></tr>`);
+      if (r.skip || r.Tn == null) {
+        tb.insertAdjacentHTML('beforeend', `<tr class="skip"><td>${num(r.E, 3)}</td><td>log₁₀T ≈ ${num(r.lgTa, 1)}</td><td colspan="3">di luar jangkauan numerik (κa &gt; ${P.KA_MAX}); hanya hasil analitik</td></tr>`);
+      } else {
+        tb.insertAdjacentHTML('beforeend', `<tr><td>${num(r.E, 3)}</td><td>${sci(r.Ta * 100, 5)}</td><td>${sci(r.Tn * 100, 5)}</td><td>${sci(r.err, 1)}</td><td>${num(r.sum, 9)}</td></tr>`);
+      }
     });
+    verifiedKey = paramKey();
+    $('verifyParams').textContent = `Parameter uji: V₀ = ${num(state.V0, 2)} eV · a = ${num(state.a, 3)} nm · m = ${num(state.m, 2)} mₑ`;
     $('verifySrc').textContent = src;
   }
+  let verifiedKey = '';
+  const paramKey = () => [state.V0, state.a, state.m].join('|');
   function verifyJS() {
     const { V0, a, m } = state;
     const Es = [0.5, 1, 2, 3, 4, 4.9, V0, 5.1, 6, 7, 8, 10].map((e) => (e === V0 ? V0 : e * V0 / 5));
-    const table = Es.map((E) => { const Ta = P.transmission(E, V0, a, m); const n = P.numericalT(E === V0 ? V0 * (1 + 1e-9) : E, V0, a, m); return { E, Ta, Tn: n.T, err: Math.abs(n.T - Ta) / Math.max(Ta, 1e-300), sum: n.T + n.R }; });
-    const maxErr = Math.max(...table.map((r) => r.err));
-    const maxCons = Math.max(...table.map((r) => Math.abs(r.sum - 1)));
-    const Tlo = P.transmission(V0 * (1 - 1e-6), V0, a, m), Thi = P.transmission(V0 * (1 + 1e-6), V0, a, m), Teq = P.transmission(V0, V0, a, m);
+    const table = Es.map((E) => {
+      const Eu = E === V0 ? V0 * (1 + 1e-9) : E; // E = V₀ dihitung pada V₀(1 + 10⁻⁹); analitik pada energi yang sama
+      const Ta = P.transmission(Eu, V0, a, m), n = P.numericalT(Eu, V0, a, m);
+      if (n.skipped) return { E, Ta, lgTa: P.log10T(E, V0, a, m), skip: true };
+      return { E, Ta, Tn: n.T, N: n.N, err: Math.abs(n.T - Ta) / Math.max(Ta, 1e-300), sum: n.T + n.R };
+    });
+    const done = table.filter((r) => !r.skip), nSkip = table.length - done.length;
+    const skipNote = nSkip ? ` · ${nSkip} energi dengan κa > ${P.KA_MAX} di luar jangkauan numerik (lihat tabel)` : '';
+    const maxErr = done.length ? Math.max(...done.map((r) => r.err)) : 0;
+    const maxCons = done.length ? Math.max(...done.map((r) => Math.abs(r.sum - 1))) : 0;
+    const maxN = done.length ? Math.max(...done.map((r) => r.N)) : 0;
+    const Tlo = P.transmission(V0 * (1 - 1e-12), V0, a, m), Thi = P.transmission(V0 * (1 + 1e-12), V0, a, m), Teq = P.transmission(V0, V0, a, m);
     const Tthin = P.transmission(0.6 * V0, V0, 1e-5, m);
     const Eth = 0.6 * V0, kth = Math.sqrt(m * (V0 - Eth) / P.H2M), ath = 8 / kth;
     const Tex = P.transmission(Eth, V0, ath, m), Tap = 16 * 0.6 * 0.4 * Math.exp(-2 * kth * ath);
@@ -1676,9 +1835,9 @@ const Physics = (() => {
     const ref = P.transmission(3, 5, 0.4, 1);
     const lgx = P.log10T(0.05, 12, 2, 3162);
     const checks = [
-      { name: 'Kekekalan probabilitas T + R = 1', pass: maxCons < 1e-6, detail: 'max |T+R−1| = ' + maxCons.toExponential(2) },
-      { name: 'Kesesuaian analitik–numerik (< 10⁻⁶)', pass: maxErr < 1e-6, detail: 'galat relatif maks = ' + maxErr.toExponential(2) },
-      { name: 'Kontinuitas di E = V₀', pass: Math.abs(Tlo - Teq) / Teq < 1e-4 && Math.abs(Thi - Teq) / Teq < 1e-4, detail: `T(V₀⁻)=${Tlo.toFixed(8)} · T(V₀)=${Teq.toFixed(8)} · T(V₀⁺)=${Thi.toFixed(8)}` },
+      { name: 'Kekekalan probabilitas T + R = 1', pass: maxCons < 1e-6, detail: 'maks |T+R−1| = ' + sci(maxCons) + skipNote },
+      { name: 'Kesesuaian analitik–numerik (< 10⁻⁶)', pass: maxErr < 1e-6, detail: 'galat relatif maks = ' + sci(maxErr) + ` (RK4 adaptif, h·κ ≤ 0,002, N ≤ ${maxN.toLocaleString('id-ID')})` + skipNote },
+      { name: 'Kontinuitas di E = V₀', pass: Math.abs(Tlo - Teq) / Teq < 1e-5 && Math.abs(Thi - Teq) / Teq < 1e-5, detail: `T(V₀⁻)=${Tlo.toFixed(8)} · T(V₀)=${Teq.toFixed(8)} · T(V₀⁺)=${Thi.toFixed(8)}` },
       { name: 'Penghalang sangat tipis: a → 0 ⇒ T → 1', pass: Tthin > 0.999, detail: 'a = 10⁻⁵ nm → T = ' + Tthin.toFixed(8) },
       { name: 'Penghalang tebal sesuai pers. (5)', pass: Math.abs(Tap - Tex) / Tex < 1e-3, detail: `κa = 8 → eksak ${Tex.toExponential(4)} · aproks ${Tap.toExponential(4)}` },
       { name: 'Resonansi T = 1 pada k′a = π', pass: Math.abs(Tres - 1) < 1e-9, detail: `E = ${Eres.toFixed(4)} eV → T = ${Tres.toFixed(12)}` },
@@ -1686,7 +1845,7 @@ const Physics = (() => {
       { name: 'Contoh acuan (e⁻, V₀=5, a=0,4, E=3) ≈ 1,16 %', pass: Math.abs(ref * 100 - 1.16) < 0.01, detail: 'T = ' + (ref * 100).toFixed(4) + ' %' },
       { name: 'T sangat kecil tidak dibulatkan ke nol', pass: isFinite(lgx) && lgx < -300, detail: `m=3162 mₑ, V₀=12 eV, a=2 nm, E=0,05 eV → log₁₀ T ≈ ${lgx.toFixed(2)} (bukan 0)` },
     ];
-    renderVerify({ checks, table }, `Sumber: mesin JavaScript (RK4, N = 4000 langkah) · V₀=${V0} eV, a=${a} nm, m=${m.toFixed(2)} mₑ`);
+    renderVerify({ checks, table }, `Sumber: mesin JavaScript (RK4 adaptif) · V₀ = ${num(V0, 2)} eV, a = ${num(a, 3)} nm, m = ${num(m, 2)} mₑ`);
   }
   $('btnVerifyJS').addEventListener('click', verifyJS);
 
@@ -1792,7 +1951,7 @@ json.dumps(res, default=float)`);
 /* Q-Tunnel Lab — kuis (latihan/pretes/postes), tugas terstruktur, dan catatan pembaruan */
 (() => {
   const $ = (id) => document.getElementById(id);
-  const VERSION = '1.2.0';
+  const VERSION = '1.3.0';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -1830,28 +1989,30 @@ json.dumps(res, default=float)`);
     { q: 'Untuk E < V₀, bagaimana bentuk fungsi gelombang di dalam penghalang?', o: ['Kombinasi e^(κx) dan e^(−κx): meluruh, tetapi tidak nol', 'Berosilasi dengan panjang gelombang lebih panjang', 'Nol, karena partikel tidak boleh berada di sana', 'Berosilasi dengan amplitudo lebih kecil karena partikel kehilangan energi'], e: 'k′ menjadi imajiner (k′ = iκ), sehingga ψ = Ce^(κx) + De^(−κx). Amplitudonya meluruh tetapi tidak nol.' },
     { q: 'Sebuah elektron berenergi 3 eV berhasil menembus penghalang 5 eV. Berapa energinya setelah keluar dari penghalang?', o: ['Tetap 3 eV', 'Kurang dari 3 eV karena sebagian energi terpakai di penghalang', '5 eV, sama dengan tinggi penghalang', 'Nol, karena hanya peluangnya yang menembus'], e: 'Penghalang statis tidak menyerap energi; yang berkurang adalah amplitudo (peluang), bukan energi. Panjang gelombang di kiri dan kanan penghalang sama.' },
     { q: 'Untuk penghalang tebal (κa ≫ 1), jika lebar a dijadikan dua kali semula, T akan…', o: ['Turun sangat drastis, kira-kira sebanding e^(−2κa)', 'Menjadi setengahnya', 'Tidak berubah karena energi partikel tetap', 'Naik karena partikel punya waktu lebih lama untuk menembus'], e: 'Pendekatan penghalang tebal: T ≈ 16(E/V₀)(1−E/V₀)e^(−2κa). Menggandakan a mengkuadratkan faktor eksponensialnya.' },
-    { q: 'Untuk E > V₀, apa prediksi mekanika kuantum?', o: ['Umumnya ada pantulan (T < 1); T = 1 hanya pada energi resonansi', 'Seluruh partikel lolos, sama seperti klasik', 'Seluruh partikel terpantul', 'T selalu 50 % karena dua sisi penghalang'], e: 'Perubahan bilangan gelombang di tepi penghalang menimbulkan pantulan. T = 1 hanya saat k′a = nπ.' },
+    { q: 'Untuk E > V₀, apa prediksi mekanika kuantum?', o: ['Umumnya ada pantulan (T < 1); T = 1 hanya pada energi resonansi', 'Seluruh partikel lolos, sama seperti klasik', 'Seluruh partikel terpantul', 'Partikel lolos, tetapi energinya berkurang sebesar V₀'], e: 'Perubahan bilangan gelombang di tepi penghalang menimbulkan pantulan. T = 1 hanya saat k′a = nπ. Energi partikel yang lolos tetap E.' },
     { q: 'Pada E < V₀ dan penghalang yang sama, apa pengaruh massa partikel yang lebih besar terhadap T?', o: ['T berkurang karena κ ∝ √m', 'T bertambah karena momentum lebih besar menembus lebih kuat', 'T tidak bergantung pada massa', 'T berosilasi naik-turun tanpa pola'], e: 'κ = √(2m(V₀−E))/ħ bertambah dengan massa, sehingga e^(−2κa) mengecil. Inilah mengapa benda makroskopis berperilaku klasik.' },
     { q: 'Syarat apa yang dipakai untuk menyambungkan solusi pada tiga daerah?', o: ['ψ dan dψ/dx kontinu di x = 0 dan x = a', 'ψ = 0 di kedua tepi penghalang', 'Energi kinetik sama di ketiga daerah', 'Hanya ψ yang kontinu; turunannya boleh melompat'], e: 'Karena potensial berhingga, ψ dan turunannya harus kontinu. Keempat syarat ini menentukan r, C, D, dan t.' },
-    { q: 'Hubungan apa yang selalu berlaku antara koefisien transmisi T dan refleksi R?', o: ['T + R = 1', 'T = R', 'T × R = 1', 'T + R < 1 karena sebagian partikel tertahan di dalam penghalang'], e: 'Kekekalan peluang (arus): setiap partikel datang pasti diteruskan atau dipantulkan; tidak ada yang tertahan secara permanen.' },
+    { q: 'Hubungan apa yang selalu berlaku antara koefisien transmisi T dan refleksi R?', o: ['T + R = 1', 'T + R < 1 karena sebagian partikel tertahan di dalam penghalang', 'T + R < 1 karena sebagian energi partikel hilang di dalam penghalang', 'T dan R tidak berhubungan karena keduanya hanya bergantung pada lebar penghalang'], e: 'Kekekalan peluang (arus): setiap partikel datang pasti diteruskan atau dipantulkan; tidak ada yang tertahan dan tidak ada energi yang hilang.' },
     { q: 'Elektron dengan E = 3 eV menumbuk penghalang V₀ = 5 eV selebar 0,4 nm. Nilai T paling dekat dengan…', o: ['1,2 %', '0 %', '60 %', '100 %'], e: 'κ = √((V₀−E)/0,0381) ≈ 7,25 nm⁻¹, jadi κa ≈ 2,90 dan T ≈ 1,16 %. Periksa di halaman Simulasi.' },
-    { q: 'Kapan T = 1 (resonansi) terjadi pada penghalang persegi?', o: ['Saat E > V₀ dan k′a = nπ (n = 1, 2, 3, …)', 'Saat E = V₀', 'Saat E < V₀ dan κa = nπ', 'Hanya bila lebar penghalang nol'], e: 'Bila k′a = nπ, sin(k′a) = 0 sehingga pers. (3) memberi T = 1: pantulan dari kedua tepi saling meniadakan.' },
+    { q: 'Untuk E > V₀, kapan penghalang menjadi “transparan” (T = 1)?', o: ['Saat k′a = nπ, yaitu lebar penghalang kelipatan setengah panjang gelombang di dalamnya', 'Saat E sedikit di atas V₀, karena partikel tepat dapat melewati puncak', 'Saat κa = nπ dengan E < V₀', 'Saat energi partikel jauh lebih besar daripada V₀, tidak sebelumnya'], e: 'Bila k′a = nπ, sin(k′a) = 0 sehingga pers. (3) memberi T = 1: pantulan dari kedua tepi saling meniadakan. Tepat di atas V₀, T justru kecil.' },
     { q: 'Pada E < V₀ dan lebar tetap, apa yang terjadi pada T jika V₀ dinaikkan?', o: ['T berkurang karena κ bertambah', 'T bertambah karena penghalang lebih kuat memantulkan gelombang balik', 'T tidak berubah karena hanya lebar yang berpengaruh', 'T menjadi nol tepat saat V₀ = 2E'], e: 'κ ∝ √(V₀−E): menaikkan V₀ memperbesar κ dan mengecilkan T secara eksponensial.' },
     { q: 'Untuk E < V₀, seperti apa |ψ|² di sebelah kanan penghalang (x > a)?', o: ['Konstan dan sebanding dengan T', 'Terus meluruh eksponensial', 'Nol', 'Berosilasi lebih besar daripada gelombang datang'], e: 'Di x > a hanya ada gelombang yang diteruskan, t·e^(ikx), sehingga |ψ|² = |t|² = T, konstan.' },
+    { q: 'Pada mikroskop penerowongan (STM), κ ≈ 11 nm⁻¹. Jika celah jarum–sampel bertambah 0,1 nm, arus penerowongan menjadi sekitar…', o: ['1/9 kali semula', '1/2 kali semula', 'Hampir tetap, karena 0,1 nm sangat kecil', '9 kali lebih besar, karena celah lebih lebar'], e: 'Arus ∝ T ∝ e^(−2κa). Faktornya e^(−2·11·0,1) = e^(−2,2) ≈ 1/9. Kepekaan inilah yang membuat STM mampu memetakan atom.' },
   ];
   const QUIZ_B = [
     { q: 'Sebuah bola menggelinding menuju bukit yang puncaknya lebih tinggi daripada energi bola. Menurut mekanika klasik, apa yang terjadi?', o: ['Bola selalu kembali dan tidak pernah melewati puncak', 'Bola kadang-kadang melewati puncak bila bukitnya sempit', 'Bola melewati puncak dengan energi yang berkurang', 'Bola berhenti tepat di puncak bukit'], e: 'Secara klasik partikel tidak dapat berada di daerah dengan V > E, sehingga selalu berbalik: T = 0.' },
-    { q: 'Untuk E < V₀, bagaimana rapat peluang |ψ|² di dalam penghalang?', o: ['Berkurang secara eksponensial menuju sisi kanan, tetapi tidak nol', 'Nol di seluruh penghalang', 'Berosilasi dengan amplitudo sama seperti di luar penghalang', 'Naik ke arah sisi kanan karena partikel menumpuk di sana'], e: 'Di dalam penghalang ψ = Ce^(κx) + De^(−κx) dengan suku meluruh yang dominan, sehingga |ψ|² mengecil secara eksponensial tetapi tidak nol.' },
-    { q: 'Bandingkan panjang gelombang de Broglie elektron di sebelah kanan penghalang dengan di sebelah kiri (E < V₀).', o: ['Sama, karena energi elektron di kedua sisi sama', 'Lebih panjang, karena elektron kehilangan energi di penghalang', 'Lebih pendek, karena elektron dipercepat oleh penghalang', 'Tidak terdefinisi, karena elektron hanya berupa peluang'], e: 'Di kedua sisi V = 0 dan energinya sama, jadi k = √(2mE)/ħ sama. Yang berbeda hanya amplitudonya.' },
+    { q: 'Untuk E < V₀, bagaimana bentuk fungsi gelombang di dalam penghalang?', o: ['Gabungan dua fungsi eksponensial e^(κx) dan e^(−κx); amplitudonya berkurang ke arah kanan, tetapi tidak nol', 'Berosilasi dengan panjang gelombang yang sama seperti di luar penghalang', 'Nol, karena energi kinetiknya negatif', 'Naik ke arah sisi kanan karena partikel menumpuk di sana'], e: 'Di dalam penghalang ψ = Ce^(κx) + De^(−κx). Amplitudonya berkurang ke arah kanan tetapi tidak nol.' },
+    { q: 'Elektron berenergi 2 eV berhasil menembus penghalang setinggi 4 eV. Berapa energinya setelah keluar dari penghalang?', o: ['Tetap 2 eV', 'Kurang dari 2 eV karena sebagian energi terpakai di penghalang', '4 eV, sama dengan tinggi penghalang', 'Nol, karena hanya peluangnya yang menembus'], e: 'Penghalang statis tidak menyerap energi; yang berkurang adalah amplitudo (peluang), bukan energi.' },
     { q: 'Pada penghalang dengan κa ≈ 3, jika lebar a dijadikan setengahnya, T akan…', o: ['Naik sangat besar, kira-kira dengan faktor e^(κa)', 'Menjadi dua kali semula', 'Tidak berubah karena tinggi penghalang tetap', 'Turun karena gelombang lebih sering terpantul'], e: 'T ≈ 16(E/V₀)(1−E/V₀)e^(−2κa). Mengurangi a menjadi a/2 mengubah faktor e^(−2κa) menjadi e^(−κa), naik dengan faktor e^(κa) ≈ 20.' },
-    { q: 'Elektron berenergi 8 eV menumbuk penghalang setinggi 5 eV. Pernyataan mana yang benar menurut mekanika kuantum?', o: ['Sebagian elektron dapat terpantul walaupun energinya di atas penghalang', 'Semua elektron pasti lolos', 'Semua elektron terpantul karena ada penghalang', 'Elektron yang lolos kehilangan energi 5 eV'], e: 'Untuk E > V₀, pers. (3) umumnya memberi T < 1. Pantulan hanya hilang pada resonansi k′a = nπ.' },
+    { q: 'Elektron berenergi 8 eV menumbuk penghalang setinggi 5 eV. Pernyataan mana yang benar menurut mekanika kuantum?', o: ['Umumnya sebagian elektron terpantul; T = 1 hanya pada energi resonansi', 'Semua elektron pasti lolos, sama seperti klasik', 'Semua elektron terpantul karena ada penghalang', 'Elektron lolos, tetapi energinya berkurang sebesar 5 eV'], e: 'Untuk E > V₀, pers. (3) umumnya memberi T < 1. Pantulan hanya hilang pada resonansi k′a = nπ.' },
     { q: 'Muon (207 mₑ) dan elektron memiliki E, V₀, dan a yang sama dengan E < V₀. Bagaimana T muon dibandingkan T elektron?', o: ['T muon jauh lebih kecil', 'T muon lebih besar karena partikel berat menembus lebih kuat', 'Keduanya sama karena energinya sama', 'T muon tepat nol'], e: 'κ ∝ √m, sehingga κ muon sekitar √207 ≈ 14 kali κ elektron dan e^(−2κa) jauh lebih kecil, tetapi tidak nol.' },
-    { q: 'Mengapa turunan dψ/dx harus kontinu di x = 0 dan x = a?', o: ['Karena potensialnya berhingga, sehingga d²ψ/dx² juga berhingga', 'Karena energi total partikel kekal', 'Karena ψ harus nol di batas penghalang', 'Karena partikel bermuatan listrik'], e: 'Dari pers. (1), d²ψ/dx² = (2m/ħ²)(V−E)ψ berhingga bila V berhingga, sehingga dψ/dx tidak dapat melompat.' },
-    { q: 'Sebuah penghalang memberi T = 0,30. Berapa koefisien refleksinya?', o: ['R = 0,70', 'R = 0,30', 'R = 1,30', 'Tidak dapat ditentukan tanpa mengetahui lebar penghalang'], e: 'Kekekalan peluang: T + R = 1, sehingga R = 1 − 0,30 = 0,70.' },
+    { q: 'Saat menyambungkan solusi di tepi penghalang (x = 0 dan x = a), besaran apa yang harus kontinu?', o: ['ψ dan dψ/dx', 'Hanya ψ; turunannya boleh melompat', 'Energi kinetik partikel', 'ψ harus bernilai nol di kedua tepi'], e: 'Karena potensial berhingga, ψ dan turunannya harus kontinu. Keempat syarat ini menentukan r, C, D, dan t.' },
+    { q: 'Pada setiap energi, berapa nilai T + R untuk penghalang persegi?', o: ['Tepat 1', 'Kurang dari 1 karena sebagian partikel tertahan di dalam penghalang', 'Kurang dari 1 karena sebagian energi hilang di dalam penghalang', 'Bergantung pada lebar penghalang'], e: 'Kekekalan peluang: setiap partikel datang pasti diteruskan atau dipantulkan, jadi T + R = 1 pada semua energi.' },
     { q: 'Elektron dengan E = 2 eV menumbuk penghalang V₀ = 4 eV selebar 0,3 nm. Nilai T paling dekat dengan…', o: ['5,0 %', '0 %', '40 %', '100 %'], e: 'κ = √((V₀−E)/0,0381) ≈ 7,25 nm⁻¹, jadi κa ≈ 2,17 dan T ≈ 5,0 %. Periksa di halaman Simulasi.' },
-    { q: 'Untuk elektron dengan V₀ = 5 eV dan a = 0,5 nm, pada energi berapa resonansi pertama (T = 1) terjadi?', o: ['Sekitar 6,5 eV', 'Tepat 5 eV', 'Sekitar 10 eV', 'Sekitar 3,5 eV'], e: 'Resonansi pertama saat k′a = π: E = V₀ + (ħ²/2m)(π/a)² = 5 + 0,0381·(π/0,5)² ≈ 6,50 eV.' },
+    { q: 'Untuk E > V₀, mengapa pada energi tertentu tidak ada pantulan sama sekali (T = 1)?', o: ['Karena k′a = nπ sehingga gelombang pantul dari kedua tepi saling meniadakan', 'Karena energinya sedikit di atas V₀ sehingga partikel tepat melewati puncak', 'Karena κa = nπ dengan E < V₀', 'Karena energi partikel jauh lebih besar daripada V₀'], e: 'Saat k′a = nπ, sin(k′a) = 0 dan pers. (3) memberi T = 1: interferensi destruktif gelombang pantul.' },
     { q: 'Pada E < V₀ dan lebar tetap, jika selisih (V₀ − E) dijadikan empat kali semula, κ menjadi…', o: ['Dua kali semula, sehingga T turun drastis', 'Empat kali semula, sehingga T turun empat kali', 'Tetap, karena E tidak berubah', 'Setengahnya, sehingga T naik'], e: 'κ = √(2m(V₀−E))/ħ ∝ √(V₀−E), jadi menjadi √4 = 2 kali. Karena T ≈ e^(−2κa), penurunannya eksponensial.' },
-    { q: 'Mengapa |ψ|² di sebelah kiri penghalang (x < 0) tampak berosilasi?', o: ['Karena gelombang datang berinterferensi dengan gelombang pantul', 'Karena partikel bergetar maju-mundur di depan penghalang', 'Karena penghalang memancarkan gelombang baru', 'Karena |ψ|² di kiri penghalang memang selalu konstan'], e: 'ψ = e^(ikx) + r·e^(−ikx); hasil kali silangnya memberi pola gelombang berdiri parsial pada |ψ|².' },
+    { q: 'Untuk E < V₀ dan amplitudo gelombang datang 1, seperti apa |ψ|² di sebelah kanan penghalang (x > a)?', o: ['Konstan dan sama dengan T', 'Terus meluruh eksponensial', 'Nol', 'Berosilasi lebih besar daripada gelombang datang'], e: 'Di x > a hanya ada gelombang yang diteruskan, t·e^(ikx), sehingga |ψ|² = |t|² = T, konstan.' },
+    { q: 'Data pada memori flash bertahan bertahun-tahun karena lapisan oksida (penghalang ~3 eV) dibuat setebal beberapa nm. Jika oksida ditipiskan, apa akibatnya?', o: ['Elektron lebih mudah menerowong keluar sehingga data lebih cepat hilang', 'Data lebih awet karena elektron lebih sulit lolos', 'Tidak berpengaruh karena energi elektron tetap', 'Elektron kehilangan energi lebih banyak di oksida'], e: 'T ∝ e^(−2κa): oksida lebih tipis memperbesar T, sehingga muatan di gerbang mengambang bocor lebih cepat.' },
   ];
   const PACK = { Latihan: { name: 'A', items: QUIZ_A }, Pretes: { name: 'A', items: QUIZ_A }, Postes: { name: 'B', items: QUIZ_B } };
   const QUIZ = QUIZ_A;
@@ -1936,10 +2097,11 @@ json.dumps(res, default=float)`);
 
   // ================= TUGAS TERSTRUKTUR =================
   const TASKS = [
-    { id: 'TG1', title: 'Menentukan koefisien transmisi', prompt: 'Atur elektron dengan E = 3 eV, V₀ = 5 eV, dan a = 0,4 nm di halaman Simulasi. Berapa nilai T kuantum (dalam persen)?', type: 'num', unit: '%', check: (v) => Math.abs(v - 1.16) <= 0.05, key: '≈ 1,16 %' },
-    { id: 'TG2', title: 'Menemukan energi resonansi pertama', prompt: 'Untuk elektron dengan V₀ = 5 eV dan a = 0,4 nm, tentukan energi E > V₀ terkecil yang memberi T = 100 %. Gunakan grafik T(E) di halaman Analisis atau slider energi.', type: 'num', unit: 'eV', check: (v) => Math.abs(v - 7.35) <= 0.1, key: '≈ 7,35 eV (k′a = π)' },
+    { id: 'TG1', title: 'Menentukan koefisien transmisi', prompt: 'Atur elektron dengan E = 3 eV, V₀ = 5 eV, dan a = 0,4 nm di halaman Simulasi. Berapa nilai T kuantum (dalam persen)?', type: 'num', unit: '%', check: (v) => Math.abs(v - 1.16) <= 0.05, key: '≈ 1,16 %', how: 'κ = √((V₀ − E)/0,0381) = √(2/0,0381) ≈ 7,25 nm⁻¹, jadi κa ≈ 2,90. Pers. (2): T = [1 + 25·sinh²(2,90)/(4·3·2)]⁻¹ ≈ 0,0116 = 1,16 %.' },
+    { id: 'TG2', title: 'Menemukan energi resonansi pertama', prompt: 'Untuk elektron dengan V₀ = 5 eV dan a = 0,4 nm, tentukan energi E > V₀ terkecil yang memberi T = 100 %. Gunakan grafik T(E) di halaman Analisis, atau isian angka di samping penggeser energi.', type: 'num', unit: 'eV', check: (v) => Math.abs(v - 7.35) <= 0.1, key: '≈ 7,35 eV (k′a = π)', how: 'Resonansi pertama saat k′a = π: E = V₀ + 0,0381·(π/a)² = 5 + 0,0381·(π/0,4)² ≈ 7,35 eV.' },
     { id: 'TG3', title: 'Membandingkan elektron dan proton', prompt: 'Dengan E = 3 eV, V₀ = 5 eV, dan a = 0,4 nm, bandingkan T untuk elektron dan proton. Pernyataan mana yang benar?', type: 'choice',
-      opts: ['T elektron jauh lebih besar daripada T proton', 'T proton lebih besar karena momentumnya lebih besar', 'Keduanya sama karena energinya sama', 'Keduanya tepat nol, sama seperti prediksi klasik'], key: 'T elektron ≈ 1,2 %, T proton ≈ 5×10⁻¹⁰⁶ %' },
+      opts: ['T elektron jauh lebih besar daripada T proton', 'T proton lebih besar karena momentumnya lebih besar', 'Keduanya sama karena energinya sama', 'Keduanya tepat nol, sama seperti prediksi klasik'], key: 'T elektron ≈ 1,2 %, T proton ≈ 5×10⁻¹⁰⁶ %', how: 'κ ∝ √m: κ proton ≈ √1836 ≈ 43 kali κ elektron, sehingga κa ≈ 124 dan T ≈ e^(−248), sangat kecil tetapi bukan nol.' },
+    { id: 'TG4', title: 'Penerapan: kepekaan arus STM', prompt: 'Pada STM, elektron menembus celah vakum dengan V₀ − E ≈ 4,5 eV. Hitung κ, lalu tentukan berapa kali arus berkurang bila celah bertambah 0,1 nm (arus ∝ T ∝ e^(−2κa)). Tuliskan faktor pengurangannya.', type: 'num', unit: 'kali', check: (v) => v >= 8 && v <= 10, key: '≈ 8,8 kali', how: 'κ = √(4,5/0,0381) ≈ 10,9 nm⁻¹. Faktor = e^(2κ·0,1) = e^(2,17) ≈ 8,8.' },
   ];
   const taskState = {}; // id -> {t0, tries}
   function syncCode() { const c = getCode(); if ($('respCode') && $('respCode').value !== c) $('respCode').value = c; const qc = $('quizCode'); if (qc && qc.value !== c) qc.value = c; }
@@ -1965,7 +2127,7 @@ json.dumps(res, default=float)`);
     $('taskList').querySelectorAll('.task').forEach((el) => {
       const t = TASKS.find((x) => x.id === el.dataset.id);
       el.querySelector('.start').addEventListener('click', () => {
-        if (!getCode()) { alert('Isi kode responden terlebih dahulu.'); $('respCode').focus(); return; }
+        if (!getCode()) { $('respMsg').textContent = 'Isi kode responden terlebih dahulu.'; $('respCode').focus(); return; }
         taskState[t.id] = { t0: Date.now(), tries: 0 }; renderTasks();
         const inp = $('taskList').querySelector(`[data-id="${t.id}"] .inp, [data-id="${t.id}"] input[type=radio]`); if (inp) inp.focus();
       });
@@ -1991,11 +2153,11 @@ json.dumps(res, default=float)`);
         delete taskState[t.id];
         renderTasks();
         const fb = $('taskList').querySelector(`[data-id="${t.id}"]`);
-        fb.insertAdjacentHTML('beforeend', `<div class="explain">${ok ? '<b>Tepat.</b>' : '<b>Belum tepat.</b>'} Jawaban acuan: ${t.key}.</div>`);
+        fb.insertAdjacentHTML('beforeend', `<div class="explain">${ok ? '<b>Tepat.</b>' : '<b>Belum tepat.</b>'} Jawaban acuan: ${t.key}.<br><span class="small">Langkah: ${t.how}</span></div>`);
       });
     });
   }
-  $('respCode').addEventListener('input', (e) => { setCode(e.target.value); renderTasks(); });
+  $('respCode').addEventListener('input', (e) => { setCode(e.target.value); $('respMsg').textContent = ''; renderTasks(); });
   $('deviceInfo').textContent = `Perangkat: ${DEV.dev} · ${DEV.br} · lebar layar ${DEV.w} px`;
   $('btnTaskCSV').addEventListener('click', () => {
     const res = forCode(store.get('qtl-task', []));
@@ -2016,7 +2178,7 @@ json.dumps(res, default=float)`);
   $('clClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   $('toastClose').addEventListener('click', () => { $('toast').hidden = true; store.set('qtl-seen-ver', VERSION); });
-  if (store.get('qtl-seen-ver', '') !== VERSION) setTimeout(() => { $('toast').hidden = false; }, 1200);
+  if (store.get('qtl-seen-ver', '') !== VERSION) setTimeout(() => { $('toast').hidden = false; setTimeout(() => { $('toast').hidden = true; }, 10000); }, 1200);
 
   // init
   syncCode(); renderQuizStart(); renderHist(); renderTasks();

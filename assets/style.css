@@ -396,3 +396,40 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
 .theme-switch button{color:var(--text2)}
 .theme-switch button.on{color:var(--on-accent)}
 .scenarios button,.btn.sm,.mode-row .btn{min-height:44px}
+
+/* ===================== v1.3 ===================== */
+.rng{display:grid;grid-template-columns:1fr 86px;gap:10px;align-items:center}
+.inp.num{min-width:0;width:100%;padding:8px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.bar-row{grid-template-columns:70px 1fr 70px minmax(120px,auto)}
+.vparams{display:inline-block;margin:0 0 14px}
+#verifyTable tr.skip td{color:var(--muted);font-style:italic}
+/* tata letak ponsel: kolom grid tidak boleh melebar karena tabel/persamaan */
+.grid-2>*,.sim-layout>*,.dual>*,.team>*,.goals-grid>*,.apps>*{min-width:0}
+.card{min-width:0}
+.tbl-wrap,.eq{max-width:100%;overflow-x:auto}
+@media (max-width:860px){
+  #page-verify .grid-2,#page-analysis .grid-2,.grid-2{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:60px 1fr 60px}
+}
+/* target sentuh sisa */
+.skip:focus{min-height:44px;display:inline-flex;align-items:center}
+#toastClose{min-width:44px}
+.team a,.prose a,.cl-body a{display:inline-block;padding:12px 0;margin:-12px 0}
+/* kontras v1.3 */
+[data-theme="light"]{--muted:#525e78}
+.lead{color:var(--text2)}
+.vitem.pass .ic{color:var(--ok)}
+[data-theme="light"] .vitem.pass .ic{color:#086244}
+:root,[data-theme="dark"]{--btn-grad:linear-gradient(135deg,#38d6ff,#a592ff)}
+[data-theme="light"]{--btn-grad:linear-gradient(135deg,#0573a0,#5b3fd6)}
+[data-theme="blue"]{--btn-grad:linear-gradient(135deg,#5ff0ff,#b9d6ff)}
+.btn.primary{background:var(--btn-grad)}
+[data-theme="classic"] .btn.primary{background:var(--q2)}
+.form-msg{color:var(--bad);font-size:13px;font-weight:600}
+.toast{bottom:auto;top:86px}
+.addie{grid-template-columns:repeat(5,minmax(0,1fr))}
+.addie span{display:block;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:420px){ .addie{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.skip{min-height:44px;display:inline-flex;align-items:center}
+details.derive{margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.derive summary{cursor:pointer;font-weight:600;color:var(--q);min-height:32px}

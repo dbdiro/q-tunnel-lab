@@ -1,5 +1,33 @@
 # Catatan Rilis
 
+## v1.3.0 — Revisi Hasil Validasi Ahli (2 Desember 2026)
+
+Revisi berdasarkan lembar validasi ahli materi dan ahli media (Dr. Rida SN Mahmudah, M.Si., 1 Desember 2026).
+
+**Ahli materi**
+- **Butir 21 (kritis):** integrasi RK4 adaptif (h·max(κ, k′, k) ≤ 0,002; N = 4.000–200.000). Galat analitik–numerik kini < 10⁻⁶ untuk bawaan, muon (1,7×10⁻¹¹), proton (5,0×10⁻¹¹), a = 2 nm, dan kasus ekstrem. Kriteria kontinuitas di E = V₀ memakai selisih relatif 10⁻¹² dan lulus pada semua kasus. Kartu Beranda mencantumkan batas κa ≤ 300.
+- **Butir 3:** soal ke-13 penerapan pada tiap paket (STM, memori flash) dan Tugas 4 (kepekaan arus STM).
+- **Butir 40, 42, 43:** pasangan soal 3, 7, 8, 10, 12 paket A–B disetarakan bentuk dan tingkat kognitifnya; pengecoh A5, A8, A10 diganti miskonsepsi nyata; rumusan B2 diperbaiki.
+- **Butir 1:** label Sub-CPMK (turunan CPMK 2, Blok 2).
+- **Butir 9:** lipatan “Turunan singkat” (empat persamaan sambungan → t → T).
+- **Butir 16:** keterangan R = 1 − T dan rujukan ke halaman Verifikasi.
+- **Butir 18, 46:** koma desimal, pangkat sepuluh dengan superskrip, T dalam persen pada Simulasi dan Verifikasi; istilah peramban dan penggeser.
+- **Butir 28:** penanda bila kurva T(m) atau T(a) berada di bawah batas sumbu.
+- **Butir 29:** tombol 2.000 partikel dan galat baku binomial √(T(1 − T)/N).
+- **Butir 34, 35:** penjelasan memori flash (Fowler–Nordheim, penghalang segitiga), dioda terowongan (doping tinggi), dan fusi Matahari (titik balik ≈ 1.440 fm, ekor Maxwell–Boltzmann, puncak Gamow).
+- **Butir 50:** rujukan bernomor di dalam teks; tambahan Lenzlinger & Snow (1969), Krane (1988), Adelberger dkk. (2011).
+
+**Ahli media**
+- **Butir 5 (kritis):** energi dengan κa > 300 ditandai “di luar jangkauan numerik” dan hanya menampilkan log₁₀ T analitik; tidak ada lagi NaN.
+- **Butir 4:** halaman Teori, Verifikasi, dan Tim pas pada lebar 375 px.
+- **Butir 7:** uji verifikasi diulang otomatis bila V₀, a, atau m berubah; parameter uji ditampilkan di atas hasil.
+- **Butir 8:** CSV T(E) tanpa baris komentar, parameter sebagai kolom, nama berkas bertanggal.
+- **Butir 17:** legenda berkotak dan tidak menimpa kurva; sumbu memakai 10ⁿ; label “T kuantum − T klasik”.
+- **Butir 22, 24, 26:** tombol menu menampilkan nama halaman aktif; tautan, “Lewati ke konten”, dan tombol tutup minimal 44 px.
+- **Butir 25:** isian angka (menerima koma) berpasangan dengan setiap penggeser.
+- **Butir 21, 37, 39:** pemberitahuan versi di atas dan hilang sendiri; pesan sebaris menggantikan kotak dialog; umpan balik tugas disertai langkah penyelesaian.
+- **Butir 30, 31:** kontras teks sekunder, tanda ✓, dan label tombol bergradasi ≥ 4,5 : 1 (terukur minimum 4,59 terang dan 5,80 gelap).
+
 ## v1.2.0 — Tindak Lanjut Masukan Dosen (30 November 2026)
 
 Perbaikan situs berdasarkan *Lembar Masukan Tindak Lanjut J1 Q-Tunnel Lab v1.1.0* (Dr. Rida SN Mahmudah, M.Si.).

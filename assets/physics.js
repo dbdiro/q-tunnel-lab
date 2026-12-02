@@ -98,7 +98,15 @@ const Physics = (() => {
   /** Integrasi numerik RK4 Persamaan Schrödinger (independen dari solusi analitik).
    *  Mulai dari x=a dengan ψ = e^{ikx} (gelombang keluar), integrasi mundur ke x=0,
    *  lalu uraikan ψ(0), ψ'(0) menjadi A e^{ikx} + B e^{-ikx}.  T = 1/|A|^2. */
-  function numericalT(E, V0, a, m = 1, N = 4000) {
+  const KA_MAX = 300; // di atas ini e^(κa) terlalu besar untuk integrasi presisi ganda
+  /** Jumlah langkah RK4 adaptif: h·max(κ, k′, k) ≤ 0,002 (min 4.000, maks 200.000). */
+  function rk4Steps(E, V0, a, m = 1) {
+    const q = Math.sqrt(m * Math.abs(V0 - E) / H2M) * a, k = Math.sqrt(m * E / H2M) * a;
+    return Math.min(200000, Math.max(4000, Math.ceil(500 * Math.max(q, k))));
+  }
+  function numericalT(E, V0, a, m = 1, N = null) {
+    if (E < V0 && Math.sqrt(m * (V0 - E) / H2M) * a > KA_MAX) return { T: NaN, R: NaN, skipped: true };
+    if (N == null) N = rk4Steps(E, V0, a, m);
     const k = wavenumber(E, m);
     const f = m * (V0 - E) / H2M; // ψ'' = f ψ  di dalam penghalang
     let p = C(Math.cos(k * a), Math.sin(k * a));
@@ -118,8 +126,8 @@ const Physics = (() => {
     const B = scale(sub(p, div(dp, C(0, k))), 0.5);
     const T = 1 / abs2(A);
     const R = abs2(B) / abs2(A);
-    return { T, R };
+    return { T, R, N };
   }
 
-  return { H2M, transmission, log10T, classicalT, regime, amplitudes, psiFactory, numericalT, wavenumber, abs2 };
+  return { H2M, KA_MAX, rk4Steps, transmission, log10T, classicalT, regime, amplitudes, psiFactory, numericalT, wavenumber, abs2 };
 })();
