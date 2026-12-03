@@ -433,3 +433,27 @@ a{color:var(--q)} a:hover{text-decoration-thickness:2px}
 .skip{min-height:44px;display:inline-flex;align-items:center}
 details.derive{margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.derive summary{cursor:pointer;font-weight:600;color:var(--q);min-height:32px}
+
+/* ===================== v1.4 ===================== */
+#cvQuantum,#cvClassical{height:380px}
+.summary{margin-bottom:20px}
+.sumgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.sumgrid div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:14px;color:var(--text2)}
+.sumgrid > div > b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--q);color:var(--on-accent);font-size:13px}
+.stm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.stm h4{margin:4px 0 6px;font-family:var(--font-head)}
+#cvSTM{width:100%;height:240px;display:block}
+.stm-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stm-out div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stm-out span{display:block;font-size:11.5px;color:var(--muted)}
+.stm-out b{font-family:"JetBrains Mono",monospace;color:var(--q)}
+.barrier-note{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:12px 16px;margin-bottom:12px;color:var(--text2)}
+.barrier-note svg{width:100%;height:auto;color:var(--muted)}
+#snapTable td,#snapTable th{font-size:13px}
+@media (max-width:860px){
+  .sumgrid{grid-template-columns:1fr 1fr}
+  .stm,.barrier-note{grid-template-columns:1fr}
+  .stm-out{grid-template-columns:1fr}
+  #cvQuantum,#cvClassical{height:340px}
+}
+#snapTable th{text-transform:none;letter-spacing:0}

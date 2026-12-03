@@ -94,6 +94,17 @@
 
 <!-- ============ TEORI ============ -->
 <section class="page" id="page-theory">
+  <div class="card prose summary">
+    <h2>Ringkasan Inti</h2>
+    <div class="sumgrid">
+      <div><b>1</b><span>Klasik: partikel dengan E &lt; V₀ <b>selalu terpantul</b> (T = 0).</span></div>
+      <div><b>2</b><span>Kuantum: ψ meluruh di dalam penghalang tetapi tidak nol, sehingga <b>T &gt; 0</b>.</span></div>
+      <div><b>3</b><span>T ≈ e<sup>−2κa</sup> dengan κ = √(2m(V₀ − E))/ħ: <b>a, V₀, dan m</b> yang besar mengecilkan T.</span></div>
+      <div><b>4</b><span>Untuk E &gt; V₀ masih ada pantulan; <b>T = 1</b> hanya saat k′a = nπ (resonansi).</span></div>
+    </div>
+    <p class="muted small">Uraian lengkap ada di bawah. Bagian yang panjang dapat dibuka dan ditutup.</p>
+  </div>
+
   <div class="card prose goals">
     <h2>Tujuan Pembelajaran</h2>
     <div class="goals-grid">
@@ -186,6 +197,24 @@
   <div class="card prose">
     <h2>Penerapan Nyata Penerowongan Kuantum</h2>
     <p class="muted">Pada semua contoh, T sangat peka terhadap κ dan lebar penghalang karena T ∝ e<sup>−2κa</sup>.</p>
+    <div class="stm card2">
+      <div>
+        <h4>Eksplorasi STM: ubah celah jarum–sampel</h4>
+        <p class="small">Arus penerowongan I ∝ T ∝ e<sup>−2κd</sup>, dengan κ = √(φ/0,0381) nm⁻¹ dan φ fungsi kerja logam. Geser celah d dan amati seberapa cepat arus berubah.</p>
+        <div class="ctrl"><label for="stmD">Celah d<output id="stmDo"></output></label><input type="range" id="stmD" min="0.3" max="1" step="0.01" value="0.5"></div>
+        <div class="ctrl"><label for="stmPhi">Fungsi kerja φ<output id="stmPhio"></output></label><input type="range" id="stmPhi" min="3" max="6" step="0.1" value="4.5"></div>
+        <div class="stm-out"><div><span>κ</span><b id="stmK">—</b></div><div><span>Arus relatif terhadap d = 0,5 nm</span><b id="stmI">—</b></div><div><span>Perubahan arus per 0,1 nm</span><b id="stmF">—</b></div></div>
+      </div>
+      <canvas id="cvSTM" role="img" aria-label="Grafik arus relatif STM terhadap celah"></canvas>
+    </div>
+    <div class="barrier-note">
+      <svg viewBox="0 0 300 90" aria-hidden="true"><line x1="10" y1="80" x2="290" y2="80" stroke="currentColor" opacity=".4"/>
+        <path d="M20 80 H90 V25 H140 V80 H160" stroke="#7c5cff" stroke-width="2.5" fill="none"/>
+        <path d="M170 80 V22 C190 45,215 62,285 72" stroke="#e39b1b" stroke-width="2.5" fill="none"/>
+        <line x1="10" y1="58" x2="290" y2="58" stroke="#38a0ff" stroke-dasharray="4 4"/>
+        <text x="55" y="16" font-size="10" fill="currentColor">persegi (simulasi)</text><text x="185" y="16" font-size="10" fill="currentColor">Coulomb ∝ 1/r (inti)</text></svg>
+      <p class="small"><b>Model dan kenyataan.</b> Simulasi memakai penghalang <b>persegi</b>. STM mendekati bentuk ini (celah vakum). Pada peluruhan alfa dan fusi, penghalangnya adalah penghalang <b>Coulomb</b> yang menurun sebanding 1/r, sehingga lebar efektifnya bergantung pada energi; peluang menerowongnya dihitung dengan faktor Gamow, e<sup>−2∫κ(x)dx</sup>. Sifat eksponensialnya sama, tetapi angka dari simulasi persegi tidak dapat dipakai langsung untuk inti.</p>
+    </div>
     <div class="apps">
       <div class="app">
         <h4>Mikroskop Penerowongan (STM)</h4>
@@ -279,6 +308,7 @@
         <div class="ro"><span id="rKlabel">κa</span><b id="rKa">—</b></div>
       </div>
       <div class="tiny-note" id="tinyNote" hidden></div>
+      <div class="tiny-note" id="eqNote" hidden><b>E = V₀ (ambang).</b> Secara klasik partikel tepat berhenti di tepi penghalang, sehingga T klasik tidak terdefinisi dan ΔT tidak dihitung. Secara kuantum T berhingga dan mengikuti pers. (4); di dalam penghalang ψ berubah linier terhadap x.</div>
 
       <div class="dual">
         <div class="card panel">
@@ -293,8 +323,27 @@
 
       <div class="card panel">
         <div class="panel-head">
+          <span class="tag">Bandingkan Kondisi</span>
+          <span class="sub">Simpan hingga 4 kondisi, ubah satu besaran, lalu temukan polanya sendiri</span>
+          <div class="spacer"></div>
+          <button class="btn sm primary" id="btnSnap">📌 Simpan kondisi</button>
+          <button class="btn sm ghost" id="btnSnapClear">Kosongkan</button>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="snapTable"><thead><tr><th></th><th>E (eV)</th><th>V₀ (eV)</th><th>a (nm)</th><th>m (mₑ)</th><th>κa / k′a/π</th><th>T</th><th>T ÷ T<sub>A</sub></th></tr></thead><tbody></tbody></table></div>
+        <details class="criteria"><summary>Pertanyaan penemuan</summary>
+          <ol>
+            <li>Simpan kondisi acuan, lalu <b>gandakan a</b>. Berapa kali T berubah? Bandingkan dengan e<sup>−2κΔa</sup>.</li>
+            <li>Ubah <b>V₀</b> saja (E dan a tetap). Apakah T berubah sebanding dengan V₀, atau dengan √(V₀ − E)?</li>
+            <li>Ganti elektron dengan <b>muon</b> dan <b>proton</b>. Bagaimana hubungan κa dengan √m?</li>
+            <li>Untuk E &gt; V₀, cari dua energi yang memberi T = 100 %. Berapa selisih k′a/π keduanya?</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
           <span class="tag">Perbandingan Transmisi · Aliran Partikel</span>
-          <span class="sub">Setiap titik adalah satu partikel; hasil empiris mendekati nilai teoretis</span>
+          <span class="sub"><b>Ilustrasi statistik</b>, bukan lintasan elektron yang terukur dan bukan data eksperimen: setiap titik diundi lolos/terpantul dengan peluang T</span>
           <div class="spacer"></div>
           <button class="btn sm" id="btnFire">Tembakkan 200</button>
           <button class="btn sm" id="btnFire2k">Tembakkan 2.000</button>
@@ -306,7 +355,7 @@
           <div class="bar-row"><span>Kuantum</span><div class="bar"><i id="bQ" class="b-q"></i></div><b id="bQv">0 %</b><small id="cntQ">0 / 0</small></div>
           <div class="bar-row"><span>Teori T</span><div class="bar"><i id="bT" class="b-t"></i></div><b id="bTv">0 %</b><small>analitik</small></div>
         </div>
-        <p class="muted small mt">Angka ± adalah galat baku binomial √(T(1 − T)/N): fluktuasi hasil empiris akibat jumlah partikel N yang terbatas, bukan galat model. Untuk T kecil, gunakan 2.000 partikel.</p>
+        <p class="muted small mt">Simulasi ini memperlihatkan <b>kecenderungan statistik</b> dari peluang T, bukan bukti empiris teori. Angka ± adalah galat baku binomial √(T(1 − T)/N): fluktuasi hasil empiris akibat jumlah partikel N yang terbatas, bukan galat model. Untuk T kecil, gunakan 2.000 partikel.</p>
       </div>
     </div>
   </div>
@@ -463,16 +512,28 @@
 
 <footer class="foot">
   © 2026 Kelompok 7 — Ernauli Br. Haloho · Heny Asvarinda · Dila Badiro · Q-Tunnel Lab
-  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.3.0 · Apa yang baru?</button>
+  <button class="ver" id="verBtn" aria-haspopup="dialog">v1.4.0 · Apa yang baru?</button>
 </footer>
 
 <dialog id="changelog" aria-labelledby="clTitle">
   <div class="cl-head">
-    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.3.0</h2><p class="muted small">2 Desember 2026 · revisi hasil validasi ahli materi dan ahli media</p></div>
+    <div><span class="pill">Pembaruan</span><h2 id="clTitle">Q-Tunnel Lab v1.4.0</h2><p class="muted small">3 Desember 2026 · revisi hasil validasi Dr. Nurgan Tadeko, S.Pd., M.Pd.</p></div>
     <button class="btn sm ghost" id="clClose" aria-label="Tutup">✕</button>
   </div>
   <div class="cl-body">
-    <h4>v1.3.0</h4>
+    <h4>v1.4.0</h4>
+    <ul>
+      <li><b>Visual klasik dan kuantum dipisahkan per pita:</b> diagram energi (eV), Re ψ, dan |ψ|² kini memiliki skala sendiri. Panel klasik menampilkan lintasan pasti dan peluang klasik sebagai pembanding.</li>
+      <li><b>Lebar penghalang pada animasi mengikuti penggeser</b> (sumbu x tetap, −1,5 sampai 3,5 nm).</li>
+      <li><b>Bandingkan Kondisi:</b> simpan hingga 4 kondisi, lihat rasio T, dan jawab pertanyaan penemuan hubungan antarvariabel.</li>
+      <li><b>Eksplorasi STM interaktif</b> di halaman Teori: celah dan fungsi kerja dapat diubah, arus relatif langsung digambar.</li>
+      <li>Catatan perbedaan penghalang persegi dan penghalang Coulomb (peluruhan alfa, fusi); ringkasan inti di awal halaman Teori.</li>
+      <li>Aliran partikel ditandai sebagai <b>ilustrasi statistik</b>, bukan lintasan atau data eksperimen.</li>
+      <li>E = V₀ dijelaskan sebagai ambang: ΔT tidak dihitung. CSV T(E) memuat kolom log₁₀T.</li>
+      <li>Verifikasi: hasil lama dikosongkan saat parameter berubah; setiap uji bernomor dan berstempel waktu.</li>
+      <li>Kuis soal ke-14 dan Tugas 5 (Prediksi–Amati–Jelaskan) meminta <b>alasan</b> perubahan transmisi.</li>
+    </ul>
+    <h4>v1.3.0 (2 Desember 2026)</h4>
     <ul>
       <li><b>Verifikasi numerik adaptif.</b> Jumlah langkah RK4 menyesuaikan κa (h·κ ≤ 0,002), sehingga galat analitik–numerik di bawah 10⁻⁶ juga untuk muon, proton, dan penghalang lebar. Energi dengan κa &gt; 300 ditandai “di luar jangkauan numerik” (bukan NaN), dan uji diulang otomatis bila parameter berubah.</li>
       <li><b>Teori:</b> label Sub-CPMK, turunan singkat dari syarat sambungan ke rumus T, penjelasan memori flash (Fowler–Nordheim) dan fusi Matahari (puncak Gamow) yang diperbaiki, serta nomor rujukan di dalam teks.</li>
@@ -518,7 +579,7 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden>
-  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.3.0</b></span>
+  <span>✨ Q-Tunnel Lab diperbarui ke <b>v1.4.0</b></span>
   <button class="btn sm" id="toastOpen">Lihat perubahan</button>
   <button class="btn sm ghost" id="toastClose" aria-label="Tutup pemberitahuan">✕</button>
 </div>

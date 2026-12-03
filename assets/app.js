@@ -62,8 +62,14 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     { const b = document.querySelector(`#tabs button[data-tab="${tab}"]`); if (b) $('menuCur').textContent = b.textContent; }
     document.body.classList.remove('menu-open'); $('menuBtn').setAttribute('aria-expanded', 'false');
-    if (tab === 'verify' && paramKey() !== verifiedKey) { setTimeout(verifyJS, 30); }
-    requestAnimationFrame(() => { drawAll(); if (tab === 'analysis') drawAnalysis(); });
+    if (tab === 'verify' && paramKey() !== verifiedKey) {
+      // parameter berubah: kosongkan hasil lama dulu agar tidak tertukar dengan kondisi baru
+      $('verifyList').innerHTML = '<p class="muted">Parameter berubah. Menjalankan uji untuk parameter baru…</p>';
+      $('verifyTable').querySelector('tbody').innerHTML = '';
+      $('pyPlotCard').hidden = true; $('verifySrc').textContent = '';
+      setTimeout(verifyJS, 30);
+    }
+    requestAnimationFrame(() => { drawAll(); if (tab === 'analysis') drawAnalysis(); if (tab === 'theory') drawSTM(); });
     try { localStorage.setItem('qtl-tab', tab); } catch (e) {}
   }
   document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
@@ -162,8 +168,13 @@
     $('rTq').textContent = fmtT(T, lgT); $('rTq').classList.toggle('long', $('rTq').textContent.length > 11);
     $('rRq').textContent = fmtPct(1 - T);
     $('rTc').textContent = Tc === 0.5 ? 'ambang' : fmtPct(Tc);
-    const dT = T - (Tc === 0.5 ? T : Tc);
-    $('rDT').textContent = (dT >= 0 ? '+' : '−') + num(Math.abs(dT) * 100, 3) + ' %';
+    if (Tc === 0.5) {
+      $('rDT').textContent = '— (ambang)';
+    } else {
+      const dT = T - Tc;
+      $('rDT').textContent = (dT >= 0 ? '+' : '−') + num(Math.abs(dT) * 100, 3) + ' %';
+    }
+    $('eqNote').hidden = Tc !== 0.5;
     if (E < V0) { $('rKlabel').textContent = 'κa'; $('rKa').textContent = num(Math.sqrt(m * (V0 - E) / P.H2M) * a, 3); }
     else { $('rKlabel').textContent = "k′a / π"; $('rKa').textContent = num(Math.sqrt(m * Math.max(E - V0, 0) / P.H2M) * a / Math.PI, 3); }
     $('clsText').textContent = E < V0 ? 'E < V₀ → partikel terpantul seluruhnya' : E > V0 ? 'E > V₀ → partikel lolos seluruhnya' : 'E = V₀ → tepat di ambang';
@@ -174,115 +185,123 @@
   }
 
   // ================= gambar: potensial + gelombang =================
-  function domain() { const L = Math.max(0.8, 1.6 * state.a, 6 / Math.max(P.wavenumber(state.E, state.m), 1e-3)); return [-Math.min(L, 2.5), state.a + Math.min(L, 2.5)]; }
+  // Sumbu x tetap (−1,5 sampai 3,5 nm) agar lebar penghalang pada gambar mengikuti nilai a.
+  const XMIN = -1.5, XMAX = 3.5;
+  function domain() { return [XMIN, XMAX]; }
 
-  function drawPotential(ctx, w, h, X, Y, Vmax) {
+  // Pembagian kanvas menjadi pita terpisah: [judul, proporsi tinggi]
+  function bands(h, defs) {
+    const out = []; let y = 4; const gap = 8, usable = h - 4 - gap * (defs.length - 1) - 18;
+    defs.forEach(([name, f]) => { const bh = usable * f; out.push({ name, y0: y, y1: y + bh }); y += bh + gap; });
+    return out;
+  }
+  function bandFrame(ctx, w, b, X, label) {
+    const { a } = state;
+    ctx.fillStyle = COL.barrier; ctx.fillRect(X(0), b.y0, X(a) - X(0), b.y1 - b.y0);
+    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1; ctx.strokeRect(0.5, b.y0 + 0.5, w - 1, b.y1 - b.y0 - 1);
+    ctx.font = '600 10.5px Inter'; ctx.fillStyle = COL.text; ctx.textAlign = 'left';
+    ctx.fillText(label, 8, b.y0 + 14);
+  }
+  function xAxis(ctx, w, h, X) {
+    ctx.font = '10.5px JetBrains Mono'; ctx.fillStyle = COL.text; ctx.textAlign = 'center';
+    [-1, 0, 1, 2].forEach((v) => ctx.fillText(String(v), X(v), h - 4));
+    ctx.textAlign = 'right'; ctx.fillText('x (nm)', w - 4, h - 4); ctx.textAlign = 'left';
+  }
+  function energyBand(ctx, w, b, X) {
     const { V0, a, E } = state;
-    // grid
-    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
-    for (let i = 1; i < 6; i++) { const y = (h * i) / 6; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    // barrier
+    const Vmax = Math.max(V0, E) * 1.3;
+    const Y = (v) => b.y1 - 6 - (v / Vmax) * (b.y1 - b.y0 - 22);
+    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1; ctx.strokeRect(0.5, b.y0 + 0.5, w - 1, b.y1 - b.y0 - 1);
     const x0 = X(0), x1 = X(a), yb = Y(V0), yg = Y(0);
     const grd = ctx.createLinearGradient(0, yb, 0, yg);
     grd.addColorStop(0, COL.bfill1); grd.addColorStop(1, COL.bfill2);
-    ctx.fillStyle = grd; ctx.fillRect(x0, yb, x1 - x0, yg - yb);
+    ctx.fillStyle = grd; ctx.fillRect(x0, yb, Math.max(x1 - x0, 1), yg - yb);
     ctx.strokeStyle = COL.barrierLine; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, yg); ctx.lineTo(x0, yg); ctx.lineTo(x0, yb); ctx.lineTo(x1, yb); ctx.lineTo(x1, yg); ctx.lineTo(w, yg); ctx.stroke();
-    // energy line
     ctx.setLineDash([6, 5]); ctx.strokeStyle = COL.energy; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, Y(E)); ctx.lineTo(w, Y(E)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = '600 11px Inter'; ctx.fillStyle = COL.energy; ctx.fillText('E = ' + num(E, 2) + ' eV', 8, Y(E) - 6);
-    ctx.fillStyle = COL.vlabel; ctx.fillText('V₀ = ' + num(V0, 2) + ' eV', Math.min(x1 + 6, w - 90), yb - 6);
-    ctx.fillStyle = COL.text; ctx.font = '11px JetBrains Mono';
-    ctx.fillText('x = 0', x0 - 16, yg + 14); ctx.fillText('a', x1 - 3, yg + 14);
+    ctx.font = '600 10.5px Inter'; ctx.textAlign = 'left';
+    ctx.fillStyle = COL.text; ctx.fillText('Diagram energi (eV)', 8, b.y0 + 14);
+    ctx.fillStyle = COL.energy; ctx.fillText('E = ' + num(E, 2) + ' eV', 8, Y(E) - 5);
+    ctx.fillStyle = COL.vlabel; ctx.fillText('V₀ = ' + num(V0, 2) + ' eV · a = ' + num(a, 3) + ' nm', Math.min(x1 + 6, w - 150), Math.max(yb - 5, b.y0 + 28));
+    return Y;
   }
 
   function drawQuantum(cv, opts = {}) {
     const { ctx, w, h } = setupCanvas(cv);
     ctx.clearRect(0, 0, w, h);
-    const [xa, xb] = domain();
-    const Vmax = Math.max(state.V0, state.E) * 1.35;
-    const padB = 22;
-    const X = (x) => ((x - xa) / (xb - xa)) * w;
-    const Y = (v) => h - padB - (v / Vmax) * (h - padB - 10);
-    drawPotential(ctx, w, h, X, Y, Vmax);
-    const psi = cache.psi, base = Y(state.E);
-    // auto-scale amplitude
-    const N = Math.max(300, Math.floor(w));
+    const X = (x) => ((x - XMIN) / (XMAX - XMIN)) * w;
+    const B = bands(h, [['e', 0.34], ['re', 0.33], ['p', 0.33]]);
+    energyBand(ctx, w, B[0], X);
+    const psi = cache.psi;
+    const N = Math.max(400, Math.floor(w * 1.5));
     let maxA = 0; const pts = [];
-    for (let i = 0; i <= N; i++) { const x = xa + ((xb - xa) * i) / N; const z = psi(x); pts.push([x, z]); maxA = Math.max(maxA, P.abs2(z)); }
-    const amp = Math.min(base - 14, (h - padB) * 0.38) / Math.max(Math.sqrt(maxA), 1e-9);
-    const ph = state.t;
-    const cr = Math.cos(ph), ci = -Math.sin(ph); // e^{-iωt}
-    const showProb = opts.prob ?? $('tProb').checked, showRe = opts.re ?? $('tRe').checked;
-    if (showProb) {
-      const sc = amp / Math.max(Math.sqrt(maxA), 1e-9);
-      ctx.beginPath(); ctx.moveTo(X(xa), base);
-      pts.forEach(([x, z]) => ctx.lineTo(X(x), base - P.abs2(z) * sc * 0.9));
-      ctx.lineTo(X(xb), base); ctx.closePath();
-      const g = ctx.createLinearGradient(0, base - amp, 0, base);
-      g.addColorStop(0, 'rgba(124,92,255,.55)'); g.addColorStop(1, 'rgba(124,92,255,.05)');
-      ctx.fillStyle = g; ctx.fill();
-      ctx.strokeStyle = 'rgba(180,160,255,.9)'; ctx.lineWidth = 1.5; ctx.stroke();
-    }
+    for (let i = 0; i <= N; i++) { const x = XMIN + ((XMAX - XMIN) * i) / N; const z = psi(x); pts.push([x, z]); maxA = Math.max(maxA, P.abs2(z)); }
+    const rmax = Math.max(Math.sqrt(maxA), 1e-12);
+    const cr = Math.cos(state.t), ci = -Math.sin(state.t); // e^{-iωt}
+    // pita Re ψ (sumbu nol di tengah, sembarang satuan)
+    const showRe = opts.re ?? $('tRe').checked, showProb = opts.prob ?? $('tProb').checked;
+    const b1 = B[1]; bandFrame(ctx, w, b1, X, 'Re ψ(x, t) · sembarang satuan');
+    const mid = (b1.y0 + b1.y1) / 2 + 6, ampR = (b1.y1 - b1.y0 - 26) / 2;
+    ctx.strokeStyle = COL.axis; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke(); ctx.setLineDash([]);
     if (showRe) {
       ctx.beginPath();
-      pts.forEach(([x, z], i) => { const re = z.re * cr - z.im * ci; const y = base - re * amp; i ? ctx.lineTo(X(x), y) : ctx.moveTo(X(x), y); });
-      ctx.strokeStyle = COL.q; ctx.lineWidth = 2.2; ctx.shadowColor = COL.q; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0;
+      pts.forEach(([x, z], i) => { const re = z.re * cr - z.im * ci; const y = mid - (re / rmax) * ampR; i ? ctx.lineTo(X(x), y) : ctx.moveTo(X(x), y); });
+      ctx.strokeStyle = COL.q; ctx.lineWidth = 2; ctx.stroke();
     }
-    // legend
-    ctx.font = '11px Inter';
-    let lx = w - 150; const ly = 16;
-    if (showRe) { ctx.fillStyle = COL.q; ctx.fillRect(lx, ly - 7, 14, 3); ctx.fillStyle = COL.text; ctx.fillText('Re ψ(x,t)', lx + 20, ly - 2); }
-    if (showProb) { ctx.fillStyle = COL.vlabel; ctx.fillRect(lx, ly + 8, 14, 3); ctx.fillStyle = COL.text; ctx.fillText('|ψ(x)|²', lx + 20, ly + 13); }
+    // pita |ψ|² (dari nol ke atas)
+    const b2 = B[2]; bandFrame(ctx, w, b2, X, '|ψ(x)|² · rapat peluang (relatif)');
+    const base = b2.y1 - 4, ampP = b2.y1 - b2.y0 - 22;
+    if (showProb) {
+      ctx.beginPath(); ctx.moveTo(X(XMIN), base);
+      pts.forEach(([x, z]) => ctx.lineTo(X(x), base - (P.abs2(z) / (rmax * rmax)) * ampP));
+      ctx.lineTo(X(XMAX), base); ctx.closePath();
+      ctx.fillStyle = 'rgba(124,92,255,.35)'; ctx.fill();
+      ctx.strokeStyle = COL.vlabel; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+    xAxis(ctx, w, h, X);
     if (!opts.hero) {
-      ctx.font = '600 12px JetBrains Mono'; ctx.fillStyle = COL.q;
-      ctx.fillText('T = ' + fmtT(cache.T, cache.lgT),Math.min(X(state.a) + 10, w - 120), h - padB - 30);
-      ctx.fillStyle = COL.r; ctx.fillText('R = ' + fmtPct(1 - cache.T), 10, h - padB - 30);
+      ctx.font = '600 11.5px JetBrains Mono'; ctx.textAlign = 'right';
+      ctx.fillStyle = COL.q; ctx.fillText('T = ' + fmtT(cache.T, cache.lgT), w - 8, b2.y0 + 14);
+      ctx.fillStyle = COL.r; ctx.fillText('R = ' + fmtPct(1 - cache.T), w - 8, b1.y0 + 14);
+      ctx.textAlign = 'left';
     }
   }
 
-  // klasik: bola menggelinding
-  const balls = [];
+  // klasik: pita energi, posisi partikel (bola), dan peluang menemukan partikel menurut mekanika klasik
   function drawClassical(cv) {
     const { ctx, w, h } = setupCanvas(cv);
     ctx.clearRect(0, 0, w, h);
-    const [xa, xb] = domain();
-    const Vmax = Math.max(state.V0, state.E) * 1.35;
-    const padB = 22;
-    const X = (x) => ((x - xa) / (xb - xa)) * w;
-    const Y = (v) => h - padB - (v / Vmax) * (h - padB - 10);
-    drawPotential(ctx, w, h, X, Y, Vmax);
-    // trajectory hint
-    const yE = Y(state.E);
-    const pass = state.E > state.V0;
-    ctx.strokeStyle = 'rgba(255,181,71,.35)'; ctx.lineWidth = 2;
-    ctx.beginPath();
-    if (pass) { ctx.moveTo(10, yE + 22); ctx.lineTo(w - 20, yE + 22); }
-    else { ctx.moveTo(10, yE + 22); ctx.lineTo(X(0) - 12, yE + 22); }
-    ctx.stroke();
-    // arrow
-    ctx.fillStyle = 'rgba(255,181,71,.6)';
-    const ax = pass ? w - 20 : X(0) - 12;
-    ctx.beginPath(); ctx.moveTo(ax, yE + 22); ctx.lineTo(ax - 8, yE + 17); ctx.lineTo(ax - 8, yE + 27); ctx.fill();
-    // moving ball (one), position by time
-    const span = X(0) - 20;
-    const period = 4;
-    const ph = (state.t / (2 * Math.PI) / period) % 1;
-    let bx;
-    if (pass) {
-      bx = 10 + ph * (w - 30);
-    } else {
-      bx = ph < 0.5 ? 10 + (ph / 0.5) * span : 10 + ((1 - ph) / 0.5) * span;
-    }
-    // inside barrier E>V0: slower (KE smaller) — visual hint only
-    const g = ctx.createRadialGradient(bx - 3, yE - 3, 1, bx, yE, 10);
+    const X = (x) => ((x - XMIN) / (XMAX - XMIN)) * w;
+    const B = bands(h, [['e', 0.34], ['pos', 0.33], ['p', 0.33]]);
+    energyBand(ctx, w, B[0], X);
+    const { E, V0, a } = state;
+    const pass = E > V0, Tc = P.classicalT(E, V0);
+    // posisi bola
+    const b1 = B[1]; bandFrame(ctx, w, b1, X, 'Posisi partikel klasik (lintasan pasti)');
+    const yb = (b1.y0 + b1.y1) / 2 + 6;
+    const ph = (state.t / (2 * Math.PI) / 4) % 1;
+    const xL = XMIN + 0.15, xR = XMAX - 0.15;
+    let xs;
+    if (pass) xs = xL + ph * (xR - xL);
+    else { const turn = 0; xs = ph < 0.5 ? xL + (ph / 0.5) * (turn - xL) : turn - ((ph - 0.5) / 0.5) * (turn - xL); }
+    ctx.strokeStyle = 'rgba(255,181,71,.45)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(X(xL), yb + 14); ctx.lineTo(pass ? X(xR) : X(0) - 2, yb + 14); ctx.stroke(); ctx.setLineDash([]);
+    const g = ctx.createRadialGradient(X(xs) - 3, yb - 3, 1, X(xs), yb, 10);
     g.addColorStop(0, '#fff3d6'); g.addColorStop(1, COL.c);
-    ctx.fillStyle = g; ctx.shadowColor = COL.c; ctx.shadowBlur = 14;
-    ctx.beginPath(); ctx.arc(bx, yE, 8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.font = '600 12px JetBrains Mono'; ctx.fillStyle = COL.c;
-    const Tc = P.classicalT(state.E, state.V0);
-    ctx.fillText('T = ' + (Tc === 0.5 ? 'ambang' : Tc * 100 + ' %'), Math.min(X(state.a) + 10, w - 120), h - padB - 30);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X(xs), yb, 7, 0, Math.PI * 2); ctx.fill();
+    // peluang klasik
+    const b2 = B[2]; bandFrame(ctx, w, b2, X, 'Peluang menemukan partikel (klasik)');
+    const base = b2.y1 - 4, top = b2.y0 + 24;
+    ctx.fillStyle = 'rgba(255,181,71,.35)'; ctx.strokeStyle = COL.c; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(X(XMIN), base); ctx.lineTo(X(XMIN), top);
+    if (pass) { ctx.lineTo(X(XMAX), top); ctx.lineTo(X(XMAX), base); }
+    else { ctx.lineTo(X(0), top); ctx.lineTo(X(0), base); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (!pass) { ctx.font = '600 10.5px Inter'; ctx.fillStyle = COL.c; ctx.fillText('nol di dalam dan setelah penghalang', Math.min(X(a) + 8, w - 210), base - 10); }
+    xAxis(ctx, w, h, X);
+    ctx.font = '600 11.5px JetBrains Mono'; ctx.textAlign = 'right'; ctx.fillStyle = COL.c;
+    ctx.fillText('T = ' + (Tc === 0.5 ? 'ambang' : Tc * 100 + ' %'), w - 8, b2.y0 + 14); ctx.textAlign = 'left';
   }
 
   // ================= aliran partikel (Monte Carlo) =================
@@ -304,6 +323,53 @@
     $('bC').style.width = c * 100 + '%'; $('bCv').textContent = num(c * 100, 1) + ' %'; $('cntC').textContent = counts.cT + ' / ' + counts.cN + se(Tc === 0.5 ? 0.5 : Tc, counts.cN);
     $('bQ').style.width = q * 100 + '%'; $('bQv').textContent = num(q * 100, 1) + ' %'; $('cntQ').textContent = counts.qT + ' / ' + counts.qN + se(Tth, counts.qN);
   }
+  // ===== Bandingkan kondisi: simpan beberapa kondisi lalu bandingkan T =====
+  const snaps = [];
+  function renderSnaps() {
+    const tb = $('snapTable').querySelector('tbody');
+    if (!snaps.length) { tb.innerHTML = '<tr><td colspan="8" class="muted">Belum ada kondisi. Atur parameter, lalu tekan “Simpan kondisi”.</td></tr>'; return; }
+    const lg0 = snaps[0].lg;
+    tb.innerHTML = snaps.map((c, i) => {
+      const ratio = i === 0 ? '1 (acuan)' : (() => { const d = c.lg - lg0; if (!isFinite(d)) return '—'; if (Math.abs(d) < 2) return num(Math.pow(10, d), 3) + '×'; const ex = Math.floor(d); return num(Math.pow(10, d - ex), 2) + '×10' + supN(ex) + '×'; })();
+      return `<tr><td><b>${'ABCD'[i]}</b></td><td>${num(c.E, 2)}</td><td>${num(c.V0, 2)}</td><td>${num(c.a, 3)}</td><td>${num(c.m, c.m < 10 ? 2 : 0)}</td><td>${c.k}</td><td>${fmtT(c.T, c.lg)}</td><td>${ratio}</td></tr>`;
+    }).join('');
+  }
+  $('btnSnap').addEventListener('click', () => {
+    if (snaps.length >= 4) snaps.shift();
+    const { E, V0, a, m } = state;
+    const k = E < V0 ? 'κa = ' + num(Math.sqrt(m * (V0 - E) / P.H2M) * a, 2) : "k′a/π = " + num(Math.sqrt(m * Math.max(E - V0, 0) / P.H2M) * a / Math.PI, 2);
+    snaps.push({ E, V0, a, m, k, T: cache.T, lg: cache.lgT });
+    renderSnaps();
+  });
+  $('btnSnapClear').addEventListener('click', () => { snaps.length = 0; renderSnaps(); });
+  renderSnaps();
+
+  // ===== Eksplorasi STM: arus penerowongan terhadap celah jarum–sampel =====
+  function drawSTM() {
+    const d = +$('stmD').value, phi = +$('stmPhi').value;
+    const kap = Math.sqrt(phi / P.H2M);
+    const rel = Math.exp(-2 * kap * (d - 0.5));
+    $('stmDo').textContent = num(d, 2) + ' nm'; $('stmPhio').textContent = num(phi, 1) + ' eV';
+    $('stmK').textContent = num(kap, 2) + ' nm⁻¹';
+    $('stmI').textContent = rel >= 0.01 && rel < 1000 ? num(rel, 3) + '×' : sci(rel, 2) + '×';
+    $('stmF').textContent = num(Math.exp(2 * kap * 0.1), 1) + '×';
+    const cv = $('cvSTM'); const { ctx, w, h } = setupCanvas(cv); ctx.clearRect(0, 0, w, h);
+    const m = { l: 46, r: 10, t: 10, b: 30 }, pw = w - m.l - m.r, ph = h - m.t - m.b;
+    const X = (x) => m.l + ((x - 0.3) / 0.7) * pw, lmin = -5, lmax = 3;
+    const Y = (l) => m.t + ph - ((Math.max(lmin, Math.min(lmax, l)) - lmin) / (lmax - lmin)) * ph;
+    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1; ctx.font = '10px JetBrains Mono'; ctx.fillStyle = COL.text;
+    for (let l = lmin; l <= lmax; l += 2) { ctx.beginPath(); ctx.moveTo(m.l, Y(l)); ctx.lineTo(m.l + pw, Y(l)); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText('10' + supN(l), m.l - 5, Y(l) + 3); }
+    [0.3, 0.5, 0.7, 0.9].forEach((x) => { ctx.textAlign = 'center'; ctx.fillText(num(x, 1), X(x), h - 14); });
+    ctx.fillText('celah d (nm)', m.l + pw / 2, h - 2);
+    ctx.strokeStyle = COL.q; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let i = 0; i <= 200; i++) { const x = 0.3 + 0.7 * i / 200; const l = -2 * kap * (x - 0.5) / Math.LN10; i ? ctx.lineTo(X(x), Y(l)) : ctx.moveTo(X(x), Y(l)); }
+    ctx.stroke();
+    const l0 = Math.log10(rel); ctx.fillStyle = COL.q; ctx.beginPath(); ctx.arc(X(d), Y(l0), 5, 0, 7); ctx.fill();
+    ctx.textAlign = 'left'; ctx.fillStyle = COL.text; ctx.fillText('arus relatif I/I(0,5 nm)', m.l + 6, m.t + 12);
+  }
+  ['stmD', 'stmPhi'].forEach((id) => $(id).addEventListener('input', drawSTM));
+  window.addEventListener('resize', drawSTM);
+
   $('btnFire').addEventListener('click', () => fire(200));
   $('btnFire2k').addEventListener('click', () => fire(2000));
   $('btnReset').addEventListener('click', resetStream);
@@ -490,7 +556,7 @@
   $('btnCSV').addEventListener('click', () => {
     // Baris pertama = judul kolom (tanpa baris komentar); parameter dicatat sebagai kolom. Angka memakai titik desimal agar terbaca perangkat lunak.
     const { V0, a, m } = state; const { out } = seriesTE();
-    const rows = ['E_eV,T_kuantum_pecahan,R_kuantum_pecahan,T_klasik_pecahan,V0_eV,a_nm,m_per_me'].concat(out.map(([E, T]) => [E.toFixed(5), T.toExponential(8), (1 - T).toExponential(8), P.classicalT(E, V0), V0, a, m].join(',')));
+    const rows = ['E_eV,T_kuantum_pecahan,log10_T,R_kuantum_pecahan,T_klasik_pecahan,V0_eV,a_nm,m_per_me'].concat(out.map(([E, T]) => [E.toFixed(5), T.toExponential(8), P.log10T(E, V0, a, m).toFixed(4), (1 - T).toExponential(8), Math.abs(E - V0) / V0 < 1e-9 ? 'ambang' : P.classicalT(E, V0), V0, a, m].join(',')));
     const blob = new Blob([rows.join(String.fromCharCode(13, 10))], { type: 'text/csv' });
     const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `qtunnel_TE_${new Date().toISOString().slice(0, 10)}.csv`; l.click();
   });
@@ -513,12 +579,14 @@
       }
     });
     verifiedKey = paramKey();
-    $('verifyParams').textContent = `Parameter uji: V₀ = ${num(state.V0, 2)} eV · a = ${num(state.a, 3)} nm · m = ${num(state.m, 2)} mₑ`;
+    $('verifyParams').textContent = `Uji #${runNo} · ${new Date().toLocaleTimeString('id-ID')} · Parameter: V₀ = ${num(state.V0, 2)} eV · a = ${num(state.a, 3)} nm · m = ${num(state.m, 2)} mₑ`;
     $('verifySrc').textContent = src;
   }
   let verifiedKey = '';
   const paramKey = () => [state.V0, state.a, state.m].join('|');
+  let runNo = 0;
   function verifyJS() {
+    runNo++;
     const { V0, a, m } = state;
     const Es = [0.5, 1, 2, 3, 4, 4.9, V0, 5.1, 6, 7, 8, 10].map((e) => (e === V0 ? V0 : e * V0 / 5));
     const table = Es.map((E) => {

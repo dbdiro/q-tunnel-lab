@@ -1,5 +1,22 @@
 # Catatan Rilis
 
+## v1.4.0 — Revisi Validasi Dr. Nurgan Tadeko (3 Desember 2026)
+
+Revisi berdasarkan lembar validasi ahli materi, ahli media, dan angket oleh Dr. Nurgan Tadeko, S.Pd., M.Pd. (2 Desember 2026; penilaian atas v1.1–v1.2). Beberapa butir (galat RK4 proton, kasus ekstrem, paket A/B setara) sudah diselesaikan di v1.3.0.
+
+**Media**
+- **1 (34–36) Interaksi penemuan:** panel *Bandingkan Kondisi* (simpan hingga 4 kondisi, rasio T terhadap acuan) dan daftar *pertanyaan penemuan* hubungan antarvariabel.
+- **2 (18–19, 27) Visual:** panel klasik dan kuantum dibagi menjadi pita terpisah dengan skala sendiri (diagram energi dalam eV, Re ψ, |ψ|²); panel klasik menampilkan lintasan pasti dan peluang klasik. Sumbu x tetap (−1,5 sampai 3,5 nm), sehingga **lebar penghalang pada animasi mengikuti penggeser**.
+- **3 (41–42) Teori:** *Ringkasan Inti* di awal halaman Teori; **Eksplorasi STM interaktif** (celah d dan fungsi kerja φ, arus relatif digambar langsung).
+- **4 (34–35) Aliran partikel:** diberi label *ilustrasi statistik*, bukan lintasan elektron atau data eksperimen.
+- **5 (5, 7, 27) Verifikasi:** hasil lama dikosongkan saat parameter berubah; setiap uji bernomor dan berstempel waktu.
+
+**Materi**
+- **1 (3, 38–39):** soal ke-14 tiap paket meminta *alasan* perubahan T (A: lebar a, B: tinggi V₀); **Tugas 5 Prediksi–Amati–Jelaskan** (pengaruh massa).
+- **2 (19, 21, 23):** pada E = V₀, ΔT ditulis “— (ambang)” dengan catatan penjelasan; CSV T(E) memuat kolom log₁₀T dan menandai baris ambang.
+- **3 (24–25, 29–30):** pemisahan skala energi, ψ, dan |ψ|²; aliran partikel dijelaskan sebagai ilustrasi statistik.
+- **4 (31–36):** catatan *model dan kenyataan*: penghalang persegi vs penghalang Coulomb (∝ 1/r) pada peluruhan alfa dan fusi, beserta faktor Gamow.
+
 ## v1.3.0 — Revisi Hasil Validasi Ahli (2 Desember 2026)
 
 Revisi berdasarkan lembar validasi ahli materi dan ahli media (Dr. Rida SN Mahmudah, M.Si., 1 Desember 2026).
